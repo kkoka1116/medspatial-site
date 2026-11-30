@@ -500,7 +500,7 @@ section.band.motion { background: var(--drape); color: var(--drape-ink); }
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Research update · 24 November 2026</p>
+      <p class="eyebrow">Research update · 30 November 2026</p>
       <h1 id="hero-title">Learn anatomy once. <em>Plan for every patient.</em></h1>
       <p class="lede">MedSpatial is building a shared 3D understanding of human anatomy, starting with the skeleton. It learns from scans nobody had to label, so surgical planning and patient-specific devices can be built from far fewer expert cases.</p>
       <div class="cta">
@@ -522,7 +522,7 @@ section.band.motion { background: var(--drape); color: var(--drape-ink); }
   <div class="wrap">
     <ul class="kpis">
       <li><span class="kpi-v">6.6<small>mm</small></span><span class="kpi-d">average fragment error on 88 sealed real pelvic fractures, each model scored once. Best model: pretrained, then fine-tuned on 82 other real cases.</span></li>
-      <li><span class="kpi-v">25<small>vs 221</small></span><span class="kpi-d">simulated pelvises: predicting stress inside the bone from shape plus CT density with 25 beats a pretrained 3D CT model given 221.</span></li>
+      <li><span class="kpi-v">7<small>%</small></span><span class="kpi-d">median error in peak bone stress on 121 held-out pelvises, from shape plus CT density in seconds, on three independent runs. Scored against simulations, not physical tests.</span></li>
       <li><span class="kpi-v">0.79<small>Dice</small></span><span class="kpi-d">for skull implant shape on the public SkullBreak test, from a model pretrained on pelvises, against 0.63 from scratch.</span></li>
       <li><span class="kpi-v">5<small>anatomies</small></span><span class="kpi-d">where pretraining has beaten training from scratch: pelvis, ribs, skull, teeth, and the heart and vessels.</span></li>
     </ul>
@@ -709,9 +709,19 @@ section.band.motion { background: var(--drape); color: var(--drape-ink); }
       <li><time datetime="2026-11-23">23 Nov</time><div><h3>Mirror-image guesses for small pieces: no</h3><p>Letting the model weigh flipped and mirrored alternatives for each fragment gave no signal: none of 192 settings helped on the working cases. The sacrum turned out to be the weak spot: its predicted position tracks the truth, its predicted rotation does not yet.</p></div><span class="tag ruled">Ruled out</span></li>
       <li><time datetime="2026-11-23">23 Nov</time><div><h3>Practice data more than eight times larger, checked before use</h3><p>An open-CT pipeline with automatic quality checks turned 1,636 public CT scans into 49,700 structures that passed, taking the pretraining pool from 6,700 shapes to about 56,000. Sealed test subjects are locked out by a registry, including test scans that a newer data release had moved to new names.</p></div><span class="tag built">Built</span></li>
       <li><time datetime="2026-11-23">23 Nov</time><div><h3>The stress result survives a stricter test</h3><p>An audit found most test pelvises of an earlier stress pilot inside the pretraining pool. Rescored on 58 pelvises the model had never seen, the pretrained model still needed only 50 simulations to match what an untrained one needed 195 for.</p></div><span class="tag result">Result</span></li>
-      <li><time datetime="2026-11-24">Under way</time><div><h3>Checking the stress simulations</h3><p>All 409 simulated pelvises are being re-meshed with a sturdier mesher and the two versions compared. Next, our simulation pipeline will be benchmarked against a published, validated finite-element model on 101 public femur CTs.</p></div><span class="tag queued">Queued</span></li>
-      <li><time datetime="2026-11-28">From 28 Nov</time><div><h3>Next fracture runs</h3><p>Four fine-tuning variants aimed at small fragments and the sacrum, a second run of the new pretraining task, and a test of whether the larger practice pool helps, queued for free cloud GPUs and a laptop.</p></div><span class="tag queued">Queued</span></li>
-      <li><time datetime="2026-11-28">From 28 Nov</time><div><h3>Beyond medicine: a first pilot</h3><p>The same learn-the-shape-first idea, tried on a problem outside the body: inferring what asteroids are like inside from their shape and gravity, using public mission data.</p></div><span class="tag queued">Queued</span></li>
+      <li><time datetime="2026-11-26">26–29 Nov</time><div><h3>More points per bone: no</h3><p>Giving the encoder about four times as many surface points improved fragment rotation by only 0.15 to 0.28 degrees, across two runs. Resolution is not what holds the model back, and that line is closed.</p></div><span class="tag ruled">Ruled out</span></li>
+      <li><time datetime="2026-11-29">29 Nov</time><div><h3>Rebuilding bone outside the scanned window</h3><p>Shown only a slab of a bone, as when a scan stops short, the pretrained model rebuilt the rest with about 32% less error than the comparison baseline, on three independent runs.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-29">29 Nov</time><div><h3>From X-ray-like images to bone outlines</h3><p>A small network trained on X-ray images simulated from CT outlined both hips at 0.96 Dice and both femurs at 0.96 to 0.97 on held-out images. These are simulated X-rays; real radiographs are not yet tested.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-29">29–30 Nov</time><div><h3>Other ways to pretrain, and longer pretraining: no</h3><p>Four alternatives, including two joint-embedding (JEPA-style) objectives, a masked-autoencoder baseline and a pretraining run six times longer on a pelvis-heavy mix, scored 7.74 to 8.25 mm against 7.67 for the current recipe on the 170 real cases. Seed-to-seed noise is about 0.25 mm, so none is a real gain.</p></div><span class="tag ruled">Ruled out</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Training longer on fractures is the lever that still works</h3><p>On the same pretrained model, doubling fine-tuning from 20,000 to 40,000 steps cut error from 7.67 to 7.30 mm, while going from 8,000 to 16,000 simulated fractures moved it less than 0.15 mm. One run per setting; a second run and an 80,000-step run are under way.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Finding the break with no labels</h3><p>On real fracture CTs, a model trained only to predict hidden patches of bone ranks the patches near a break above the rest of the same pelvis, AUROC 0.78 against 0.55 for the same model untrained. Nobody marked a fracture for it.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Our stress simulator agrees with an independent solver</h3><p>On 10 pelvises under 2 loads, our finite-element results match the open-source CalculiX solver: R² 0.993, peak stress within 2.1%, forces balanced. Two field-level checks narrowly miss because of how stress is averaged on a coarse mesh; the peak is stable.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>A stress preview that ranks designs</h3><p>On 121 held-out pelvises, shape plus CT density predicts peak stress within about 7% (median), puts the hotspot within about 4.5 mm and ranks cases by stress at Spearman 0.80 to 0.87, passing all three screening bars on three runs. Shape alone, and a pretrained 3D CT model, fail the ranking bar.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Femur strength against a published model: failed</h3><p>Our simplified sideways-fall setup did not reproduce a published, validated model's strength estimates on 100 public femur CTs: R² 0.14 against a pass bar of 0.80. The boundary conditions are the likely gap, and a corrected setup is running.</p></div><span class="tag ruled">Missed</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Checking another tool's segmentations: no</h3><p>Using the shape model to flag and repair errors in a widely used CT segmentation tool made its masks slightly worse (hard cases 0.507 against 0.512 Dice) and could not tell bad masks from good (AUROC 0.53). Most errors were numbering slips between vertebrae and ribs, which shape alone cannot see.</p></div><span class="tag ruled">Ruled out</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Synthetic skull defects still look synthetic</h3><p>A simple classifier tells our simulated skull defects from 29 real surgical ones almost perfectly. Two rounds of generator fixes narrowed the gap but did not close it, so skull implant results stay labelled as synthetic-defect results.</p></div><span class="tag ruled">Missed</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><div><h3>Tumour texture: a small lift</h3><p>Adding local CT texture to shape and intensity raised per-point pancreatic tumour detection from 0.56 to 0.62 AUROC on 20 public cases. The gain clears its bar, but the absolute level is weak.</p></div><span class="tag result">Result</span></li>
+      <li><time datetime="2026-12-01">From 1 Dec</time><div><h3>Next</h3><p>An 80,000-step fracture fine-tune; CT texture as a second input to fix fragment rotation; the corrected femur check; a first femur-and-hip-stem simulation campaign, so stress predictions include an implant; and two pilots beyond medicine, on asteroid interiors and rock permeability.</p></div><span class="tag queued">Queued</span></li>
     </ol>
   </div>
 </section>
@@ -721,8 +731,71 @@ section.band.motion { background: var(--drape); color: var(--drape-ink); }
     <div class="head prose">
       <p class="eyebrow">Evidence</p>
       <h2 id="evidence-title">What the results show.</h2>
-      <p class="lead">Nine findings carry the case, recent ones first. The two newest, from November, take the model past the pelvis and ribs: to stress inside bone, and to skulls, teeth, the heart and vessels. Each was tested against a control chosen to catch wishful thinking, and each is shown with its numbers.</p>
+      <p class="lead">Eleven findings carry the case, recent ones first. The two newest, from the end of November, show a stress preview that passes screening bars and that longer fine-tuning is still the lever that works. The two before them take the model past the pelvis and ribs: to stress inside bone, and to skulls, teeth, the heart and vessels. Each was tested against a control chosen to catch wishful thinking, and each is shown with its numbers.</p>
     </div>
+
+    <article class="proof" aria-labelledby="pstress">
+      <div class="proof-head">
+        <h3 id="pstress">A stress preview from shape plus CT density passes screening bars on three runs.</h3>
+        <div><div class="num">0.80–0.87</div><div class="num-d">Spearman rank correlation of predicted against simulated peak stress on 121 held-out pelvises (bar 0.80). Median peak error 6.7–7.2%, hotspot within 4.3–4.5 mm.</div></div>
+      </div>
+      <div class="figs2">
+        <figure class="fig">
+          <div class="fig-t">Does it rank cases by stress?</div>
+          <div class="fig-s">Spearman ρ of per-case peak stress, 121 held-out pelvises. Higher is better. Bar marks show the range over runs.</div>
+          <div class="chart" id="c-sp-rank"></div>
+        </figure>
+        <figure class="fig">
+          <div class="fig-t">How far off is the peak?</div>
+          <div class="fig-s">Median error in peak (99th percentile) von Mises stress, %. Lower is better. Screening bar: 15%.</div>
+          <div class="chart" id="c-sp-peak"></div>
+          <div class="legend"><span><i class="sw ours"></i>MedSpatial shape plus CT density</span><span><i class="sw hollow"></i>Shape alone, or a pretrained 3D CT model</span></div>
+        </figure>
+      </div>
+      <div class="proof-body" style="grid-template-columns:minmax(0,1fr);gap:8px">
+        <div class="prose">
+          <p>An engineer comparing implant designs needs three things from a fast preview: roughly the right peak stress, the hotspot in the right place, and the designs in the right order. We set those as pass bars before scoring: median peak error at most 15%, hotspot within 10 mm, rank correlation at least 0.80.</p>
+          <p class="muted">Every arm gets the peak and the hotspot within the bars. Only the arms that read CT density rank the cases well enough. Separately, our simulator agrees with the independent CalculiX solver (R² 0.993, peak within 2.1%), but our femur strength set-up did not yet reproduce a published validated model, and is being corrected.</p>
+        </div>
+        <div><details class="nums"><summary>Show the numbers</summary><div class="scroll"><table>
+          <thead><tr><th>Model, run</th><th class="n">Peak error</th><th class="n">Hotspot, mm</th><th class="n">Spearman ρ</th></tr></thead>
+          <tbody>
+            <tr><td>Shape plus density, run 1</td><td class="n">6.8%</td><td class="n">4.5</td><td class="n">0.87</td></tr>
+            <tr><td>Shape plus density, run 2</td><td class="n">7.2%</td><td class="n">4.3</td><td class="n">0.80</td></tr>
+            <tr><td>Shape plus density, run 3</td><td class="n">6.7%</td><td class="n">4.3</td><td class="n">0.82</td></tr>
+            <tr><td>Shape alone, two encoders</td><td class="n">10.3–10.5%</td><td class="n">5.7</td><td class="n">0.71–0.74</td></tr>
+            <tr><td>Pretrained 3D CT model</td><td class="n">11.7%</td><td class="n">5.3</td><td class="n">0.67</td></tr>
+          </tbody></table>
+          <p class="muted" style="font-size:13px;margin-top:8px">Shape-alone and 3D CT rows are one run each. A variant on an older encoder passed on two of three runs.</p></div></details></div>
+      </div>
+      <p class="test"><b>How it was tested</b>121 pelvises from public CT kept out of training, one fixed load case, intact bone with no implant. The reference stresses are our own finite-element simulations, now cross-checked against CalculiX, not physical measurements. This is a screening result on simulations, not a validated engineering or clinical tool.</p>
+    </article>
+
+    <article class="proof" aria-labelledby="pft">
+      <div class="proof-head">
+        <h3 id="pft">More fine-tuning still helps fractures. More data and new pretraining tasks have stopped helping.</h3>
+        <div><div class="num">−0.37 mm</div><div class="num-d">on 170 real pelvic fractures from doubling fine-tuning steps, 7.67 to 7.30 mm. Every alternative pretraining recipe landed within seed noise or worse.</div></div>
+      </div>
+      <div class="figs2">
+        <figure class="fig">
+          <div class="fig-t">Fine-tuning steps</div>
+          <div class="fig-s">Mean fragment error on 170 real cases, mm, lower is better. 16,000 simulated fractures. One run each.</div>
+          <div class="chart" id="c-ft-steps"></div>
+        </figure>
+        <figure class="fig">
+          <div class="fig-t">Simulated training fractures</div>
+          <div class="fig-s">Same, at 20,000 fine-tuning steps. One run each. The shaded band is about ±0.25 mm of seed noise around the 16,000 run.</div>
+          <div class="chart" id="c-ft-data"></div>
+        </figure>
+      </div>
+      <div class="proof-body" style="grid-template-columns:minmax(0,1fr);gap:8px">
+        <div class="prose">
+          <p>A study written before it ran asked which of three levers still moves the real-fracture score: how long the model fine-tunes, how many simulated fractures it sees, and how it is pretrained. Only the first one moved it clearly.</p>
+          <p class="muted">Pretraining alternatives on the same budget: a pelvis-heavy run six times longer, 7.74 mm; a larger, checked practice pool, 7.80; two joint-embedding objectives, 7.92 and 8.03; a masked-autoencoder baseline, 8.25; against 7.67 for the current recipe. With the encoder frozen, one joint-embedding model edged ahead by 0.14 mm, just short of its 0.15 mm bar.</p>
+        </div>
+      </div>
+      <p class="test"><b>How it was tested</b>All arms start from the same pretrained encoder and are scored on the same 170 real fractures with surgeon-verified positions; no real fracture is used in training. This shorter recipe is cheaper than the one behind the best result (6.94 mm), so the numbers compare arms with each other, not with that result. A second run of the 40,000-step arm and an 80,000-step arm are running now.</p>
+    </article>
 
     <article class="proof" aria-labelledby="pfea">
       <div class="proof-head">
@@ -1251,7 +1324,9 @@ section.band.motion { background: var(--drape); color: var(--drape-ink); }
         <li><b>Research stage.</b> Nothing here is a clinical claim, and MedSpatial is not a medical device.</li>
         <li><b>Not yet the most accurate.</b> Scored the way the best published pelvic reduction system is scored, our model has about twice its error: 5.0 mm and 10° against 2.3 mm and 4.5°, on different cases. Fracture reduction is our test of pretraining, not a claim of state of the art.</li>
         <li><b>Five anatomies, early on three.</b> Pretraining has helped pelvic fractures and rib labelling across repeated runs. Skulls, teeth, and the heart and vessels have one or two runs each. A general model still trails the specialists pretrained on ribs or pelves.</li>
-        <li><b>Stress results are simulated.</b> Stress predictions are scored against our own finite-element simulations, not against measurements on real bone. The next check compares our simulations with a published, validated model on 101 femur CTs; a test against lab strain measurements is still to come.</li>
+        <li><b>Stress results are simulated, and only for intact bone.</b> Predictions are scored against our own finite-element simulations. Those now agree with an independent solver, but not yet with a published, validated femur strength model, and no simulation includes an implant yet. A test against lab strain measurements is still to come.</li>
+        <li><b>A first product, not yet available.</b> We are working toward a fast stress preview for implant engineers: stress from a CT and a design in seconds, to screen options before full simulation. It needs implants in the simulations and physical validation first.</li>
+        <li><b>Recent negatives.</b> Repairing other tools’ segmentations, more points per bone, alternative pretraining tasks and our first realistic skull-defect generator did not work. Each is recorded above with its numbers.</li>
         <li><b>Bigger helps only with care, broader not yet.</b> A model about eight times larger helped fractures only once it was fine-tuned more gently, and adding soft tissue to practice did not help the bone tasks. Practising on more people helped fractures but not ribs.</li>
         <li><b>The sacrum and small fragments are the frontier.</b> The model places the sacrum about right but does not yet get its rotation; mirror-image guesses did not fix that.</li>
         <li><b>Small pieces carry the most error.</b> Every size of fragment improves, but in the 25 October model the smallest quarter was still about 11 mm off on average, against 6 mm for the largest.</li>
@@ -1492,6 +1567,55 @@ const PELVIS = {"p":[79,0,81,-62,-37,-113,-131,13,63,89,-24,-75,-25,-57,14,-2,64
       { n: '45 to 236 cm³', a: 10.56, b: 7.12, right: '54% placed' },
       { n: 'Largest, over 236 cm³', a: 8.62, b: 5.96, right: '71% placed' },
     ],
+  }));
+
+  /* Stress preview and fine-tune scaling (30 Nov) */
+  mount('c-sp-rank', (host, w, bind) => hbars(host, w, bind, {
+    label: 'Spearman rank correlation of peak stress: shape plus density 0.80 to 0.87 over three runs, shape alone 0.71 and 0.74, pretrained 3D CT model 0.67; bar 0.80',
+    max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], tickFmt: v => v.toFixed(2), fmt: v => v.toFixed(2), ref: 0.80, refClass: 's-amber', refLabel: 'Bar 0.80',
+    rows: [
+      { n: 'Shape plus CT density, 3 runs', v: 0.83, lo: 0.80, hi: 0.87, o: true, note: 'runs 0.87 / 0.80 / 0.82' },
+      { n: 'Shape alone', v: 0.74, note: 'one run; 0.71 with an older encoder' },
+      { n: 'Pretrained 3D CT model', v: 0.67, note: 'one run' },
+    ],
+  }));
+  mount('c-sp-peak', (host, w, bind) => hbars(host, w, bind, {
+    label: 'Median peak stress error: shape plus density about 7 percent, shape alone 10.3 percent, pretrained 3D CT model 11.7 percent; bar 15 percent',
+    max: 20, ticks: [0, 5, 10, 15, 20], tickFmt: v => v + '%', fmt: v => v.toFixed(1) + '%', ref: 15, refClass: 's-amber', refLabel: 'Bar 15%',
+    rows: [
+      { n: 'Shape plus CT density, 3 runs', v: 6.9, lo: 6.7, hi: 7.2, o: true, note: 'runs 6.8 / 7.2 / 6.7%' },
+      { n: 'Shape alone', v: 10.3, note: 'one run' },
+      { n: 'Pretrained 3D CT model', v: 11.7, note: 'one run' },
+    ],
+  }));
+  function ftline(host, w, bind, cfg) {
+    const H = 230, m = { l: 40, r: 26, t: 22, b: 44 };
+    const svg = svgFor(host, w, H, cfg.label);
+    const X = i => m.l + i / (cfg.pts.length - 1) * (w - m.l - m.r);
+    const Y = v => m.t + (cfg.max - v) / (cfg.max - cfg.min) * (H - m.t - m.b);
+    if (cfg.band) S('rect', { x: m.l, width: w - m.l - m.r, y: Y(cfg.band[1]), height: Y(cfg.band[0]) - Y(cfg.band[1]), class: 'm-base', opacity: 0.18 }, svg);
+    cfg.ticks.forEach(v => {
+      S('line', { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v), class: 'gridline' }, svg);
+      T(svg, m.l - 8, Y(v) + 4, v.toFixed(1), 't-num t-axis', 'end');
+    });
+    T(svg, m.l - 8, m.t - 8, 'mm', 't-axis', 'end');
+    cfg.pts.forEach(([lab], i) => T(svg, X(i), H - 24, lab, 't-num t-axis', 'middle'));
+    T(svg, (m.l + w - m.r) / 2, H - 4, cfg.xlab, 't-axis', 'middle');
+    S('polyline', { points: cfg.pts.map(([, v], i) => `${X(i)},${Y(v)}`).join(' '), fill: 'none', class: 's-ours', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    cfg.pts.forEach(([lab, v], i) => {
+      S('circle', { cx: X(i), cy: Y(v), r: 8.5, class: 'm-surface' }, svg);
+      const d = S('circle', { cx: X(i), cy: Y(v), r: 6, class: 'm-ours' }, svg);
+      T(svg, X(i) + (i === cfg.pts.length - 1 ? -12 : 12), Y(v) - 10, v.toFixed(2), 't-num t-ink t-strong', i === cfg.pts.length - 1 ? 'end' : 'start');
+      bind(d, `${lab} ${cfg.unit}: <b>${v.toFixed(2)} mm</b>`);
+    });
+  }
+  mount('c-ft-steps', (host, w, bind) => ftline(host, w, bind, {
+    label: 'Fragment error by fine-tuning steps: 10k 8.02, 20k 7.67, 40k 7.30 mm', min: 7.0, max: 8.3, ticks: [7.2, 7.6, 8.0],
+    xlab: 'fine-tuning steps', unit: 'steps', pts: [['10k', 8.02], ['20k', 7.67], ['40k', 7.30]],
+  }));
+  mount('c-ft-data', (host, w, bind) => ftline(host, w, bind, {
+    label: 'Fragment error by simulated training fractures: 4k 8.01, 8k 7.82, 16k 7.67 mm', min: 7.0, max: 8.3, ticks: [7.2, 7.6, 8.0], band: [7.42, 7.92],
+    xlab: 'simulated training fractures', unit: 'simulated fractures', pts: [['4k', 8.01], ['8k', 7.82], ['16k', 7.67]],
   }));
 
   /* Pretraining scans ladder */
@@ -1884,7 +2008,7 @@ const PELVIS = {"p":[79,0,81,-62,-37,-113,-131,13,63,89,-24,-75,-25,-57,14,-2,64
     { id: 'ribs', ring: 0, ang: -18, name: 'Rib labelling', cur: 'Rib cage', goal: 'Each rib identified', dev: 'Fixation and reporting', des: 'Which rib, and where it is broken', today: 'From 10 labelled cases: 0.89 overlap on a sealed test of 160 cases after rib-cage practice, against 0.74 from scratch. A model that never saw a rib reaches 0.86.', data: 'RibSeg v2: 660 public CT cases with 15,466 labelled ribs, research use.' },
     { id: 'teeth', ring: 1, ang: 135, name: 'Teeth and orthodontics', cur: 'Intraoral scan', goal: 'Target alignment', dev: 'Aligners and appliances', des: 'A treatment and appliance sequence', today: 'Early result: from 5 labelled scans, the pelvis-pretrained model segments teeth at 0.51 mean IoU, against 0.43 from scratch, in one short run.', data: '1,800 public intraoral scans with 23,999 labelled teeth.' },
     { id: 'cranial', ring: 0, ang: 198, name: 'Cranial implants', cur: 'Skull with a defect', goal: 'Intact skull contour', dev: 'Patient-specific implant', des: 'Implant geometry that fits the defect', today: 'Dice 0.79 on the public SkullBreak test from a pelvis-pretrained model, against 0.63 from scratch. Published systems reach about 0.87, so this is transfer, not a record.', data: 'SkullBreak: public skulls with synthetic defects, research use.' },
-    { id: 'stress', ring: 1, ang: 225, name: 'Bone stress and implant loads', cur: 'Bone shape and CT density', goal: 'Stress under load', dev: 'Plates, screws and implants', des: 'Fast stress estimates to screen designs', today: 'Interior stress R² 0.71 from 25 simulated pelvises, against 0.60 for a pretrained 3D CT model trained on 221. Scored against simulations, not physical tests.', data: 'Simulations built from public TotalSegmentator CT.' },
+    { id: 'stress', ring: 1, ang: 225, name: 'Bone stress and implant loads', cur: 'Bone shape and CT density', goal: 'Stress under load', dev: 'Plates, screws and implants', des: 'Fast stress estimates to screen designs', today: 'On 121 held-out pelvises, shape plus CT density predicts peak stress within about 7% and ranks cases at Spearman 0.80 to 0.87, on three runs. Scored against simulations of intact bone, not physical tests.', data: 'Simulations built from public TotalSegmentator CT.' },
     { id: 'cleft', ring: 2, ang: -120, origin: true, name: 'Cleft care', cur: 'Infant cleft scan', goal: 'Presurgical alignment', dev: 'Nasoalveolar molding appliance', des: 'A sequence of appliances', today: 'Where MedSpatial began. MoldStudio designs these appliances, and a shared anatomy model is meant to make a few dozen scans enough.', data: 'A few dozen scans, and always scarce.' },
     { id: 'jaw', ring: 2, ang: -60, name: 'Jaw reconstruction', cur: 'Jaw defect and fibula', goal: 'Restored jaw and bite', dev: 'Fibula free flap and plates', des: 'Cutting guides and a segment plan', today: 'Needs bone, vessels and soft tissue in one model of the patient.', data: 'Long-term vision.' },
     { id: 'joint', ring: 2, ang: 0, name: 'Joint replacement', cur: 'Pelvis and femur', goal: 'Restored biomechanics', dev: 'Hip or knee implant system', des: 'Implant size and orientation', today: 'Pelvic anatomy is already the project’s home ground.', data: 'Long-term vision.' },
