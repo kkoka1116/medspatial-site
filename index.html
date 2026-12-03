@@ -584,7 +584,7 @@ footer p { max-width: 110ch; }
         <figcaption class="cap"><b>Generated stand-in.</b> Randomly packed spherical grains and a simple flow sketch, not a real rock sample or a simulation result.</figcaption>
       </figure>
       <div class="side">
-        <div class="box"><h4>First run · did not pass</h4><p>Trained on the public DeePore set (17,700 samples at 256³ voxels), our first model missed all three published bars. Pretraining still beat the same network trained from scratch (R² 0.76 against 0.65), so the idea is not dead, but the model is not good enough yet.</p></div>
+        <div class="box"><h4>First run · did not pass</h4><p>Trained on the public DeePore set (17,700 samples at 256³ voxels), our first model missed all three published bars. Pretraining still beat the same network trained from scratch (R² 0.76 against 0.65), so the idea is not dead, but the model is not good enough yet. It also only just beats a classical porosity formula (Kozeny–Carman with fitted exponents: 0.887 against our 0.902).</p></div>
         <div class="box"><h4>Against the bars, fixed in advance</h4><div class="chart" id="c-terra"></div><p>Bars are DeePore’s published accuracy for each property (log R²). The real-rock test on Digital Rocks waits until these pass.</p></div>
         <div class="box"><h4>Why this one</h4><p>Of ten problems outside medicine we ranked by impact and fit, rock permeability had the best mix of public data, a clear benchmark and a real use. Battery electrodes are next in line.</p></div>
       </div>
