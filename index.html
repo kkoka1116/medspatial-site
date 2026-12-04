@@ -408,7 +408,7 @@ footer p { max-width: 110ch; }
     </div>
 
     <div class="kpis">
-      <div class="kpi"><span class="v" data-count="6.79" data-dec="2">6.79<small>mm</small></span><span class="d">mean fragment error on 170 real pelvic fractures, trained on simulated fractures only, mean of three runs. After fine-tuning on 82 real cases: 6.6 mm on 88 sealed ones (5 Nov).</span></div>
+      <div class="kpi"><span class="v" data-count="6.79" data-dec="2">6.79<small>mm</small></span><span class="d">mean fragment error on 170 real pelvic fractures, trained on simulated fractures only, mean of three runs; pretraining saw unlabelled scans of 73 of the 170 patients. After fine-tuning on 82 real cases: 6.6 mm on 88 sealed ones (5 Nov).</span></div>
       <div class="kpi"><span class="v" data-count="0.144" data-dec="3">0.144<small>field error</small></span><span class="d">for a coarse stress simulation after our learned correction, down from 0.231, on 121 held-out pelvises (trained on 282 others, two runs).</span></div>
       <div class="kpi"><span class="v" data-count="0.79" data-dec="2">0.79<small>Dice</small></span><span class="d">skull implant shape on the public SkullBreak test from a pelvis-pretrained model, against 0.63 from scratch.</span></div>
       <div class="kpi"><span class="v" data-count="5">5<small>anatomies</small></span><span class="d">where pretraining beat training from scratch: pelvis, ribs, skull, teeth, and the heart and vessels.</span></div>
@@ -456,7 +456,7 @@ footer p { max-width: 110ch; }
 
     <div class="figbox" style="margin-top:44px">
       <p class="t">Fragment error on 170 real pelvic fractures, best result to date</p>
-      <p class="s">Mean distance from each fragment to its surgeon-verified position, mm, lower is better. Every model here trained on simulated fractures only. Steps: first learned model, longer training, anatomy pretraining, stronger pretraining, a new pretraining task, fresh simulated fractures at every step. Hover a point for detail.</p>
+      <p class="s">Mean distance from each fragment to its surgeon-verified position, mm, lower is better. Every model here trained on simulated fractures only, but its pretraining saw unlabelled scans of 73 of these 170 patients, so these numbers may be slightly optimistic; a clean re-run is planned. Steps: first learned model, longer training, anatomy pretraining, stronger pretraining, a new pretraining task, fresh simulated fractures at every step. Hover a point for detail.</p>
       <div class="chart" id="c-frac"></div>
     </div>
     <div class="grid2" style="margin-top:18px">
@@ -631,7 +631,7 @@ footer p { max-width: 110ch; }
     </div>
     <ul class="gaps">
       <li><b>Research stage.</b> Nothing here is a clinical claim, and no product is available yet. Innerform Med is not a medical device.</li>
-      <li><b>Not yet the most accurate at fractures.</b> On the best published pelvic reduction system’s own metric, we are at about 5.0 mm against its 2.3 mm, on different cases from the same challenge.</li>
+      <li><b>Not yet the most accurate at fractures.</b> On the best published pelvic reduction system’s own metric, we are at about 5.0 mm against its 2.3 mm, on different cases from the same challenge, and our pretraining saw some of those patients’ scans.</li>
       <li><b>Stress results are simulated, for intact bone.</b> They are scored against our own finite-element simulations, which match an independent solver and, after a fix, a published femur strength model. No implant and no physical strain test yet.</li>
       <li><b>Beyond medicine, early and mixed.</b> Astro’s first model beats per-body fitting only at low noise, Terra’s first run missed its bars, and Stella has not run.</li>
     </ul>
