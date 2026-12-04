@@ -272,6 +272,40 @@ footer p { max-width: 110ch; }
 .logcount { font: 500 12px/1 var(--f-mono); color: var(--ink-3); margin: 0 0 10px; }
 .dcard { transition: transform .25s ease, border-color .25s ease; }
 .dcard:hover { transform: translateY(-3px); border-color: var(--c); }
+
+/* Mendfield + new figures (3 Dec 2026) */
+.mend { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .mend { grid-template-columns: minmax(0, 1fr); } }
+.mend .vp-wide { aspect-ratio: 4 / 3.4; }
+.mscores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mscore { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
+.mscore .k { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.mscore .v { font: 400 40px/1 var(--f-serif); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.mscore .v small { font: 500 12px var(--f-mono); color: var(--ink-3); margin-left: 3px; }
+.mscore.pl .v { color: var(--med); }
+.mscore.sd .v { color: var(--astro); }
+.mrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.mbtn { font: 500 12px/1 var(--f-mono); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.mbtn:hover { border-color: var(--ink-3); }
+.mbtn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.mbtn.pri { background: var(--med); border-color: var(--med); color: #fff; }
+.mbtn:disabled { opacity: .45; cursor: default; }
+.mbtn i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.mpad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mpad .mbtn { justify-content: center; }
+.mlab { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+#mend-trace { width: 100%; height: auto; display: block; }
+#mend-trace text { font: 400 10px var(--f-mono); fill: var(--ink-3); }
+.mres { font-size: 14px; line-height: 1.5; color: var(--ink); border-left: 2px solid var(--med); padding-left: 10px; }
+.mlog { list-style: none; margin: 0; padding: 0; max-height: 132px; overflow: auto; font: 400 11.5px/1.5 var(--f-mono); color: var(--ink-3); }
+.mlog li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--rule); }
+.mlog li b { color: var(--ink); font-weight: 500; }
+.mend [hidden] { display: none !important; }
+.mkey { display: inline-block; width: 14px; height: 2px; background: #4fb3c9; vertical-align: 3px; margin-right: 6px; }
+.scorehead { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; margin: 6px 0 12px; font: 400 14px var(--f-mono); color: var(--ink-3); }
+.scorehead b { font: 400 30px/1 var(--f-serif); color: var(--ink); margin-right: 4px; }
+.scorekey { display: flex; flex-wrap: wrap; gap: 16px; font: 400 12px var(--f-mono); color: var(--ink-3); }
+.scorekey i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 </style>
 </head>
 <body>
@@ -281,6 +315,7 @@ footer p { max-width: 110ch; }
     <a class="brand" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m0" pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="m1" pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path class="m2" pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle class="m3" cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><span class="wm"><span class="lite">Inner</span>form</span></a>
     <ul>
       <li><a href="#med">Med</a></li>
+      <li class="opt"><a href="#mendfield">Mendfield</a></li>
       <li><a href="#astro">Astro</a></li>
       <li><a href="#stella">Stella</a></li>
       <li><a href="#terra">Terra</a></li>
@@ -296,7 +331,7 @@ footer p { max-width: 110ch; }
   <div class="iso-hint" aria-hidden="true">Move across the field · click to drop a core</div>
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Innerform · update 30 November 2026</p>
+      <p class="eyebrow">Innerform · update 3 December 2026</p>
       <h1>Learn the shape.<span class="thin">Infer what is inside.</span></h1>
       <p class="lead">We build 3D models that learn the shape of things from data nobody had to label, then predict what shape alone cannot show: how bone carries load, how mass is spread through an asteroid, where a fusion magnet must sit, how fluid moves through rock.</p>
       <div class="cta"><a class="btn primary" href="#med">See the work</a><a class="btn ghost" href="#research">Read the research log</a></div>
@@ -334,10 +369,10 @@ footer p { max-width: 110ch; }
     </div>
 
     <div class="divs" style="margin-top:28px">
-      <a class="dcard" href="#med" style="--c:var(--med)"><span class="dname"><em>Innerform</em> <span>Med</span></span><span class="pill ok">Results · first product next</span><p>Anatomy. Fracture planning, stress inside bone, implants. Most of our evidence lives here.</p><span class="dstat">6.6 mm on 88 sealed real fractures</span></a>
-      <a class="dcard" href="#astro" style="--c:var(--astro)"><span class="dname"><em>Innerform</em> <span>Astro</span></span><span class="pill wait">Pilot · runs from 4 Dec</span><p>Asteroid interiors from shape and gravity, with one model shared across bodies.</p><span class="dstat">Code and data ready; not trained yet</span></a>
+      <a class="dcard" href="#med" style="--c:var(--med)"><span class="dname"><em>Innerform</em> <span>Med</span></span><span class="pill ok">Results · first product next</span><p>Anatomy. Fracture planning, stress inside bone, implants. Most of our evidence lives here.</p><span class="dstat">6.8 mm on 170 real fractures, trained on simulation</span></a>
+      <a class="dcard" href="#astro" style="--c:var(--astro)"><span class="dname"><em>Innerform</em> <span>Astro</span></span><span class="pill run">Pilot · first model trained</span><p>Asteroid interiors from shape and gravity, with one model shared across bodies.</p><span class="dstat">Beats per-body fitting at low noise only</span></a>
       <a class="dcard" href="#stella" style="--c:var(--stella)"><span class="dname"><em>Innerform</em> <span>Stella</span></span><span class="pill wait">Pilot · approved, not run</span><p>Fusion stellarators. Predicting coil sets for a target plasma shape.</p><span class="dstat">Target: beat 0.133 on CoilStellaration</span></a>
-      <a class="dcard" href="#terra" style="--c:var(--terra)"><span class="dname"><em>Innerform</em> <span>Terra</span></span><span class="pill run">Pilot · data being prepared</span><p>Porous rock. Permeability from 3D micro-CT with fewer simulated labels.</p><span class="dstat">Target: DeePore permeability R² 0.918</span></a>
+      <a class="dcard" href="#terra" style="--c:var(--terra)"><span class="dname"><em>Innerform</em> <span>Terra</span></span><span class="pill wait">Pilot · first run missed</span><p>Porous rock. Permeability from 3D micro-CT with fewer simulated labels.</p><span class="dstat">0.902 against the 0.918 bar</span></a>
     </div>
   </div>
 </section>
@@ -360,7 +395,7 @@ footer p { max-width: 110ch; }
           <div class="hud"><span>FRACTURE REDUCTION<br><b id="frac-phase">Fractured</b></span><span class="r">MEAN OFFSET<br><b id="frac-err">0.0 mm</b></span></div>
           <div class="foot"><span class="ctrl slide"><button type="button" id="frac-play" aria-pressed="true">Auto</button><label>Reduce <input type="range" id="frac-scrub" min="0" max="100" value="0" aria-label="Reduction progress"></label></span><span class="ramp">in place <i style="background:linear-gradient(90deg,#e9e2d3,#f0a23b,#e0452c)"></i> 25 mm</span></div>
         </div>
-        <figcaption class="cap"><b>Illustration, not model output.</b> A public pelvis cut into synthetic fragments with exaggerated displacements. Our best model leaves a mean error of 6.6 mm on 88 sealed real cases.</figcaption>
+        <figcaption class="cap"><b>Illustration, not model output.</b> A public pelvis cut into synthetic fragments with exaggerated displacements. On 170 real fractures our best model still leaves a mean error of 6.8 mm. <a href="#mendfield">Try the puzzle in Mendfield.</a></figcaption>
       </figure>
       <figure style="margin:0">
         <div class="vp vp-tall" id="v-stress">
@@ -373,12 +408,31 @@ footer p { max-width: 110ch; }
     </div>
 
     <div class="kpis">
-      <div class="kpi"><span class="v" data-count="6.6" data-dec="1">6.6<small>mm</small></span><span class="d">mean fragment error on 88 sealed real pelvic fractures, each model scored once. Pretrained, then fine-tuned on 82 other real cases.</span></div>
-      <div class="kpi"><span class="v" data-count="7" data-pre="~">~7<small>%</small></span><span class="d">median peak-stress error on 121 held-out pelvises, on three independent runs; designs ranked at Spearman 0.80–0.87.</span></div>
+      <div class="kpi"><span class="v" data-count="6.79" data-dec="2">6.79<small>mm</small></span><span class="d">mean fragment error on 170 real pelvic fractures, trained on simulated fractures only, mean of three runs; pretraining saw unlabelled scans of 73 of the 170 patients. After fine-tuning on 82 real cases: 6.6 mm on 88 sealed ones (5 Nov).</span></div>
+      <div class="kpi"><span class="v" data-count="0.144" data-dec="3">0.144<small>field error</small></span><span class="d">for a coarse stress simulation after our learned correction, down from 0.231, on 121 held-out pelvises (trained on 282 others, two runs).</span></div>
       <div class="kpi"><span class="v" data-count="0.79" data-dec="2">0.79<small>Dice</small></span><span class="d">skull implant shape on the public SkullBreak test from a pelvis-pretrained model, against 0.63 from scratch.</span></div>
       <div class="kpi"><span class="v" data-count="5">5<small>anatomies</small></span><span class="d">where pretraining beat training from scratch: pelvis, ribs, skull, teeth, and the heart and vessels.</span></div>
     </div>
 
+
+    <div class="grid2" style="margin-top:44px">
+      <figure style="margin:0">
+        <div class="vp vp-tall" id="v-fix">
+          <canvas aria-label="A pelvis coloured by a stress field. Buttons switch between a blurred coarse simulation, the same simulation after a learned correction and the fine reference, or show where a uniform and a learned mesh place their nodes." role="img"></canvas>
+          <div class="hud"><span>STRESS · <span id="fix-kind">FIELD</span><br><b id="fix-name">Coarse 3 mm simulation</b></span><span class="r">ERROR ON THE REAL TEST<br><b id="fix-err">0.231</b></span></div>
+          <div class="foot"><span class="ctrl"><button type="button" data-fix="coarse" aria-pressed="true">Coarse</button><button type="button" data-fix="corr" aria-pressed="false">+ Correction</button><button type="button" data-fix="fine" aria-pressed="false">Fine</button><button type="button" data-fix="uni" aria-pressed="false">Uniform mesh</button><button type="button" data-fix="ada" aria-pressed="false">Learned mesh</button></span><span class="ramp">low <i style="background:linear-gradient(90deg,#3a4f9e,#2f8fc4,#46c2c9,#f8d34a,#ee4a2c)"></i> high</span></div>
+        </div>
+        <figcaption class="cap"><b>Illustrative field on a real pelvis shape; the error numbers are measured.</b> The colouring follows the usual load path, then is blurred and damped to show what a coarse mesh misses. The readout gives each method’s error on 121 held-out pelvises.</figcaption>
+      </figure>
+      <div class="side">
+        <div class="box">
+          <h4>Stress preview · what holds up</h4>
+          <p>A coarse simulation is fast but blurs the peaks. A learned correction, trained on 282 pelvises with fine simulations, sharpens it in under a second. Predicting stress straight from shape and density, with no simulation, did worse than the coarse run, so we dropped it.</p>
+          <div class="chart" id="c-fix"></div>
+          <p class="muted" style="font-size:13px">Relative error of the whole stress field against a fine 2 mm simulation, lower is better. 121 held-out pelvises, scored once. The learned mesh puts the same number of nodes where stress is hardest to resolve; it is not faster yet.</p>
+        </div>
+      </div>
+    </div>
     <div class="grid2" style="margin-top:44px">
       <figure style="margin:0">
         <div class="vp vp-tall" id="v-femur">
@@ -390,19 +444,9 @@ footer p { max-width: 110ch; }
       </figure>
       <div class="side">
         <div class="box">
-          <h4>Instant stress preview · where it stands</h4>
-          <p>From a CT scan and a design, a stress map in seconds instead of a full simulation, so engineers can screen options early.</p>
-          <div style="display:grid;gap:10px;margin-top:6px" data-anim>
-            <div class="bar-row o"><span>Shape + CT density</span><span class="t"><i style="width:83%"></i><span class="bar" style="left:80%"></span></span><span class="n">0.83</span></div>
-            <div class="bar-row"><span>Shape alone</span><span class="t"><i style="width:74%"></i><span class="bar" style="left:80%"></span></span><span class="n">0.74</span></div>
-            <div class="bar-row"><span>3D CT model</span><span class="t"><i style="width:67%"></i><span class="bar" style="left:80%"></span></span><span class="n">0.67</span></div>
-          </div>
-          <p class="muted" style="font-size:13px">Rank correlation of predicted and simulated peak stress, 121 held-out pelvises. The black tick is the 0.80 pass bar. Shape + density is the mean of three runs (0.80 to 0.87).</p>
-        </div>
-        <div class="box">
           <h4>What still has to happen</h4>
           <ul>
-            <li>Our solver matches the independent CalculiX solver (R² 0.993). Our femur strength set-up does not yet match a published validated model (R² 0.14 against a 0.80 bar); a fix is running.</li>
+            <li>Our solver matches the independent CalculiX solver (R² 0.993), and our corrected femur set-up now matches a published, validated sideways-fall model (R² 0.85 against a 0.80 bar). One setting was chosen on those same femurs, so a clean re-test comes next.</li>
             <li>Simulations with an implant in the bone.</li>
             <li>A physical test against measured strain.</li>
           </ul>
@@ -412,12 +456,56 @@ footer p { max-width: 110ch; }
 
     <div class="figbox" style="margin-top:44px">
       <p class="t">Fragment error on 170 real pelvic fractures, best result to date</p>
-      <p class="s">Mean distance from each fragment to its surgeon-verified position, mm, lower is better. Every model here trained on simulated fractures only. Steps: first learned model, longer training, anatomy pretraining, stronger pretraining, a new pretraining task. Hover a point for detail.</p>
+      <p class="s">Mean distance from each fragment to its surgeon-verified position, mm, lower is better. Every model here trained on simulated fractures only, but its pretraining saw unlabelled scans of 73 of these 170 patients, so these numbers may be slightly optimistic; a clean re-run is planned. Steps: first learned model, longer training, anatomy pretraining, stronger pretraining, a new pretraining task, fresh simulated fractures at every step. Hover a point for detail.</p>
       <div class="chart" id="c-frac"></div>
     </div>
     <div class="grid2" style="margin-top:18px">
       <div class="figbox"><p class="t">Pretrained against trained from scratch</p><p class="s">Same network, same labelled data. Higher is better. Hover a bar for the test behind it.</p><div class="legend"><span><i style="background:var(--med)"></i>Pretrained</span><span><i style="background:var(--ink-3)"></i>From scratch</span></div><div class="chart" id="c-pre"></div></div>
-      <div class="figbox"><p class="t">What moves fracture error, and what does not</p><p class="s">Change in mean error on 170 real fractures, mm. Left is better. The shaded band is seed-to-seed noise (±0.25 mm). One run per setting.</p><div class="chart" id="c-lever"></div></div>
+      <div class="figbox"><p class="t">What moves fracture error, and what does not</p><p class="s">Change in mean error on 170 real fractures, mm. Left is better. The shaded band is seed-to-seed noise (±0.25 mm). Mostly one run per setting.</p><div class="chart" id="c-lever"></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MENDFIELD -->
+<section class="band" id="mendfield" data-n="01 · MENDFIELD" style="--c:var(--med)">
+  <div class="wrap">
+    <div class="dhead">
+      <div>
+        <p class="eyebrow">Innerform Med · Mendfield</p>
+        <h2>Put a broken pelvis back, <span class="c">one checked move at a time.</span></h2>
+      </div>
+      <p class="lead">Mendfield is how we frame fracture planning: a puzzle where each move turns one piece by at most 5° or shifts it by at most 2 mm, and every move is scored twice. Are the pieces back where they belong, and does the pelvic ring carry load across its breaks again? Watch the planner, or try it yourself.</p>
+    </div>
+    <div class="mend">
+      <figure style="margin:0">
+        <div class="vp vp-wide" id="v-mend">
+          <canvas aria-label="A pelvis cut into six synthetic fragments, some displaced. Fragments move back step by step; blue lines mark closed contact across the fracture lines." role="img"></canvas>
+          <div class="hud"><span>MENDFIELD<br><b id="mend-phase">Fractured</b></span><span class="r">MOVE<br><b id="mend-step">0</b></span></div>
+          <div class="foot"><span class="ramp">in place <i style="background:linear-gradient(90deg,#e9e2d3,#f0a23b,#e0452c)"></i> far</span><span><span class="mkey"></span>closed contact · drag to turn</span></div>
+        </div>
+        <figcaption class="cap"><b>Illustration, not model output.</b> One public CT pelvis (CTPelvic1K) cut into six synthetic fragments; no patient fracture is shown. The planner here is a scripted stand-in that follows our planner’s rules: find the moved pieces, leave the rest alone, make capped moves, and pick the move that most improves both scores. Its sense of “home” is deliberately a little off, as a real model’s is. “Load path closed” counts contact across the fracture lines, weighted toward the load-bearing ring; it stands in for our finite-element check and is not that check.</figcaption>
+      </figure>
+      <div class="side">
+        <div class="box" style="gap:14px">
+          <div class="mscores">
+            <div class="mscore pl"><div class="k">Back in place</div><div class="v" id="mend-place">0.0<small>mm</small></div></div>
+            <div class="mscore sd"><div class="k">Load path closed</div><div class="v" id="mend-sound">0<small>%</small></div></div>
+          </div>
+          <div class="mrow" role="group" aria-label="Who plays"><button type="button" class="mbtn" id="mend-m-plan" aria-pressed="true">Planner plays</button><button type="button" class="mbtn" id="mend-m-you" aria-pressed="false">You play</button></div>
+          <div class="mrow"><button type="button" class="mbtn pri" id="mend-go">Plan</button><button type="button" class="mbtn" id="mend-one">One move</button><button type="button" class="mbtn" id="mend-new">New break</button><button type="button" class="mbtn" id="mend-home" aria-pressed="true">Home outline</button></div>
+          <div id="mend-you" hidden style="display:grid;gap:8px">
+            <div class="mlab">Pick a piece</div>
+            <div class="mrow" id="mend-chips"></div>
+            <div class="mlab">Push it · 2 mm or 5° per move · keys: arrows, [ ], Q E W S A D</div>
+            <div class="mpad" id="mend-pad"></div>
+          </div>
+          <div><div class="mlab" style="margin-bottom:6px"><span style="color:var(--med)">offset</span> and <span style="color:var(--astro)">closed contact</span>, move by move</div><svg id="mend-trace" viewBox="0 0 300 96" role="img" aria-label="Both scores, move by move"></svg></div>
+          <p class="mres" id="mend-result">Some pieces are knocked out of place. Press Plan to watch the planner.</p>
+          <ol class="mlog" id="mend-log"></ol>
+        </div>
+        <div class="box"><h4>On real fractures</h4><p>The real planner is not this tidy. On 170 public real fractures our best model still leaves 6.8 mm of mean error, against 10.3 mm for leaving every piece where it lies, and the best published system is about twice as accurate as we are. The chart in Innerform Med tracks it.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -430,7 +518,7 @@ footer p { max-width: 110ch; }
         <div class="dlogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--astro)"><path class="m0" pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="m1" pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path class="m2" pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle class="m3" cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><em>Innerform</em> <span>Astro</span></div>
         <h2>What is inside an asteroid, <span class="c">from its shape and its pull.</span></h2>
       </div>
-      <p class="lead">Today each asteroid’s interior is fitted on its own, in minutes to hours. We are training one model across tens of thousands of generated bodies, so a new asteroid’s interior comes with an uncertainty in under a second.</p>
+      <p class="lead">Today each asteroid’s interior is fitted on its own, in minutes to hours. We trained a first model across generated bodies, so a new asteroid’s interior comes with an uncertainty in under a second. It works at low noise and not yet at realistic noise.</p>
     </div>
     <div class="grid2">
       <figure style="margin:0">
@@ -442,7 +530,8 @@ footer p { max-width: 110ch; }
         <figcaption class="cap"><b>Generated body, not a real asteroid.</b> Cross-section shows the density family; arrow colour shows how much the surface gravity differs from a uniform body of the same shape, computed here from point masses.</figcaption>
       </figure>
       <div class="side">
-        <div class="box"><h4>Status</h4><p>A generator for six interior families with point-mass gravity, a loader for real shape models, and the training code are built and tested. Real shapes from DAMIT, NEAR (Eros), OSIRIS-REx (Bennu) and DART (Didymos) are downloaded. The first GPU runs are scheduled from 4 December.</p></div>
+        <div class="box"><h4>First results</h4><p>A first model, trained on generated bodies, guesses an interior in one pass. At low measurement noise its guess beats fitting each body on its own; at higher noise the fit wins, so the next run trains with realistic noise.</p><div class="chart" id="c-astro2"></div><p class="muted" style="font-size:13px">Interior error on 120 fresh generated bodies, lower is better. Wide bar: our model. Thin bar: fitting each body on its own.</p></div>
+        <div class="box"><h4>Real asteroids are subtler</h4><p>From orbit, the interiors of Eros and Bennu move gravity by well under 1%. Most of our training bodies differ by more, so the next training set adds faint interiors.</p><div class="chart" id="c-astro3"></div></div>
         <div class="box"><h4>What we learned before training</h4><p>Mean change in surface gravity against a uniform body of the same shape, from our pilot on generated bodies. Tap a bar to show that interior in 3D.</p><div class="chart" id="c-astro"></div><p class="muted" style="font-size:13px">A small core or void barely shows in gravity, so spin and moment of inertia must carry that signal.</p></div>
         <div class="box"><h4>Pass bars, fixed in advance</h4><p>At least 30% better than assuming a uniform body, beat a shape-only twin model, and log a blind prediction for Dimorphos before Hera’s results.</p></div>
       </div>
@@ -483,7 +572,7 @@ footer p { max-width: 110ch; }
         <div class="dlogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--terra)"><path class="m0" pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="m1" pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path class="m2" pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle class="m3" cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><em>Innerform</em> <span>Terra</span></div>
         <h2>How easily CO₂ moves through rock, <span class="c">from its 3D structure.</span></h2>
       </div>
-      <p class="lead">Whether a rock can store CO₂ depends on its permeability, which today needs a flow simulation on every micro-CT sample. We are testing whether a pretrained 3D model reaches the published accuracy with a quarter of the simulated labels.</p>
+      <p class="lead">Whether a rock can store CO₂ depends on its permeability, which today needs a flow simulation on every micro-CT sample. We tested whether a pretrained 3D model reaches the published accuracy. The first answer is not yet.</p>
     </div>
     <div class="grid2">
       <figure style="margin:0">
@@ -495,8 +584,8 @@ footer p { max-width: 110ch; }
         <figcaption class="cap"><b>Generated stand-in.</b> Randomly packed spherical grains and a simple flow sketch, not a real rock sample or a simulation result.</figcaption>
       </figure>
       <div class="side">
-        <div class="box"><h4>Status</h4><p>Approved and under way: the public DeePore set (17,700 samples at 256³ voxels) is being converted on a free CPU job. Training follows the next GPU review.</p></div>
-        <div class="box"><h4>Pass bars, fixed in advance</h4><div class="chart" id="c-terra"></div><p>Match DeePore’s permeability accuracy (log R² 0.918) with 25% of its labels, or beat it with all of them; then hold within 0.05 on real Digital Rocks samples.</p></div>
+        <div class="box"><h4>First run · did not pass</h4><p>Trained on the public DeePore set (17,700 samples at 256³ voxels), our first model missed all three published bars. Pretraining still beat the same network trained from scratch (R² 0.76 against 0.65), so the idea is not dead, but the model is not good enough yet. It also only just beats a classical porosity formula (Kozeny–Carman with fitted exponents: 0.887 against our 0.902).</p></div>
+        <div class="box"><h4>Against the bars, fixed in advance</h4><div class="chart" id="c-terra"></div><p>Bars are DeePore’s published accuracy for each property (log R²). The real-rock test on Digital Rocks waits until these pass.</p></div>
         <div class="box"><h4>Why this one</h4><p>Of ten problems outside medicine we ranked by impact and fit, rock permeability had the best mix of public data, a clear benchmark and a real use. Battery electrodes are next in line.</p></div>
       </div>
     </div>
@@ -510,6 +599,13 @@ footer p { max-width: 110ch; }
       <p class="eyebrow">Research log</p>
       <h2>Everything we tested, including what failed.</h2>
       <p class="lead">Each experiment states its question, its control and its pass bar before it runs. Results are kept whether they pass or not. Pilots that have not run yet are marked as pilots.</p>
+    </div>
+    <div class="figbox" style="margin-bottom:22px">
+      <p class="t">The scorecard</p>
+      <p class="s">Every logged test, by division and date. Hover or tap a dot for what it tested.</p>
+      <div class="scorehead" id="score-n"></div>
+      <div class="chart" id="c-score"></div>
+      <div class="scorekey" style="margin-top:8px"><span><i style="background:var(--med)"></i>held up</span><span><i style="border:2px solid var(--miss)"></i>did not work</span><span><i style="border:1.6px dashed var(--wait)"></i>pilot announced</span></div>
     </div>
     <div class="filters" role="group" aria-label="Filter the log">
       <input type="search" id="log-q" placeholder="Search the log" aria-label="Search the research log">
@@ -535,9 +631,9 @@ footer p { max-width: 110ch; }
     </div>
     <ul class="gaps">
       <li><b>Research stage.</b> Nothing here is a clinical claim, and no product is available yet. Innerform Med is not a medical device.</li>
-      <li><b>Not yet the most accurate at fractures.</b> On the best published pelvic reduction system’s own metric, we are at about 5.0 mm against its 2.3 mm, on different cases from the same challenge.</li>
-      <li><b>Stress results are simulated, for intact bone.</b> They are scored against our own finite-element simulations, which now match an independent solver but not yet a published femur strength model.</li>
-      <li><b>Beyond medicine, nothing has trained yet.</b> Innerform Astro, Innerform Stella and Innerform Terra are pilots with code, data and pass bars ready.</li>
+      <li><b>Not yet the most accurate at fractures.</b> On the best published pelvic reduction system’s own metric, we are at about 5.0 mm against its 2.3 mm, on different cases from the same challenge, and our pretraining saw some of those patients’ scans.</li>
+      <li><b>Stress results are simulated, for intact bone.</b> They are scored against our own finite-element simulations, which match an independent solver and, after a fix, a published femur strength model. No implant and no physical strain test yet.</li>
+      <li><b>Beyond medicine, early and mixed.</b> Astro’s first model beats per-body fitting only at low noise, Terra’s first run missed its bars, and Stella has not run.</li>
     </ul>
   </div>
 </section>
@@ -558,8 +654,8 @@ footer p { max-width: 110ch; }
 
 <footer>
   <div class="wrap">
-    <p>Innerform Med results use public research data: TotalSegmentator v2.0.1 and v3 (CC BY 4.0), CTPelvic1K (CC BY 4.0), MedPelvis3D v3.0.0 and the PENGWIN pelvic fracture challenge (CC BY-NC 4.0), RibSeg v2 (research use; no licence stated), SkullBreak (CC BY-NC-SA 4.0), Teeth3DS+ (CC BY-NC-ND 4.0), the AVT aortic vessel trees (CC BY 4.0) and AMOS 2022. Stress simulations are our own, built from TotalSegmentator CT. No patient data leaves our own machines. Innerform Astro uses DAMIT shape models (CC BY 4.0) and NASA PDS mission data; Innerform Stella plans to use QUASR, ConStellaration and CoilStellaration; Innerform Terra uses DeePore (licence being confirmed) and Digital Rocks. The hero and Innerform Med renders draw one CTPelvic1K pelvis; every other 3D scene is generated geometry.</p>
-    <p>Updated 30 November 2026 · Research use only · © 2026 Innerform</p>
+    <p>Innerform Med results use public research data: TotalSegmentator v2.0.1 and v3 (CC BY 4.0), CTPelvic1K (CC BY 4.0), MedPelvis3D v3.0.0 and the PENGWIN pelvic fracture challenge (CC BY-NC 4.0), RibSeg v2 (research use; no licence stated), SkullBreak (CC BY-NC-SA 4.0), Teeth3DS+ (CC BY-NC-ND 4.0), the AVT aortic vessel trees (CC BY 4.0) and AMOS 2022. Stress simulations are our own, built from TotalSegmentator CT. No patient data leaves our own machines. Innerform Astro uses DAMIT shape models (CC BY 4.0) and NASA PDS mission data; Innerform Stella plans to use QUASR, ConStellaration and CoilStellaration; Innerform Terra uses DeePore (CC BY 4.0) and Digital Rocks. The hero, Innerform Med and Mendfield renders draw one CTPelvic1K pelvis cut into synthetic fragments; no patient fracture scan appears on this page. Every other 3D scene is generated geometry.</p>
+    <p>Updated 3 December 2026 · Research use only · © 2026 Innerform</p>
   </div>
 </footer>
 
@@ -1046,11 +1142,11 @@ function inGrain(x, y, z, pad) { for (const g of GRAINS) { const dx = x - g.c[0]
 /* ---------- 2D chart: fracture progress ---------- */
 (function chart() {
   const host = document.getElementById('c-frac'); if (!host) return;
-  const pts = [['18 Oct', 1, 8.87, 'First learned model'], ['19 Oct', 2, 7.80, 'Trained three times longer'], ['25 Oct', 8, 7.35, 'Anatomy pretraining'], ['17 Nov', 31, 7.03, 'Stronger pretraining'], ['22 Nov', 36, 6.94, 'New pretraining task']];
+  const pts = [['18 Oct', 1, 8.87, 'First learned model'], ['19 Oct', 2, 7.80, 'Trained three times longer'], ['25 Oct', 8, 7.35, 'Anatomy pretraining'], ['17 Nov', 31, 7.03, 'Stronger pretraining'], ['22 Nov', 36, 6.94, 'New pretraining task'], ['3 Dec', 47, 6.79, 'Fresh simulated fractures, 3-run mean']];
   function render() {
     const w = Math.max(300, host.clientWidth), h = 250, m = { l: 40, r: 16, t: 16, b: 34 }, narrow = w < 520;
-    const X = d => m.l + (d - 0) / 37 * (w - m.l - m.r), Y = v => m.t + (10.6 - v) / (10.6 - 6.5) * (h - m.t - m.b);
-    let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Fragment error falling from 10.26 millimetres for leaving fragments in place to 6.94 millimetres by 22 November">`;
+    const X = d => m.l + (d - 0) / 48 * (w - m.l - m.r), Y = v => m.t + (10.6 - v) / (10.6 - 6.5) * (h - m.t - m.b);
+    let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Fragment error falling from 10.26 millimetres for leaving fragments in place to 6.79 millimetres by 3 December">`;
     [7, 8, 9, 10].forEach(v => { s += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
     s += `<text x="${m.l - 8}" y="${m.t - 4}" text-anchor="end">mm</text>`;
     s += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(10.26)}" y2="${Y(10.26)}" stroke="var(--ink-3)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${w - m.r}" y="${Y(10.26) - 7}" text-anchor="end">Leave every fragment where it lies · 10.26</text>`;
@@ -1114,18 +1210,20 @@ chartHost('c-pre', w => {
 /* ---------- MED: levers ---------- */
 chartHost('c-lever', w => {
   const rows = [
-    ['Fine-tune 10k → 20k steps', -0.35, null, '8.02 → 7.67 mm, same pretrained model'],
-    ['Fine-tune 20k → 40k steps', -0.37, null, '7.67 → 7.30 mm. An 80k run is under way'],
+    ['Fine-tune 10k → 20k steps', -0.15, null, '8.02 → 7.87 mm (20k is a mean of three runs)'],
+    ['Fine-tune 20k → 40k steps', -0.57, null, '7.87 → 7.30 mm'],
+    ['Fine-tune 40k → 60k steps', -0.36, null, '7.30 → 6.94 mm, still no sign of levelling off'],
     ['Simulated fractures 8k → 16k', [-0.15, 0], null, 'Gained under 0.15 mm'],
+    ['Fresh fractures every step', -0.14, null, 'Instead of a fixed set: 0.14 mm better, inside seed noise'],
     ['Other or longer pretraining', [0.07, 0.58], null, 'Two JEPA-style objectives, a masked autoencoder and a 6× longer run: 7.74 to 8.25 mm vs 7.67'],
   ];
-  const lo = -0.5, hi = 0.65, rowH = 50, h = rows.length * rowH + 26, X = v => (v - lo) / (hi - lo) * (w - 8);
-  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Longer fine-tuning lowers error by about 0.35 mm per doubling; more data and other pretraining do not">`;
+  const lo = -0.65, hi = 0.65, rowH = 50, h = rows.length * rowH + 26, X = v => (v - lo) / (hi - lo) * (w - 8);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Longer fine-tuning keeps lowering error through 60k steps; more data, fresh data and other pretraining barely move it">`;
   s += `<rect x="${X(-0.25)}" y="0" width="${X(0.25) - X(-0.25)}" height="${h - 20}" fill="color-mix(in srgb, var(--ink-3) 13%, transparent)" data-tip="Seed-to-seed noise, about ±0.25 mm"/>`;
   [-0.5, -0.25, 0, 0.25, 0.5].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${h - 20}" stroke="${t === 0 ? 'var(--ink)' : 'var(--rule)'}"/><text x="${X(t)}" y="${h - 5}" text-anchor="middle">${t > 0 ? '+' : ''}${t}</text>`; });
   rows.forEach((r, i) => {
     const y = i * rowH + 6, a = Array.isArray(r[1]) ? r[1][0] : Math.min(0, r[1]), b = Array.isArray(r[1]) ? r[1][1] : Math.max(0, r[1]);
-    const good = (Array.isArray(r[1]) ? r[1][1] <= 0 : r[1] < 0), strong = !Array.isArray(r[1]);
+    const good = (Array.isArray(r[1]) ? r[1][1] <= 0 : r[1] < 0), strong = !Array.isArray(r[1]) && Math.abs(r[1]) > 0.25;
     const col = strong ? 'var(--med)' : good ? 'color-mix(in srgb, var(--med) 45%, var(--ink-3))' : 'var(--miss)';
     s += `<text x="0" y="${y + 9}" class="ink">${r[0]}</text>`;
     s += `<rect class="br ${b <= 0 ? 'neg' : ''}" style="--d:${0.1 + i * 0.15}s" data-tip="${esc(r[0] + ': ' + r[3])}" x="${X(a)}" y="${y + 16}" width="${Math.max(2, X(b) - X(a))}" height="14" rx="3" fill="${col}" ${Array.isArray(r[1]) ? 'opacity=".75"' : ''}/>`;
@@ -1180,18 +1278,17 @@ chartHost('c-stella', w => {
 
 /* ---------- TERRA: label efficiency ---------- */
 chartHost('c-terra', w => {
-  const h = 200, m = { l: 40, r: 12, t: 12, b: 30 }, X = v => m.l + v / 100 * (w - m.l - m.r), Y = v => m.t + (0.95 - v) / (0.95 - 0.85) * (h - m.t - m.b);
-  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="DeePore reaches log R squared 0.918 with all labels; our target is the same with a quarter of them">`;
-  s += `<rect class="dot" style="--d:.2s" x="${X(0)}" y="${Y(0.95)}" width="${X(25) - X(0)}" height="${Y(0.918) - Y(0.95)}" fill="color-mix(in srgb, var(--terra) 16%, transparent)" data-tip="Pass zone: at least 0.918 with 25% of the labels"/>`;
-  [0.86, 0.88, 0.9, 0.92, 0.94].forEach(t => { s += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end">${t.toFixed(2)}</text>`; });
-  [0, 25, 50, 75, 100].forEach(t => { s += `<text x="${X(t)}" y="${h - 10}" text-anchor="${t === 0 ? 'start' : t === 100 ? 'end' : 'middle'}">${t}%</text>`; });
-  s += `<text x="${m.l - 6}" y="${m.t - 2}" text-anchor="end">log R²</text><text x="${w - m.r}" y="${Y(0.86) - 6}" text-anchor="end">share of simulated labels →</text>`;
-  s += `<line class="ln" pathLength="1" x1="${X(100)}" x2="${X(25) + 9}" y1="${Y(0.918)}" y2="${Y(0.918)}" stroke="var(--terra)" stroke-width="2" stroke-dasharray="1"/>`;
-  s += `<circle class="dot" style="--d:.1s" cx="${X(100)}" cy="${Y(0.918)}" r="7" fill="var(--ink)" data-tip="DeePore, published: log R² 0.918 for permeability with all labels"/>`;
-  s += `<circle class="dot" style="--d:1.4s" cx="${X(25)}" cy="${Y(0.918)}" r="7" fill="var(--panel)" stroke="var(--terra)" stroke-width="2.5" stroke-dasharray="3 2.5" data-tip="Our target: the same 0.918 with 25% of the labels. Not run yet."/>`;
-  s += `<text class="lbl ink" style="--d:.3s" x="${X(100) - 10}" y="${Y(0.918) - 12}" text-anchor="end">DeePore · 0.918</text>`;
-  s += `<text class="lbl" style="--d:1.5s;fill:var(--terra)" x="${X(25) + 12}" y="${Y(0.918) + 20}">Target · ¼ of the labels · not run</text>`;
-  return s + '</svg>';
+  const rows = [['Permeability', 0.902, 0.918], ['Formation factor', 0.837, 0.880], ['Tortuosity', 0.55, 0.725]];
+  const L = 120, X = v => L + (v - 0.4) / 0.6 * (w - L - 50); let s = '', y = 6;
+  [0.4, 0.6, 0.8, 1.0].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${rows.length * 36 + 4}" stroke="var(--rule)"/><text x="${X(t)}" y="${rows.length * 36 + 18}" text-anchor="middle">${t.toFixed(1)}</text>`; });
+  rows.forEach((r, i) => {
+    s += `<text x="0" y="${y + 17}" class="ink">${r[0]}</text>`;
+    s += `<rect class="br" style="--d:${0.1 + i * 0.15}s" data-tip="${esc(r[0] + ': ours ' + r[1] + ', DeePore bar ' + r[2] + ' (log R²). Missed.')}" x="${X(0.4)}" y="${y + 6}" width="${X(r[1]) - X(0.4)}" height="14" rx="3" fill="var(--terra)"/>`;
+    s += `<line x1="${X(r[2])}" x2="${X(r[2])}" y1="${y + 1}" y2="${y + 25}" stroke="var(--ink)" stroke-width="2.5"/>`;
+    s += `<text class="lbl" style="--d:.9s;font-weight:600" x="${X(Math.max(r[1], r[2])) + 7}" y="${y + 17}">${r[1].toFixed(r[1] < 0.6 ? 2 : 3)}</text>`;
+    y += 36;
+  });
+  return `<svg viewBox="0 0 ${w} ${rows.length * 36 + 24}" role="img" aria-label="First run missed all three bars: permeability 0.902 vs 0.918, formation factor 0.837 vs 0.880, tortuosity 0.55 vs 0.725">${s}</svg>`;
 });
 
 /* ---------- HERO: live isolines, the identity's signature ---------- */
@@ -1248,10 +1345,24 @@ chartHost('c-terra', w => {
 
 /* ---------- research log ---------- */
 const LOG = [
+  ['2026-12-03', 'med', 'Fresh simulated fractures every step: 6.79 mm', 'Mean of three runs on the 170 real fractures, our best so far, still trained on simulation only. Fine-tuning to 60k steps reached 6.94 mm with no sign of levelling off.', 'res'],
+  ['2026-12-03', 'med', 'Moving only the pieces that moved', 'A gate that lets the planner move only fragments it judges displaced cut simulated error from 3.53 to 3.07 mm, but gave no gain on the 170 real fractures (+0.03 mm, within noise): real fragments are nearly all displaced.', 'no'],
+  ['2026-12-02', 'med', 'Our simulated test sets were too easy', 'Our old simulated validation flattered the model by about 1.5 mm. On 300 fresh, harder simulated scenes the same model scores 4.84 mm; we now judge on fresh scenes and on real fractures.', 'no'],
+  ['2026-12-02', 'med', 'Fracture edges and surfaces add nothing', 'Matching the broken edges and surface detail between pieces did no better than overall shape. Dropped.', 'no'],
+  ['2026-12-02', 'med', 'A learned “normal pelvis” score and a learned stop rule', 'Neither a learned energy for what a normal pelvis looks like nor a learned rule for when to stop moving pieces passed its bar.', 'no'],
+  ['2026-12-02', 'med', 'Stress straight from shape loses to a coarse simulation', 'Predicting the stress field directly from shape and CT density had a field error of 0.31, worse than simply running a coarse 3 mm simulation (0.23). Dropped as a product path.', 'no'],
+  ['2026-12-02', 'med', 'Coarse simulation plus a learned correction', 'Trained on 282 pelvises and scored once on 121 others: field error 0.231 → 0.144, two runs. About 40 s of coarse simulation plus under a second of correction.', 'res'],
+  ['2026-12-02', 'med', 'Learning loads instead of simulating them', 'A learned model of how loads combine did no better than adding up simple load cases. Dropped.', 'no'],
+  ['2026-12-03', 'med', 'A learned mesh puts nodes where stress is hard', 'With the same number of nodes, a mesh graded by a learned difficulty map lowered corrected field error from 0.187 to 0.166 against a uniform 4 mm mesh. It is not faster yet.', 'res'],
+  ['2026-12-01', 'med', 'Femur strength now matches a published model', 'After fixing our sideways-fall set-up, it matches a published validated model on public femur CTs at R² 0.85 (bar 0.80). One setting was chosen on the same femurs; a clean re-test is next.', 'res'],
+  ['2026-12-03', 'med', 'Bone remodelling, calibrated', 'Our model of how bone density adapts around an implant, calibrated on two femurs, passed on three held-out ones. An earlier version missed one bar by 0.08.', 'res'],
+  ['2026-12-02', 'astro', 'One model against fitting each asteroid', 'On 120 fresh generated bodies at low noise, the model’s one-pass guess had interior error 0.107 against 0.135 for fitting each body. At higher noise the fit wins, 0.144 against 0.154.', 'res'],
+  ['2026-12-02', 'astro', 'Real asteroids are subtler than our training set', 'From orbit, Eros’s and Bennu’s interiors move gravity by about 0.7% and 0.3%, fainter than most of our generated bodies. The next training set adds faint interiors and mission-level noise.', 'res'],
+  ['2026-12-02', 'terra', 'First rock run misses all three bars', 'Permeability log R² 0.902 against DeePore’s 0.918, formation factor 0.837 against 0.880, tortuosity 0.55 against 0.725. Pretraining beat training from scratch (0.76 against 0.65).', 'no'],
   ['2026-11-30', 'med', 'A stress preview that passes screening bars', 'On 121 held-out pelvises, shape plus CT density predicts peak stress within about 7% (median), puts the hotspot within 4.5 mm and ranks cases at Spearman 0.80 to 0.87, on three runs. Shape alone and a pretrained 3D CT model fail the ranking bar.', 'res'],
   ['2026-11-30', 'med', 'Our stress simulator agrees with an independent solver', 'Against CalculiX on 10 pelvises under 2 loads: R² 0.993, peak within 2.1%, forces balanced. Two field-level checks narrowly miss because of how stress is averaged on a coarse mesh.', 'res'],
   ['2026-11-30', 'med', 'Femur strength against a published model', 'Our simplified sideways-fall set-up did not reproduce a published, validated model on 100 public femur CTs: R² 0.14 against a 0.80 bar. A corrected set-up is running.', 'no'],
-  ['2026-11-30', 'med', 'Longer fine-tuning is the lever that still works', 'Same pretrained model, 170 real fractures: 10k, 20k and 40k fine-tuning steps gave 8.02, 7.67 and 7.30 mm. Going from 8,000 to 16,000 simulated fractures gained under 0.15 mm. One run each; an 80k run is under way.', 'res'],
+  ['2026-11-30', 'med', 'Longer fine-tuning is the lever that still works', 'Same pretrained model, 170 real fractures: 10k, 20k and 40k fine-tuning steps gave 8.02, 7.67 and 7.30 mm. Going from 8,000 to 16,000 simulated fractures gained under 0.15 mm. One run each.', 'res'],
   ['2026-11-30', 'med', 'Finding the break with no labels', 'A model trained only to predict hidden patches of bone ranks patches near a real fracture above the rest of the pelvis: AUROC 0.78 against 0.55 untrained.', 'res'],
   ['2026-11-30', 'med', 'Repairing another tool’s segmentations', 'Using the shape model to fix errors in a widely used CT segmentation tool made masks slightly worse (0.507 against 0.512 Dice on hard cases). Most errors were vertebra and rib numbering slips that shape cannot see.', 'no'],
   ['2026-11-30', 'med', 'Synthetic skull defects still look synthetic', 'A classifier tells our simulated skull defects from 29 real surgical ones almost perfectly. Two rounds of generator fixes did not close the gap.', 'no'],
@@ -1289,6 +1400,256 @@ const LOG = [
   function apply() { const w = (q.value || '').trim().toLowerCase(); let n = 0; ul.querySelectorAll('li').forEach(li => { const ok = (f === 'all' || li.dataset.d === f || (f === 'no' && li.dataset.t === 'no')) && (!w || li.textContent.toLowerCase().includes(w)); li.hidden = !ok; if (ok) n++; }); cnt.textContent = n + ' of ' + LOG.length + ' entries'; }
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { f = b.dataset.f; document.querySelectorAll('[data-f]').forEach(c => c.setAttribute('aria-pressed', String(c === b))); apply(); }));
   q.addEventListener('input', apply); apply();
+})();
+
+
+/* ---------- MED: stress correction + learned mesh (illustrative field, real error numbers) ---------- */
+(function fixScene() {
+  const v = makeView('v-fix', { dist: 3.6, auto: 0.08, pitch: 0.12, yaw: 0.5, still: 1.0 }); if (!v) return;
+  const N = NP, fine = new Float32Array(N), coarse = new Float32Array(N), corr = new Float32Array(N);
+  const R = rng(11), H = i => ((i * 2654435761) >>> 0) % 1000 / 1000;
+  for (let i = 0; i < N; i++) fine[i] = PEL.s[i] / 99;
+  const cellOf = (i, c) => Math.floor(PEL.p[3 * i] / c) + ',' + Math.floor(PEL.p[3 * i + 1] / c) + ',' + Math.floor(PEL.p[3 * i + 2] / c);
+  const acc = new Map();
+  for (let i = 0; i < N; i++) { const k = cellOf(i, 26); const a = acc.get(k) || [0, 0]; a[0] += fine[i]; a[1]++; acc.set(k, a); }
+  for (let i = 0; i < N; i++) { const a = acc.get(cellOf(i, 26)); coarse[i] = clamp(0.1 + 0.72 * a[0] / a[1], 0, 1); corr[i] = clamp(fine[i] + 0.35 * (coarse[i] - fine[i]) * (H(i) < 0.5 ? 0.6 : 0.3) + 0.04 * (H(i * 7 + 3) - 0.5), 0, 1); }
+  // mesh nodes: same count, uniform grid vs placed by difficulty
+  const seen = new Set(), uni = [];
+  for (let i = 0; i < N; i++) { const k = cellOf(i, 13); if (!seen.has(k)) { seen.add(k); uni.push(i); } }
+  const M = uni.length, wts = Array.from({ length: N }, (_, i) => 0.012 + 3 * Math.pow(fine[i], 1.5) + 4 * Math.abs(coarse[i] - fine[i]));
+  const ada = [], taken = new Uint8Array(N); let tot = wts.reduce((a, b) => a + b, 0);
+  while (ada.length < M) { let r = R() * tot, i = 0; for (; i < N - 1; i++) { r -= wts[i]; if (r <= 0) break; } if (taken[i]) continue; taken[i] = 1; ada.push(i); tot -= wts[i]; wts[i] = 0; }
+  const pos = pelPos.slice(), nor = pelNor.slice(), col = new Float32Array(N * 3), tgt = new Float32Array(N * 3);
+  v.pivot.add(new THREE.Points(pointsGeo(pos, nor, col), pointMat(3.6, 1)));
+  const geo = v.pivot.children[v.pivot.children.length - 1].geometry;
+  function nodeCloud(list, c) {
+    const p = new Float32Array(list.length * 3), n = new Float32Array(list.length * 3), cc = new Float32Array(list.length * 3);
+    list.forEach((i, j) => { for (let k = 0; k < 3; k++) { p[3 * j + k] = pelPos[3 * i + k] * 1.004; n[3 * j + k] = pelNor[3 * i + k]; cc[3 * j + k] = c[k]; } });
+    const o = new THREE.Points(pointsGeo(p, n, cc), glowMat(7)); o.visible = false; v.pivot.add(o); return o;
+  }
+  const nU = nodeCloud(uni, [0.85, 0.9, 1.0]), nA = nodeCloud(ada, [1.0, 0.62, 0.3]);
+  const MODES = {
+    coarse: ['FIELD', 'Coarse 3 mm simulation', '0.231', coarse],
+    corr: ['FIELD', 'Coarse + learned correction', '0.144', corr],
+    fine: ['FIELD', 'Fine 2 mm reference', 'reference', fine],
+    uni: ['MESH', 'Uniform 4 mm mesh · nodes', '0.187', null],
+    ada: ['MESH', 'Learned mesh · same node count', '0.166', null],
+  };
+  const kEl = document.getElementById('fix-kind'), nEl = document.getElementById('fix-name'), eEl = document.getElementById('fix-err');
+  function set(m) {
+    const d = MODES[m]; kEl.textContent = d[0]; nEl.textContent = d[1]; eEl.textContent = d[2];
+    const f = d[3] || fine, dim = d[3] ? 1 : 0.32;
+    for (let i = 0; i < N; i++) { const c = R_STRESS(f[i]); tgt[3 * i] = c[0] * dim; tgt[3 * i + 1] = c[1] * dim; tgt[3 * i + 2] = c[2] * dim; }
+    nU.visible = m === 'uni'; nA.visible = m === 'ada';
+    document.querySelectorAll('[data-fix]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fix === m)));
+    if (REDUCE) { col.set(tgt); geo.attributes.col.needsUpdate = true; draw(v, performance.now()); }
+  }
+  document.querySelectorAll('[data-fix]').forEach(b => b.addEventListener('click', () => set(b.dataset.fix)));
+  set('coarse'); col.set(tgt); geo.attributes.col.needsUpdate = true;
+  v.update = (t, dt) => { const a = Math.min(1, dt * 5); let moved = false; for (let i = 0; i < col.length; i++) { const d = tgt[i] - col[i]; if (Math.abs(d) > 0.002) { col[i] += d * a; moved = true; } } if (moved) geo.attributes.col.needsUpdate = true; };
+})();
+
+/* ---------- MENDFIELD: the fracture puzzle ---------- */
+(function mendfield() {
+  const v = makeView('v-mend', { dist: 3.4, auto: 0.05, pitch: 0.18, yaw: -0.55, still: 1.0 }); if (!v) return;
+  const PAIRS = [9,1243,13,1318,13,2286,13,4269,13,7888,13,8060,17,1718,17,2492,24,2948,24,2971,24,5822,24,5845,24,6676,24,6920,24,8714,24,11561,24,11582,36,2961,57,1415,58,1720,58,6979,67,2388,67,8158,68,1161,68,2972,68,8598,68,11466,85,1146,85,2973,85,4106,85,7334,85,10204,98,1637,98,4577,114,10302,118,4432,118,7712,121,1705,121,4637,121,7499,121,9559,137,1642,137,2290,137,9722,146,1299,157,1174,163,1253,163,8365,167,1568,167,3620,167,7372,167,10242,175,7629,175,9918,184,5600,199,2968,215,4826,215,6577,215,8533,215,9440,215,10558,220,2801,256,1193,256,2069,256,2918,256,4985,256,7849,256,9880,256,10720,256,11533,276,2421,276,3981,276,5026,276,5323,276,6849,276,8189,276,10761,280,2083,281,943,283,1453,283,6982,286,1210,286,6253,286,9897,313,1609,313,4551,313,10281,326,1416,326,1740,326,4671,326,7224,326,10096,329,9736,336,6785,342,10173,344,2209,344,2400,344,10857,348,2593,354,1212,354,1516,354,4461,354,7029,354,7321,354,9899,356,1207,373,4523,376,2633,376,4145,376,7006,407,2797,415,1454,415,2739,415,9483,416,1377,416,2472,416,4326,416,7188,416,10483,423,11248,430,3842,438,1945,438,4869,438,10601,457,1772,457,2129,457,4701,457,9380,469,2871,485,1337,485,1970,495,2049,510,1667,515,853,515,2382,515,8152,515,9554,519,2328,521,1012,521,1563,521,2716,521,4507,521,5601,521,6842,521,7367,521,8475,521,8656,521,11346,539,2801,554,1066,565,1398,565,4347,565,7208,565,8402,565,10079,581,1632,581,2087,581,2631,581,4572,581,5002,581,5521,581,7432,581,9823,581,9873,583,2120,583,7895,583,9894,583,10868,585,1699,585,3995,585,6862,585,9730,585,10364,595,7544,601,1665,601,1714,601,7508,602,2198,602,7972,602,10846,602,11460,604,2397,605,1353,605,1542,605,1952,605,2907,605,3270,605,3857,605,5784,605,6725,605,7165,605,7346,605,7736,605,10036,605,10216,605,11523,613,1701,613,2555,613,10366,617,4638,617,6773,617,7500,625,2940,625,11554,627,2485,627,5385,627,8207,628,1947,631,2443,631,8211,641,1387,649,1359,651,2024,662,10838,666,1508,671,11399,672,2826,676,1778,676,10438,676,10979,687,2805,687,4129,687,7872,687,8558,711,1405,711,4354,733,2831,749,2787,755,1852,764,1157,780,941,780,2789,780,2812,780,5671,780,5692,780,8545,780,11413,780,11432,790,1720,790,2011,790,2467,790,3347,790,4651,790,4931,790,5368,790,6220,790,8235,790,9085,790,9187,790,10665,790,11362,794,2234,794,10254,801,4881,801,5672,801,6106,801,7743,801,8972,809,1196,810,2790,839,1327,839,7139,841,2169,846,1496,846,2348,846,2947,846,3732,846,4443,846,5252,846,6605,846,7301,846,8693,846,9468,846,10992,846,11560,855,6785,858,9790,874,1870,875,1904,875,4743,875,8279,875,9095,877,1922,880,1453,892,2415,892,4847,907,1856,930,1271,931,2439,931,7778,931,8664,936,8700,943,2477,943,6145,943,9010,955,2741,955,4598,955,8499,967,2973,967,3636,967,4861,967,7721,967,9373,968,1933,985,2277,1016,2758,1016,3274,1016,3589,1016,5642,1016,6464,1016,8515,1016,9014,1016,9327,1016,10071,1016,11385,1024,1985,1024,3531,1024,9267,1024,10640,1033,8189,1037,1687,1037,7485,1037,7729,1037,8960,1041,2904,1043,2096,1052,3642,1066,9982,1067,2613,1067,8377,1076,1727,1076,9358,1082,2492,1082,8258,1082,11131,1097,2578,1097,5473,1130,3892,1130,5907,1130,8775,1140,1823,1154,2343,1154,10987,1156,2715,1156,9314,1156,10730,1156,11345,1157,2692,1157,2968,1157,5842,1157,6604,1157,8453,1157,9467,1157,11579,1172,1732,1173,1530,1174,2094,1174,3992,1174,8269,1174,8891,1174,11085,1175,2853,1181,2507,1181,5405,1181,5450,1181,6085,1181,8273,1181,8321,1181,9335,1181,10442,1181,11146,1181,11193,1187,7290,1192,2668,1192,2791,1192,8430,1196,2996,1196,3774,1196,5868,1196,5983,1196,7907,1196,8737,1196,10817,1205,2113,1205,7130,1207,2654,1207,4600,1207,5542,1207,7460,1207,8417,1207,9515,1207,11288,1210,10135,1225,7048,1230,4830,1231,7640,1235,2505,1235,8271,1252,2030,1253,2331,1271,2797,1271,5895,1359,2885,1359,3357,1359,5763,1359,8634,1359,10474,1359,11502,1360,9335,1365,2656,1365,6683,1373,2775,1377,8028,1377,10901,1387,5133,1387,5938,1392,2316,1392,5221,1392,7025,1392,8089,1392,10961,1415,2841,1416,2781,1416,9053,1452,7778,1453,2457,1453,3474,1453,3845,1453,5358,1453,6713,1453,8225,1453,9578,1453,11099,1478,2064,1478,7844,1478,9727,1485,8396,1485,11268,1496,6202,1510,2614,1510,3820,1510,6692,1510,8378,1510,11249,1524,4443,1529,2024,1530,1927,1530,2919,1530,8666,1530,11534,1568,3159,1568,6033,1577,4003,1577,4669,1581,2223,1581,4273,1581,5090,1581,5410,1581,7134,1581,7997,1581,9496,1601,2397,1605,6233,1621,2639,1631,5983,1642,8872,1659,3494,1659,8606,1659,11474,1665,7815,1667,9863,1668,2608,1668,6646,1678,2612,1678,2907,1678,3149,1678,5344,1678,6023,1678,8376,1678,9602,1678,11088,1687,3997,1687,6864,1697,2721,1697,6508,1702,2089,1702,3187,1702,7458,1702,7867,1702,10329,1702,10738,1706,4339,1706,7201,1719,2593,1720,3055,1727,4036,1732,2607,1732,6520,1738,8394,1738,11266,1738,11542,1740,4906,1754,2290,1757,5815,1778,2175,1778,10823,1782,2801,1814,10042,1823,2961,1823,4100,1823,5835,1840,3842,1840,5452,1840,7042,1840,8323,1840,8908,1840,9912,1840,11081,1849,8235,1852,5317,1852,6595,1852,8546,1856,2987,1856,7829,1856,10701,1870,2472,1870,2735,1870,3629,1870,3839,1870,5373,1870,5620,1870,11113,1900,2198,1904,3840,1922,2916,1922,8664,1922,8810,1933,6798,1933,11236,1937,9663,1945,4336,1945,5084,1945,6294,1945,7946,1945,9732,1945,10819,1947,2979,1947,4426,1947,6474,1947,7284,1947,8720,1947,9338,1947,11588,1959,8101,1964,2558,1964,5453,1970,1973,1970,3464,1970,6340,1970,10628,1996,2593,2007,2791,2024,3360,2024,4474,2024,6234,2024,6497,2024,8386,2024,9360,2030,4207,2030,10777,2030,11573,2035,2331,2049,6350,2049,7644,2049,9212,2053,2695,2053,3390,2053,4068,2053,5581,2053,6264,2053,9128,2053,11326,2064,6205,2064,10378,2079,2955,2083,4138,2083,6994,2083,9009,2087,2714,2089,3441,2089,3706,2090,3756,2096,2801,2096,5596,2096,8470,2113,4161,2113,9892,2120,10932,2121,5542,2129,7057,2132,2531,2166,7499,2169,3806,2169,9883,2190,2871,2194,2905,2209,3329,2220,2421,2223,3543,2277,3947,2277,11151,2286,5033,2286,5884,2286,10768,2290,10414,2308,2443,2328,3498,2328,5708,2331,4208,2331,10687,2343,4114,2343,9062,2382,9232,2383,9847,2388,2790,2397,3578,2397,6453,2397,7403,2397,10274,2415,4547,2415,5291,2415,8244,2415,9590,2415,10608,2421,5130,2421,9728,2441,2789,2443,3331,2443,8081,2467,10508,2477,5551,2477,6233,2477,10370,2477,11058,2477,11296,2485,9337,2492,4042,2492,5506,2492,5517,2492,6908,2492,8390,2492,9775,2500,8687,2503,4132,2505,4190,2505,5464,2505,6515,2505,9378,2505,9922,2512,2754,2512,3321,2512,5638,2512,8051,2512,9063,2531,2899,2531,5045,2531,8083,2531,8648,2531,9736,2531,10780,2531,11516,2555,9323,2555,9869,2558,10620,2574,7508,2599,2918,2600,4857,2613,4027,2613,8293,2613,9143,2622,2721,2633,3599,2633,6473,2639,3281,2639,5382,2639,7422,2639,8008,2639,10789,2654,10769,2656,4314,2663,11268,2668,8653,2668,11521,2677,7466,2684,11554,2695,7833,2714,8917,2716,3500,2716,6375,2721,8853,2721,11257,2739,3398,2739,6272,2739,6902,2750,3756,2755,5088,2755,5544,2755,6907,2755,9383,2772,4090,2772,6237,2775,3338,2775,5629,2775,7184,2775,7731,2775,10055,2775,10603,2777,6080,2777,8579,2787,2791,2787,3716,2787,6589,2790,5416,2790,6647,2790,8285,2790,9512,2790,10511,2791,6259,2791,8543,2791,9503,2791,9879,2791,10661,2797,4054,2797,8501,2797,9956,2801,3211,2801,3518,2801,4711,2801,5010,2801,7571,2801,10745,2805,3656,2805,10458,2826,5286,2826,9379,2828,8101,2831,5402,2841,3576,2841,10095,2853,5634,2853,11378,2856,8754,2871,10838,2899,8297,2904,4001,2904,6868,2905,9633,2918,11235,2941,9894,2955,6766,2961,7612,2968,3191,2968,4650,2968,7512,2968,8931,2972,7318,2973,3080,2973,3929,2973,5955,2973,6797,2973,8682,2973,8821,2973,9038,2973,9663,2979,3836,3114,7499,3167,7629,3269,9394,3320,9360,3327,10173,3329,4012,3329,5119,3405,4042,3464,7149,3464,11247,3498,5233,3498,6638,3498,8101,3498,10973,3543,7051,3543,10871,3597,11554,3600,10603,3633,4341,3641,11399,3642,11446,3668,6864,3704,5815,3716,7011,3722,6647,3756,8235,3756,10739,3766,5672,3806,5501,3811,6605,3820,6785,3820,7315,3899,9869,3899,11043,3900,10961,3917,8499,3930,9315,3993,8687,3993,10440,4036,6484,4036,8497,4036,10389,4057,9559,4090,11399,4116,8153,4131,4663,4131,4998,4131,10394,4132,5402,4132,6860,4132,10743,4133,7466,4139,5105,4139,7968,4139,8273,4139,10842,4161,5323,4161,9262,4163,5542,4164,10620,4165,7432,4181,5317,4198,8656,4269,5231,4326,5162,4425,5967,4425,10715,4443,7329,4523,4830,4523,6230,4523,10562,4543,9847,4547,6233,4598,8278,4658,7313,4658,8900,4669,5801,4776,8235,4779,5317,4783,10701,4830,9917,4857,5493,4857,6798,4869,9157,4886,6508,5002,5600,5004,10961,5008,11450,5042,6313,5045,9797,5045,10302,5082,9883,5236,6798,5286,5706,5286,7983,5300,11403,5323,7023,5402,11450,5453,7748,5453,10362,5473,9790,5500,8169,5505,6340,5527,5672,5542,7896,5578,7512,5600,7924,5606,7964,5624,6902,5634,7466,5634,9259,5639,9383,5656,6955,5672,8101,5672,9503,5672,11273,5678,9956,5685,9394,5711,9664,5711,11142,5721,10095,5733,8235,5782,7859,5815,7547,5815,9894,5829,6766,5911,10701,5929,7512,5989,7499,6029,10687,6121,8508,6121,11378,6144,9394,6187,7224,6196,11151,6279,11248,6286,8664,6313,7067,6370,11026,6373,8101,6450,7508,6473,8396,6477,8211,6495,10042,6516,11446,6531,7872,6647,9458,6767,10961,6785,10417,6874,7149,6902,9347,6955,8529,6995,7512,7042,7048,7053,7544,7067,7810,7176,9383,7260,9136,7260,11432,7290,11268,7345,10364,7372,10042,7432,9896,7466,9227,7466,9863,7466,11310,7499,7941,7499,8856,7508,8340,7512,10485,7528,8394,7603,10042,7629,7640,7640,9241,7644,8728,7687,11460,7729,7946,7740,8474,7748,8324,7944,9883,7952,10254,7968,10814,8022,8728,8101,8581,8153,9847,8153,11040,8211,10953,8372,9883,8419,10173,8445,11554,8474,9847,8497,9769,8499,9651,8503,8720,8512,11151,8654,9633,8687,9894,8720,9572,8754,10001,8754,11474,8849,10302,8947,11403,9014,9711,9063,11151,9069,10173,9232,11026,9267,9719,9279,10079,9297,10364,9315,9664,9628,9956,9634,10961,9663,10593,9746,10095,9847,11027,9862,10438,9922,11144,9956,11419,10040,11460,10073,10961,10079,11122,10173,10869,10254,10826,10367,11026,10515,10701];
+  const N = NP, F = PEL.f, S = PEL.s, P0 = PEL.p, K = 6, NPAIR = PAIRS.length / 2, SC = 150;
+  const NAMES = ['Sacrum', 'Ramus A', 'Wing A, inner', 'Wing A, outer', 'Ilium B', 'Ramus B'];
+  const ROT = 5 * Math.PI / 180, MAXMM = 2;
+  const cnt = new Array(K).fill(0), cen = [...Array(K)].map(() => new THREE.Vector3()), idx = [...Array(K)].map(() => []);
+  for (let i = 0; i < N; i++) { const f = F[i]; cnt[f]++; idx[f].push(i); cen[f].x += P0[3 * i]; cen[f].y += P0[3 * i + 1]; cen[f].z += P0[3 * i + 2]; }
+  cen.forEach((c, k) => c.divideScalar(cnt[k]));
+  const sub = idx.map(a => a.filter((_, j) => j % 3 === 0));
+  const d0 = new Float32Array(NPAIR), wP = new Float32Array(NPAIR); let wSum = 0;
+  for (let q = 0; q < NPAIR; q++) { const a = PAIRS[2 * q], b = PAIRS[2 * q + 1]; d0[q] = Math.hypot(P0[3 * a] - P0[3 * b], P0[3 * a + 1] - P0[3 * b + 1], P0[3 * a + 2] - P0[3 * b + 2]); wP[q] = 1 + (S[a] + S[b]) / 99; wSum += wP[q]; }
+  const mk = () => ({ q: new THREE.Quaternion(), t: new THREE.Vector3() });
+  let pose = [...Array(K)].map(mk), home = [...Array(K)].map(mk);
+  const T = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3();
+  function xf(p, k, i, out) { return out.set(P0[3 * i] - cen[k].x, P0[3 * i + 1] - cen[k].y, P0[3 * i + 2] - cen[k].z).applyQuaternion(p.q).add(cen[k]).add(p.t); }
+  function fragErr(p, k) { let s = 0; for (const i of sub[k]) { xf(p, k, i, T); s += Math.hypot(T.x - P0[3 * i], T.y - P0[3 * i + 1], T.z - P0[3 * i + 2]); } return s / sub[k].length; }
+  function sound(ps) { let w = 0; for (let q = 0; q < NPAIR; q++) { const a = PAIRS[2 * q], b = PAIRS[2 * q + 1]; xf(ps[F[a]], F[a], a, A); xf(ps[F[b]], F[b], b, B); if (A.distanceTo(B) <= d0[q] + 2.5) w += wP[q]; } return w / wSum; }
+  const errs = ps => ps.map((p, k) => fragErr(p, k)), mean = e => e.reduce((a, b) => a + b, 0) / K;
+  let R = rng(5);
+  const rvec = () => new THREE.Vector3(R() - 0.5, R() - 0.5, R() - 0.5).normalize();
+  // geometry
+  const pos = pelPos.slice(), nor = pelNor.slice(), col = new Float32Array(N * 3);
+  const pts = new THREE.Points(pointsGeo(pos, nor, col), pointMat(3.7, 1)); v.pivot.add(pts);
+  const gcol = new Float32Array(N * 3).fill(0.26);
+  const ghost = new THREE.Points(pointsGeo(pelPos.slice(), pelNor.slice(), gcol), pointMat(1.5, 0)); v.pivot.add(ghost);
+  const lpos = new Float32Array(NPAIR * 6), lcol = new Float32Array(NPAIR * 6);
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lpos, 3)); lg.setAttribute('color', new THREE.BufferAttribute(lcol, 3));
+  v.pivot.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.7 })));
+  const $ = id => document.getElementById(id);
+  const ui = { phase: $('mend-phase'), step: $('mend-step'), place: $('mend-place'), sound: $('mend-sound'), res: $('mend-result'), log: $('mend-log'), trace: $('mend-trace'), go: $('mend-go'), one: $('mend-one') };
+  let mode = 'plan', flagged = null, step = 0, hist = [], done = false, playing = false, you = 0, need = 0, sel = 1, acc = 0;
+  const cand = (p, h) => { const n = mk(); n.q.copy(p.q).rotateTowards(h.q, ROT); const d = h.t.clone().sub(p.t); if (d.length() > MAXMM) d.setLength(MAXMM); n.t.copy(p.t).add(d); return n; };
+  const J = (ps, e) => mean(e) - 10 * sound(ps);
+  function best(ps, fl) {
+    const e = errs(ps), base = J(ps, e); let b = null;
+    for (const k of fl) { const n = cand(ps[k], home[k]), tr = ps.slice(); tr[k] = n; const e2 = e.slice(); e2[k] = fragErr(n, k); const j = J(tr, e2); if (j < base - 0.01 && (!b || j < b.j)) b = { k, n, j, ang: ps[k].q.angleTo(n.q) * 180 / Math.PI, mm: n.t.distanceTo(ps[k].t) }; }
+    return b;
+  }
+  const detect = ps => ps.map((_, k) => k).filter(k => fragErr(ps[k], k) > 1.5);
+  function simulate() { const ps = pose.map(p => ({ q: p.q.clone(), t: p.t.clone() })), fl = detect(ps); let n = 0; for (; n < 400; n++) { const b = best(ps, fl); if (!b) break; ps[b.k] = b.n; } return n; }
+  function crack() {
+    pose = [...Array(K)].map(mk); home = [...Array(K)].map(mk);
+    const order = [1, 2, 3, 4, 5].sort(() => R() - 0.5), n = 2 + Math.floor(R() * 3);
+    order.slice(0, n).forEach(k => {
+      pose[k].q.setFromAxisAngle(rvec(), (6 + R() * 12) * Math.PI / 180); pose[k].t.copy(rvec().multiplyScalar(8 + R() * 14));
+      home[k].q.setFromAxisAngle(rvec(), (1 + R() * 2.5) * Math.PI / 180); home[k].t.copy(rvec().multiplyScalar(1 + R() * 2.5));
+    });
+    const k = order[n]; if (k) { pose[k].t.copy(rvec().multiplyScalar(0.6)); home[k].t.copy(pose[k].t); }
+    flagged = null; step = 0; hist = []; done = false; playing = false; you = 0; need = simulate(); ui.log.innerHTML = '';
+    ui.go.textContent = 'Plan'; ui.go.disabled = false; ui.one.disabled = false;
+    ui.phase.textContent = 'Fractured';
+    ui.res.textContent = mode === 'you' ? `Your turn. Pick a piece and push it home. The planner needs ${need} moves for this break.` : 'Some pieces are knocked out of place. Press Plan to watch the planner.';
+    record(); paint();
+  }
+  function log(n, t) { const li = document.createElement('li'); li.innerHTML = `<b>${n}</b><span>${esc(t)}</span>`; ui.log.prepend(li); }
+  function record() {
+    const e = mean(errs(pose)), s = sound(pose); hist.push([e, s]);
+    ui.place.innerHTML = e.toFixed(1) + '<small>mm</small>'; ui.sound.innerHTML = Math.round(s * 100) + '<small>%</small>'; ui.step.textContent = String(step);
+    const W = 300, Hh = 96, n = Math.max(hist.length - 1, 8), X = i => 30 + i / n * (W - 38), eM = Math.max(4, ...hist.map(h => h[0]));
+    const YE = x => 8 + (1 - x / eM) * (Hh - 26), YS = x => 8 + (1 - x) * (Hh - 26);
+    let g = `<line x1="30" x2="${W - 8}" y1="${Hh - 18}" y2="${Hh - 18}" stroke="var(--rule)"/><text x="0" y="14">${eM.toFixed(0)} mm</text><text x="0" y="${Hh - 18}">0</text><text x="${W - 8}" y="${Hh - 3}" text-anchor="end">move ${hist.length - 1}</text>`;
+    g += `<polyline points="${hist.map((h, i) => X(i).toFixed(1) + ',' + YS(h[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--astro)" stroke-width="2"/>`;
+    g += `<polyline points="${hist.map((h, i) => X(i).toFixed(1) + ',' + YE(h[0]).toFixed(1)).join(' ')}" fill="none" stroke="var(--med)" stroke-width="2"/>`;
+    ui.trace.innerHTML = g;
+  }
+  const cBone = new THREE.Color('#e3dbcc'), cWarm = new THREE.Color('#f0a23b'), cHot = new THREE.Color('#e0452c'), cSel = new THREE.Color('#ffffff'), cOn = new THREE.Color('#4fb3c9'), cOff = new THREE.Color('#4a2a22'), cc = new THREE.Color();
+  const P = new THREE.Vector3(), Nn = new THREE.Vector3();
+  function paint() {
+    const e = errs(pose);
+    for (let k = 0; k < K; k++) {
+      cc.copy(cBone).lerp(cWarm, clamp((e[k] - 0.6) / 3, 0, 1)); if (e[k] > 3.6) cc.lerp(cHot, Math.min(1, (e[k] - 3.6) / 12));
+      if (mode === 'you' && k === sel && !done) cc.lerp(cSel, 0.35);
+      for (const i of idx[k]) {
+        xf(pose[k], k, i, P); pos[3 * i] = P.x / SC; pos[3 * i + 1] = P.y / SC; pos[3 * i + 2] = P.z / SC;
+        Nn.set(pelNor[3 * i], pelNor[3 * i + 1], pelNor[3 * i + 2]).applyQuaternion(pose[k].q); nor[3 * i] = Nn.x; nor[3 * i + 1] = Nn.y; nor[3 * i + 2] = Nn.z;
+        col[3 * i] = cc.r; col[3 * i + 1] = cc.g; col[3 * i + 2] = cc.b;
+      }
+    }
+    for (let q = 0; q < NPAIR; q++) {
+      const a = PAIRS[2 * q], b = PAIRS[2 * q + 1];
+      for (let j = 0; j < 3; j++) { lpos[6 * q + j] = pos[3 * a + j]; lpos[6 * q + 3 + j] = pos[3 * b + j]; }
+      const ok = Math.hypot(pos[3 * a] - pos[3 * b], pos[3 * a + 1] - pos[3 * b + 1], pos[3 * a + 2] - pos[3 * b + 2]) * SC <= d0[q] + 2.5, c = ok ? cOn : cOff;
+      for (let j = 0; j < 2; j++) { lcol[6 * q + 3 * j] = c.r; lcol[6 * q + 3 * j + 1] = c.g; lcol[6 * q + 3 * j + 2] = c.b; }
+    }
+    const g = pts.geometry; g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; g.attributes.col.needsUpdate = true;
+    lg.attributes.position.needsUpdate = true; lg.attributes.color.needsUpdate = true;
+    if (REDUCE || !v.visible) draw(v, performance.now());
+  }
+  function finish(who) {
+    done = true; playing = false; ui.go.textContent = 'Plan'; ui.go.disabled = true; ui.one.disabled = true; ui.phase.textContent = 'Reduced';
+    const e = mean(errs(pose)), s = Math.round(sound(pose) * 100);
+    ui.res.textContent = who === 'plan'
+      ? `The planner stopped after ${step} moves: ${e.toFixed(1)} mm from home, ${s}% of the load path closed. What is left comes from its imperfect sense of where home is. On real fractures that gap is much larger.`
+      : `Done in ${you} moves (planner: ${need}). ${e.toFixed(1)} mm from home, ${s}% of the load path closed.`;
+  }
+  function planMove() {
+    if (done) return false;
+    if (!flagged) { flagged = detect(pose); ui.phase.textContent = `Found ${flagged.length} moved piece${flagged.length === 1 ? '' : 's'}`; log('find', `marked ${flagged.map(k => NAMES[k]).join(', ')}; left the rest`); paint(); return true; }
+    const b = best(pose, flagged); if (!b) { finish('plan'); return false; }
+    pose[b.k] = b.n; step++; ui.phase.textContent = 'Reducing'; log(step, `${NAMES[b.k]} · ${b.ang.toFixed(1)}°, ${b.mm.toFixed(1)} mm`); record(); paint(); return true;
+  }
+  const PADS = [['← x', 't', 0, -1], ['↑ y', 't', 1, 1], ['x →', 't', 0, 1], ['[ z', 't', 2, -1], ['↓ y', 't', 1, -1], ['z ]', 't', 2, 1], ['Q ⟲', 'r', 0, -1], ['W ⟲', 'r', 1, -1], ['A ⟲', 'r', 2, -1], ['E ⟳', 'r', 0, 1], ['S ⟳', 'r', 1, 1], ['D ⟳', 'r', 2, 1]];
+  const KEYS = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2, '[': 3, ArrowDown: 4, ']': 5, q: 6, w: 7, a: 8, e: 9, s: 10, d: 11 };
+  function userMove(j) {
+    if (mode !== 'you' || done) return;
+    const [lab, kind, ax, sg] = PADS[j], p = pose[sel], ax3 = new THREE.Vector3(); ax3.setComponent(ax, sg);
+    ax3.applyQuaternion(v.pivot.quaternion.clone().invert());
+    if (kind === 't') p.t.add(ax3.multiplyScalar(MAXMM)); else p.q.premultiply(new THREE.Quaternion().setFromAxisAngle(ax3.normalize(), ROT));
+    you++; step++; ui.phase.textContent = 'Your move ' + you; log(step, `${NAMES[sel]} · ${lab}`); record(); paint();
+    if (mean(errs(pose)) < 1.0 && sound(pose) > 0.97) finish('you');
+  }
+  function setMode(m) {
+    mode = m; $('mend-m-plan').setAttribute('aria-pressed', String(m === 'plan')); $('mend-m-you').setAttribute('aria-pressed', String(m === 'you'));
+    $('mend-you').hidden = m !== 'you'; ui.go.hidden = m === 'you'; ui.one.hidden = m === 'you'; crack();
+  }
+  $('mend-m-plan').addEventListener('click', () => setMode('plan'));
+  $('mend-m-you').addEventListener('click', () => setMode('you'));
+  ui.go.addEventListener('click', () => { if (done) return; if (REDUCE) { while (planMove()); return; } playing = !playing; ui.go.textContent = playing ? 'Pause' : 'Plan'; });
+  ui.one.addEventListener('click', () => { playing = false; ui.go.textContent = 'Plan'; planMove(); });
+  $('mend-new').addEventListener('click', () => { R = rng(Math.floor(Math.random() * 1e9)); crack(); });
+  $('mend-home').addEventListener('click', e => { ghost.visible = !ghost.visible; e.currentTarget.setAttribute('aria-pressed', String(ghost.visible)); if (REDUCE || !v.visible) draw(v, performance.now()); });
+  const FC = ['#e3dbcc', '#ff8a5c', '#ffb36b', '#e0694a', '#f2a07a', '#ffcf9a'];
+  const chips = $('mend-chips');
+  chips.innerHTML = NAMES.map((n, k) => k ? `<button type="button" class="mbtn" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${FC[k]}"></i>${n}</button>` : '').join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sel = +b.dataset.k; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paint(); });
+  const pad = $('mend-pad');
+  pad.innerHTML = PADS.map((p, j) => `<button type="button" class="mbtn" data-j="${j}" aria-label="${p[1] === 't' ? 'Push' : 'Turn'} ${p[0]}">${p[0]}</button>`).join('');
+  pad.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) userMove(+b.dataset.j); });
+  document.addEventListener('keydown', e => { if (mode !== 'you' || e.target.closest('input, textarea')) return; const r = v.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const j = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (j === undefined) return; e.preventDefault(); userMove(j); });
+  v.update = (t, dt) => { if (!playing) return; acc += dt; if (acc > 0.11) { acc = 0; if (!planMove()) playing = false; } };
+  crack();
+})();
+
+/* ---------- MED: stress result chart ---------- */
+chartHost('c-fix', w => {
+  const groups = [
+    ['3 mm mesh', [['Coarse simulation alone', 0.231, 'var(--ink-3)', 'Coarse 3 mm finite-element run, no correction: 0.231'], ['Coarse + learned correction', 0.144, 'var(--med)', 'Trained on 282 pelvises, scored once on 121 held-out ones, mean of two runs: 0.144'], ['Shape + density, no simulation', 0.314, 'var(--miss)', 'Predicting stress directly from shape and CT density did worse than the coarse run: 0.314. Dropped.']]],
+    ['4 mm node budget, with correction', [['Uniform mesh', 0.187, 'var(--ink-3)', 'Uniform 4 mm mesh plus correction: 0.187'], ['Learned mesh, same node count', 0.166, 'var(--med)', 'Nodes placed by a learned difficulty map from CT and shape: 0.166. Not faster yet.']]],
+  ];
+  const L = Math.min(210, w * 0.46), X = v => L + v / 0.35 * (w - L - 46);
+  let y = 4, s = '';
+  groups.forEach((g, gi) => {
+    s += `<text x="0" y="${y + 11}" style="font-weight:600;fill:var(--ink-3);font-size:11px;letter-spacing:.06em">${g[0].toUpperCase()}</text>`; y += 20;
+    g[1].forEach((r, i) => { s += `<text x="0" y="${y + 12}" class="ink">${r[0]}</text><rect class="br" style="--d:${0.1 + (gi * 3 + i) * 0.1}s" data-tip="${esc(r[3])}" x="${X(0)}" y="${y + 2}" width="${X(r[1]) - X(0)}" height="13" rx="3" fill="${r[2]}"/><text class="lbl" style="--d:${0.8 + i * 0.1}s;font-weight:600" x="${X(r[1]) + 6}" y="${y + 13}">${r[1].toFixed(3)}</text>`; y += 24; });
+    y += 8;
+  });
+  [0, 0.1, 0.2, 0.3].forEach(t => { s = `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${y - 6}" stroke="var(--rule)"/><text x="${X(t)}" y="${y + 8}" text-anchor="middle">${t.toFixed(1)}</text>` + s; });
+  return `<svg viewBox="0 0 ${w} ${y + 14}" role="img" aria-label="Field error: coarse simulation 0.231, with learned correction 0.144, direct prediction 0.314; uniform mesh 0.187, learned mesh 0.166">${s}</svg>`;
+});
+
+/* ---------- ASTRO: first results ---------- */
+chartHost('c-astro2', w => {
+  const rows = [['Low noise', 0.107, 0.135], ['Higher noise', 0.154, 0.144]];
+  const L = 96, X = v => L + v / 0.18 * (w - L - 44); let s = '', y = 4;
+  rows.forEach((r, i) => {
+    s += `<text x="0" y="${y + 20}" class="ink">${r[0]}</text>`;
+    s += `<rect class="br" style="--d:${0.1 + i * 0.2}s" data-tip="${esc(r[0] + ': one-pass model guess, interior error ' + r[1])}" x="${X(0)}" y="${y + 6}" width="${X(r[1]) - X(0)}" height="12" rx="3" fill="var(--astro)"/><text class="lbl" style="--d:.9s;font-weight:600" x="${X(r[1]) + 6}" y="${y + 16}">${r[1].toFixed(3)}</text>`;
+    s += `<rect class="br" style="--d:${0.2 + i * 0.2}s" data-tip="${esc(r[0] + ': fitting this body on its own, interior error ' + r[2])}" x="${X(0)}" y="${y + 21}" width="${X(r[2]) - X(0)}" height="8" rx="2" fill="var(--ink-3)" opacity=".7"/><text class="lbl" style="--d:1s" x="${X(r[2]) + 6}" y="${y + 29}">${r[2].toFixed(3)}</text>`;
+    y += 42;
+  });
+  [0, 0.05, 0.1, 0.15].forEach(t => { s = `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${y}" stroke="var(--rule)"/><text x="${X(t)}" y="${y + 12}" text-anchor="middle">${t.toFixed(2)}</text>` + s; });
+  return `<svg viewBox="0 0 ${w} ${y + 18}" role="img" aria-label="Interior error, lower is better. Low noise: model 0.107, per-body fit 0.135. Higher noise: model 0.154, fit 0.144">${s}</svg>`;
+});
+chartHost('c-astro3', w => {
+  const L = 112, lo = Math.log10(0.1), hi = Math.log10(12), X = v => L + (Math.log10(v) - lo) / (hi - lo) * (w - L - 14);
+  let s = '';
+  [0.1, 0.3, 1, 3, 10].forEach(t => { s += `<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="98" stroke="var(--rule)"/><text x="${X(t)}" y="112" text-anchor="middle">${t}%</text>`; });
+  s += `<text x="0" y="20" class="ink">Our training set</text><rect class="br" style="--d:.1s" data-tip="Generated interiors change surface gravity by about 0.5 to 8%" x="${X(0.5)}" y="9" width="${X(8) - X(0.5)}" height="14" rx="7" fill="var(--astro)" opacity=".55"/>`;
+  [['Eros (NEAR)', 0.7, 52], ['Bennu (OSIRIS-REx)', 0.3, 84]].forEach((r, i) => { s += `<text x="0" y="${r[2]}" class="ink">${r[0]}</text><circle class="dot" style="--d:${0.5 + i * 0.2}s" data-tip="${esc(r[0] + ': interior signal about ' + r[1] + '% of gravity, from orbit')}" cx="${X(r[1])}" cy="${r[2] - 5}" r="7" fill="var(--astro)"/><text class="lbl" style="--d:1s;font-weight:600" x="${X(r[1]) + 12}" y="${r[2]}">${r[1]}%</text>`; });
+  return `<svg viewBox="0 0 ${w} 118" role="img" aria-label="Real interior signals are faint: Eros about 0.7 percent and Bennu about 0.3 percent of gravity, against 0.5 to 8 percent in our training set">${s}</svg>`;
+});
+
+/* ---------- SCORECARD: every pre-registered test on one timeline ---------- */
+chartHost('c-score', w => {
+  const rows = [['med', 'Med'], ['astro', 'Astro'], ['stella', 'Stella'], ['terra', 'Terra']];
+  const d0 = Date.parse('2026-10-14'), d1 = Date.parse('2026-12-05'), L = 60, X = d => L + (Date.parse(d) - d0) / (d1 - d0) * (w - L - 12);
+  const bw = Math.max(10, (w - L) / 26), R = Math.min(6, bw / 2.4), gap = R * 2 + 3;
+  const stacks = {}; let y = 6, s = '';
+  const items = LOG.slice().sort((a, b) => a[0].localeCompare(b[0]));
+  rows.forEach(([key, name]) => {
+    const its = items.filter(e => e[1] === key); const pos = [];
+    its.forEach(e => { const bx = Math.round((X(e[0]) - L) / bw); const k = key + bx; stacks[k] = (stacks[k] || 0) + 1; pos.push([L + bx * bw + bw / 2, stacks[k] - 1, e]); });
+    const hMax = Math.max(1, ...pos.map(p => p[1] + 1)), rh = hMax * gap + 10;
+    s += `<line x1="${L}" x2="${w - 6}" y1="${y + rh - 4}" y2="${y + rh - 4}" stroke="var(--rule)"/><text x="0" y="${y + rh - 8}" class="ink" style="font-weight:600">${name}</text>`;
+    pos.forEach((p, i) => {
+      const cx = p[0], cy = y + rh - 4 - R - 2 - p[1] * gap, e = p[2], tip = esc(e[0] + ' · ' + e[2] + '. ' + e[3]);
+      const st = e[4] === 'res' ? `fill="var(--${key})"` : e[4] === 'no' ? `fill="var(--panel)" stroke="var(--miss)" stroke-width="2"` : `fill="var(--panel)" stroke="var(--wait)" stroke-width="1.6" stroke-dasharray="2.5 2"`;
+      s += `<circle class="dot" style="--d:${(0.02 * i).toFixed(2)}s" data-tip="${tip}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R}" ${st}/>`;
+      if (e[4] === 'no') s += `<path d="M${cx - R * 0.45} ${cy - R * 0.45}L${cx + R * 0.45} ${cy + R * 0.45}M${cx + R * 0.45} ${cy - R * 0.45}L${cx - R * 0.45} ${cy + R * 0.45}" stroke="var(--miss)" stroke-width="1.5" pointer-events="none"/>`;
+    });
+    y += rh + 4;
+  });
+  [['2026-10-15', '15 Oct'], ['2026-11-01', '1 Nov'], ['2026-11-15', '15 Nov'], ['2026-12-01', '1 Dec']].forEach(([d, t]) => { s += `<text x="${X(d)}" y="${y + 10}" text-anchor="middle">${t}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${y + 16}" role="img" aria-label="Every logged test on a timeline by division: filled dots held up, crossed rings did not work, dashed rings are pilots">${s}</svg>`;
+});
+(function scoreCounts() {
+  const el = document.getElementById('score-n'); if (!el) return;
+  const n = t => LOG.filter(e => e[4] === t).length;
+  el.innerHTML = `<b>${n('res')}</b> held up · <b>${n('no')}</b> did not work · <b>${n('pl')}</b> pilots`;
 })();
 
 function norm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
