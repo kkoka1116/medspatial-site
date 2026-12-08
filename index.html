@@ -71,13 +71,15 @@
   </div>
 </footer>
 <script src="assets/lab.js"></script>
+<script src="assets/pelvis-mesh.js"></script>
+<script src="assets/viewer.js"></script>
 <script src="assets/pelvis-real.js"></script>
 <script src="assets/house.js"></script>
 <script>
 isoField(document.querySelector('.hh canvas.iso'), { cores: 5 });
 isoField(document.getElementById('dR'), { cores: 3 });
 sonar(document.getElementById('dL'));
-boneCycle(document.getElementById('dS'), { zoom: .46, size: 1.2, order: ['hu', 'stair', 'weak', 'walk'] });
+boneCycle(document.getElementById('dS'), { zoom: .46, size: 1.2, order: ['hu', 'stair', 'weak', 'walk'], ui: false });
 </script>
 </body>
 </html>

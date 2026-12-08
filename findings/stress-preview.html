@@ -41,7 +41,7 @@
     </div>
 
     <h2 id="bone"><span class="sn">1</span>One real bone, every field</h2>
-    <p>This is one public CT hip bone (TotalSegmentator), meshed from the scan with stiffness from CT density and solved by our pipeline. Every point is a computed result, not a drawing.</p>
+    <p>This is one public CT hip bone (TotalSegmentator), meshed from the scan with stiffness from CT density and solved by our pipeline. The surface is our mesh of this bone, coloured from the computed results at the nearest 2 mm sample points; switch to points to see the samples themselves.</p>
     <figure class="fig">
       <div class="f-viz dark" style="min-height:0">
         <canvas id="cv" style="height:460px"></canvas>
@@ -83,6 +83,8 @@
 </div>
 <footer><div class="wrap"><p>© 2026 Inner Research · CC BY-NC 4.0 · <a href="../index.html">Home</a></p></div></footer>
 <script src="../assets/lab.js"></script>
+<script src="../assets/pelvis-mesh.js"></script>
+<script src="../assets/viewer.js"></script>
 <script src="../assets/pelvis-real.js"></script>
 <script>
 {

@@ -81,18 +81,17 @@
   </div>
 </footer>
 <script src="assets/lab.js"></script>
-<script src="assets/didymos-real.js"></script>
+<script src="assets/didymos-grid.js"></script>
+<script src="assets/viewer.js"></script>
 <script src="assets/house.js"></script>
 <script>
 sonar(document.getElementById('hL'), { n: 34 });
 (function () {
   let av = 'm', ty = 'two_lobe';
-  const cv = Cloud(document.getElementById('lDemo'), { zoom: .42, size: 2.4 });
-  function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
+  const cv = Cloud(document.getElementById('lDemo'), { zoom: .42, size: 2.2 });
   function draw(anim) {
-    const b = AST.bodies.find(x => x.f === ty), dev = Math.max(...b.t.map(x => Math.abs(x - 1)));
-    cv.set(didySet(av === 't' ? b.t : b.m1, { dev, scale: .9 }), anim);
-    document.getElementById('lRead').innerHTML = `${av === 't' ? 'True (simulated) interior' : 'Model’s inferred map'} · ${ty.replace('_', ' ')} · centre of mass known to 1 m<br>map vs truth correlation <b>${corr(b.t, b.m1).toFixed(2)}</b> · colour scale ±${Math.round(dev * 100)}% of mean density, same for both`;
+    const I = didyInfo(ty); cv.set(didyGrid(ty, av), anim);
+    document.getElementById('lRead').innerHTML = `${av === 't' ? 'True (simulated) interior' : 'Model’s inferred map'} · ${I.label.toLowerCase()} · centre of mass known to 1 m<br>map vs truth correlation <b>${I.corr.toFixed(2)}</b> · removes <b>${Math.round(I.gain * 100)}%</b> of a uniform guess’s error · colour ±${Math.round(I.dev * 100)}%, same for both`;
   }
   document.querySelectorAll('[data-av]').forEach(x => x.onclick = () => { av = x.dataset.av; document.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(true); });
   document.querySelectorAll('[data-ty]').forEach(x => x.onclick = () => { ty = x.dataset.ty; document.querySelectorAll('[data-ty]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(false); });

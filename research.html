@@ -59,7 +59,7 @@
         <p class="f-k">Planetary defence · preprint</p>
         <h3>We forecast what ESA’s Hera can see inside an asteroid, before Hera looks</h3>
         <p>A single network, trained once on 50,000 synthetic bodies, turns an asteroid’s shape and faint gravity into a 3D density map in one pass. Combined with a physics test on the same data, it tells non-uniform interiors of Didymos from uniform ones <b>88–100% of the time for four of five interior types</b>, at about 1% false alarms and with a realistic shape-model error. The forecast is frozen before any Hera gravity result is public, so the real measurement can score it.</p>
-        <p class="f-lim">Simulation study with one trained model. Flagging “not uniform” is not the same as mapping it correctly.</p>
+        <p class="f-lim">Simulation study with one trained model. Flagging “not uniform” is not the same as mapping it correctly. The 3D view shows one simulated body per type (the median of 12), with the centre of mass known to 1 m.</p>
         <a class="go" href="pubs/didymos-forecast.html">Read the preprint →</a>
       </div>
     </article>
@@ -186,8 +186,10 @@
 </footer>
 
 <script src="assets/lab.js"></script>
+<script src="assets/didymos-grid.js"></script>
+<script src="assets/pelvis-mesh.js"></script>
+<script src="assets/viewer.js"></script>
 <script src="assets/pelvis-real.js"></script>
-<script src="assets/didymos-real.js"></script>
 <script src="assets/didymos-points.js"></script>
 <script src="assets/didymos-md1-data.js"></script>
 <script>
@@ -195,8 +197,7 @@
 /* ---------- Hero: morph between real pelvis stress and real Didymos model map ---------- */
 const N = 4096;
 const boneSet = resample(pelvisSet(i => cmap('stress', Math.pow(PEL.f_stair[i] / 255, .8))), N);
-const lobe = AST.bodies.find(b => b.f === 'two_lobe');
-const astSet = resample(didySet(lobe.m1, { dev: .25, scale: .9 }), N);
+const astSet = resample(didyGrid('two_lobe', 'm'), N);
 const hero = Cloud(document.getElementById('heroCv'), { zoom: .4, size: 2.3 });
 const caps = { bone: 'Real data: one public CT hip bone, von Mises stress from our full 2 mm finite-element solve under a stair-climb load. Drag to turn.', ast: 'Real model output: the density map our network inferred for a simulated two-lobed Didymos from its shape and noisy gravity. Orange denser, blue lighter. Drag to turn.' };
 let hcur = 'bone'; hero.set(boneSet); document.getElementById('heroCap').textContent = caps.bone;
@@ -204,15 +205,13 @@ function heroGo(k, anim) { hcur = k; hero.set(k === 'bone' ? boneSet : astSet, a
 const cyc = setInterval(() => heroGo(hcur === 'bone' ? 'ast' : 'bone', true), 7000);
 document.querySelectorAll('.hv-tab').forEach(t => t.addEventListener('click', () => { clearInterval(cyc); heroGo(t.dataset.h, true); }));
 
-/* ---------- Finding 1: Didymos truth vs model ---------- */
+/* ---------- Finding 1: Didymos truth vs model (40x40x40 model output, cut open) ---------- */
 let av = 'm', af = 'two_lobe';
-const astCv = Cloud(document.getElementById('fAst'), { zoom: .4, size: 2.6 });
-function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
+const astCv = Cloud(document.getElementById('fAst'), { zoom: .4, size: 2.2 });
 function astDraw(anim) {
-  const b = AST.bodies.find(x => x.f === af), vals = av === 't' ? b.t : b.m1;
-  const dev = Math.max(...b.t.map(x => Math.abs(x - 1)));
-  astCv.set(didySet(vals, { dev, scale: .9 }), anim);
-  document.getElementById('fAstRead').innerHTML = `colour scale ±${Math.round(dev*100)}% of mean density, same for truth and map<br>${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${af.replace('_', ' ')} · centre of mass known to 1 m<br>map vs truth correlation <b>${corr(b.t, b.m1).toFixed(2)}</b> · flagged non-uniform: <b>${b.s1[2] ? 'yes' : 'no'}</b>`;
+  const I = didyInfo(af);
+  astCv.set(didyGrid(af, av), anim);
+  document.getElementById('fAstRead').innerHTML = `${av === 't' ? 'Simulated true interior' : 'Model’s inferred map'} · ${I.label.toLowerCase()} · cut open through the middle<br>map vs truth correlation <b>${I.corr.toFixed(2)}</b> · map removes <b>${Math.round(I.gain * 100)}%</b> of the error of a uniform guess<br>colour ±${Math.round(I.dev * 100)}% of mean density, same scale for truth and map`;
 }
 document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { av = b.dataset.av; document.querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(true); });
 document.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { af = b.dataset.af; document.querySelectorAll('[data-af]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(false); });
@@ -267,7 +266,7 @@ astDraw(false);
 })();
 
 /* ---------- Publication thumbnails ---------- */
-(function () { const c = Cloud(document.getElementById('thDidy'), { zoom: .42, size: 1.8, spin: .006 }); const n = DIDY.length, P = new Float32Array(n * 3), C = new Float32Array(n * 3), Sz = new Float32Array(n).fill(1); DIDY.forEach((p, i) => { P[3 * i] = p[0]; P[3 * i + 1] = p[2]; P[3 * i + 2] = p[1]; C.set([130, 160, 255], 3 * i); }); c.set({ n, P, C, S: Sz }); })();
+(function () { const c = Cloud(document.getElementById('thDidy'), { zoom: .42, size: 1.8, spin: .006 }); const n = DIDY.length, P = new Float32Array(n * 3), C = new Float32Array(n * 3), Sz = new Float32Array(n).fill(1); DIDY.forEach((p, i) => { P[3 * i] = p[0]; P[3 * i + 1] = p[2]; P[3 * i + 2] = -p[1]; C.set([130, 160, 255], 3 * i); }); c.set({ n, P, C, S: Sz }); })();
 (function () { const sv = document.getElementById('thGany'); S('rect', { x: 0, y: 0, width: 400, height: 300, fill: '#0d0c0b' }, sv); [[150, '#d7e1e7'], [138, '#1f8fa3'], [108, '#6f8ea3'], [78, '#8a6a50'], [38, '#c46a3a']].forEach(([r, f], i) => { const c = S('circle', { cx: 200, cy: 150, r, fill: f }, sv); if (i === 1 && !RM) S('animate', { attributeName: 'r', values: '138;122;138', dur: '6s', repeatCount: 'indefinite' }, c); }); })();
 }
 </script>

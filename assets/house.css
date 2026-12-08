@@ -81,3 +81,10 @@ h1 em, .sec-head h2 em, .hero2 h1 em { font-family: var(--f-display); font-style
 .nav .brand [data-b="house"] { font-weight: 600; letter-spacing: -.02em; }
 .f-text h3, .finding h3 { font-family: var(--f-display) !important; font-weight: 500 !important; letter-spacing: -0.03em !important; font-size: clamp(26px, 2.6vw, 34px) !important; }
 .f-viz:not(.dark) { background: var(--panel); border-color: var(--rule); }
+.vw-ui { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 3; }
+.vw-ui .seg button { font-size: 11px; padding: 5px 10px; }
+.vw-cut { display: flex; align-items: center; gap: 8px; font: 500 11px var(--f-mono); color: var(--vp-mute); background: rgba(10,10,11,.7); padding: 5px 10px; border-radius: 999px; border: 1px solid #26262a; }
+.vw-cut[hidden], .vw-ui .seg[hidden] { display: none; }
+.vw-cut input { width: 110px; accent-color: var(--core); }
+.vw-ui.vw-inline { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+.f-ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

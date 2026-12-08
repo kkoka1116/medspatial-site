@@ -5,7 +5,7 @@
   const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   // Sonar: strata of equal value swept by a beam; the labels it lights are real results from the Research pages.
   window.sonar = function (c, opts = {}) {
-    const R = opts.labels || ['.136 relL2', '2.0% peak', '40 km', '24 km ocean', '3.4 km shell', '88–100%', '18.4% gauges', '9.9→2.5%', '0.89 corr', '43 km', '−.0115', '1% false alarm'];
+    const R = opts.labels || ['.136 relL2', '40 km', '24 km ocean', '3.4 km shell', '88–100%', '18.4% gauges', '9.9→2.5%', '43 km', '1% false alarm', '121 pelves', '200 loads'];
     let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const pts = Array.from({ length: opts.n || 26 }, (_, i) => [rnd(), .22 + rnd() * .62, R[i % R.length]]);
     let t = 0;
@@ -23,7 +23,7 @@
   };
   // Bone that cycles through its real fields (CT density, walk stress, stair stress, weakest 5%).
   window.boneCycle = function (c, opts = {}) {
-    const cv = Cloud(c, { zoom: opts.zoom || .5, size: opts.size || 1.5 });
+    const cv = Cloud(c, { zoom: opts.zoom || .5, size: opts.size || 1.5, ui: opts.ui });
     
     const F = {
       hu: { set: pelvisSet(i => cmap('bone', PEL.hu[i] / 255)), cap: 'Input · CT density (Hounsfield units), from the scan' },

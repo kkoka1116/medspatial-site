@@ -79,9 +79,8 @@
         <div class="f-ctrl">
           <span class="seg" role="group" aria-label="Show"><button data-av="t" aria-pressed="false">simulated truth</button><button data-av="m" aria-pressed="true">model’s map</button></span>
           <span class="seg" role="group" aria-label="Interior"><button data-ty="two_lobe" aria-pressed="true">two lobes</button><button data-ty="dense_core" aria-pressed="false">dense core</button><button data-ty="gradient" aria-pressed="false">gradient</button><button data-ty="rubble" aria-pressed="false">rubble</button><button data-ty="void" aria-pressed="false">void</button><button data-ty="uniform" aria-pressed="false">uniform</button></span>
-          <span class="seg" role="group" aria-label="Centre of mass"><button data-cm="03" aria-pressed="false">CoM 0.3 m</button><button data-cm="1" aria-pressed="true">1 m</button><button data-cm="2" aria-pressed="false">2 m</button></span>
         </div></div>
-      <figcaption><b>Figure 1.</b> Real model output. For each interior family, one simulated Didymos body (the one with the median detection score), its true density at 1,024 interior points, and the density map the frozen model inferred from the DART shape and noisy degree 1–3 gravity at the stated centre-of-mass precision (one noise draw). Faint points are the surface. The <a href="../didymos.html">slice viewer</a> cuts through the same kind of maps.</figcaption>
+      <figcaption><b>Figure 1.</b> Real model output, cut open. For each interior family, one simulated Didymos body (the median of 12 by how much the map improves on a uniform guess), its true density and the density map the frozen model inferred from the DART shape and noisy degree 1–3 gravity, with the centre of mass known to 1 m (one noise draw). The model was queried on a 40 × 40 × 40 grid (cells about 22 m across). Drag the cut to move through the body, or switch to points. Truth and map share one colour scale. The <a href="../didymos.html">slice viewer</a> adds error and uncertainty views.</figcaption>
     </figure>
 
     <h2 id="method"><span class="sn">2</span>Method</h2>
@@ -194,28 +193,25 @@
 <footer><div class="wrap"><p>© 2026 Inner Research · Text, figures and results CC BY-NC 4.0 · No licence to models, code or patents · <a href="../index.html">Inner Research home</a></p></div></footer>
 
 <script src="../assets/lab.js"></script>
-<script src="../assets/didymos-real.js"></script>
+<script src="../assets/didymos-grid.js"></script>
+<script src="../assets/viewer.js"></script>
 <script src="../assets/didymos-md1-data.js"></script>
 <script src="../assets/didymos-v13-data.js"></script>
 <script>
 isoField(document.querySelector('.paper-head canvas.iso'), { cores: 4 });
 tocSpy();
 
-/* ---- Figure 1: real truth vs model map ---- */
+/* ---- Figure 1: real truth vs model map, cut open ---- */
 (function () {
-  let av = 'm', ty = 'two_lobe', cm = '1';
-  const cv = Cloud(document.getElementById('didy3d'), { zoom: .42, size: 2.6 });
-  function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
+  let av = 'm', ty = 'two_lobe';
+  const cv = Cloud(document.getElementById('didy3d'), { zoom: .42, size: 2.2 });
   function draw(anim) {
-    const b = AST.bodies.find(x => x.f === ty), m = b['m' + cm], vals = av === 't' ? b.t : m;
-    const dev = ty === 'uniform' ? .05 : Math.max(...b.t.map(x => Math.abs(x - 1)));
-    cv.set(didySet(vals, { dev, scale: .9 }), anim);
-    const sc = b['s' + cm];
-    document.getElementById('vpRead').innerHTML = `colour scale ±${Math.round(dev*100)}% of mean density, same for truth and map<br>${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${ty.replace('_', ' ')} · centre of mass ${cm === '03' ? '0.3' : cm} m<br>` + (ty === 'uniform' ? `flagged non-uniform: <b>${sc[2] ? 'yes (false alarm)' : 'no'}</b>` : `map vs truth correlation <b>${corr(b.t, m).toFixed(2)}</b> · flagged non-uniform: <b>${sc[2] ? 'yes' : 'no'}</b>`);
+    const I = didyInfo(ty);
+    cv.set(didyGrid(ty, av), anim);
+    document.getElementById('vpRead').innerHTML = `${av === 't' ? 'Simulated true interior' : 'Model’s inferred map'} · ${I.label.toLowerCase()} · centre of mass known to 1 m<br>` + (ty === 'uniform' ? 'a uniform body: the map should stay pale' : `map vs truth correlation <b>${I.corr.toFixed(2)}</b> · map removes <b>${Math.round(I.gain * 100)}%</b> of the error of a uniform guess`) + `<br>colour ±${Math.round(I.dev * 100)}% of mean density, same scale for truth and map`;
   }
   document.querySelectorAll('[data-av]').forEach(x => x.onclick = () => { av = x.dataset.av; document.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(true); });
   document.querySelectorAll('[data-ty]').forEach(x => x.onclick = () => { ty = x.dataset.ty; document.querySelectorAll('[data-ty]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(false); });
-  document.querySelectorAll('[data-cm]').forEach(x => x.onclick = () => { cm = x.dataset.cm; document.querySelectorAll('[data-cm]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(true); });
   draw(false);
 })();
 
