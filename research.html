@@ -79,13 +79,13 @@
 
     <article class="finding" style="--c:var(--planet)">
       <div class="f-viz dark"><div class="chart" id="fGany"></div>
-        <div class="f-ctrl"><span class="seg" role="group" aria-label="Measurements"><button data-ga="E0" aria-pressed="true">tides + rotation + 10.5 h</button><button data-ga="E1" aria-pressed="false">+ 171.7 h induction</button></span></div>
+        <div class="f-ctrl"><span class="seg" role="group" aria-label="Measurements"><button data-ga="N0" aria-pressed="true">tides + rotation + 10.5 h</button><button data-ga="N2" aria-pressed="false">+ 171.7 h and 5.27 h induction</button></span></div>
       </div>
       <div class="f-text">
-        <p class="f-k">Icy moons · conference abstract</p>
-        <h3>One long-period magnetic measurement makes Ganymede’s ocean thickness readable</h3>
-        <p>On 200,000 synthetic Ganymede interiors, tides, rotation and the usual 10.5-hour magnetic induction pin the ice shell to 3.4 km but leave the ocean at 43 km error, even without noise. Adding induction at Ganymede’s 171.7-hour orbital period <b>cuts the ocean error to 24 km</b> (13.5 km without noise). The popular dropout uncertainty looked precise but covered the true ocean only 19% of the time; a self-calibrating reader covered 92%.</p>
-        <p class="f-lim">Synthetic interiors under our own priors; simplified libration.</p>
+        <p class="f-k">Icy moons · conference abstract · synthetic, preliminary</p>
+        <h3>Magnetic induction at several periods is what pins Ganymede’s ocean; libration cannot</h3>
+        <p>On 200,000 synthetic Ganymede interiors, tides, rotation and the usual 10.5-hour magnetic induction leave the ice shell at 9.4 km error and the ocean at 48 km. Adding induction at the 171.7-hour orbital period and its 5.27-hour harmonic <b>cuts that to 6.7 km and 29.5 km</b> (three seeds, spread under 0.1 km), with 90% intervals that cover the truth 90% of the time. On 8 test moons the fast reader’s intervals agree with a full MCMC posterior (its estimate inside the MCMC 90% range 8 of 8; width within 0.67–1.5× in 7 of 8), in about a millisecond instead of 5–7 minutes.</p>
+        <p class="f-lim">Synthetic interiors under our own priors; preliminary. Real elastic ice shells librate only 6–9 m whatever their thickness, so libration is treated as carrying no shell information; this replaces our earlier 3.4 km shell figure, which relied on rigid-shell libration. MCMC check: 8 cases, low sampler acceptance, one case with a two-peaked posterior the fast reader cannot show.</p>
         <a class="go" href="pubs/ganymede-ocean.html">Read the abstract →</a>
       </div>
     </article>
@@ -141,7 +141,7 @@
       <article class="pub">
         <a class="thumb" href="pubs/ganymede-ocean.html" aria-label="Open the Ganymede study"><svg id="thGany" viewBox="0 0 400 300"></svg></a>
         <div>
-          <div class="meta"><span class="pill pre">Conference abstract</span><span>7 Dec 2026</span><span>Prepared for LPSC 2027</span></div>
+          <div class="meta"><span class="pill pre">Conference abstract</span><span>v2 · 8 Dec 2026</span><span>Prepared for LPSC 2027</span><span>Synthetic, preliminary</span></div>
           <h3><a href="pubs/ganymede-ocean.html">Which JUICE measurements make Ganymede’s ocean thickness readable? A calibrated neural-inference study on synthetic interiors</a></h3>
           <p class="auth">K. Koka</p>
           <div class="links"><a class="primary" href="pubs/ganymede-ocean.html">Read</a><a href="pubs/ganymede-ocean.html#cite">Cite</a></div>
@@ -236,18 +236,18 @@ astDraw(false);
 })();
 
 
-/* ---------- Finding 3: Ganymede errors ---------- */
+/* ---------- Finding 3: Ganymede errors (IM-1, three-seed means; libration uninformative) ---------- */
 (function () {
-  const A = { E0: { o: 43.45, oc: 40.86, s: 3.44 }, E1: { o: 23.59, oc: 13.46, s: 3.36 } };
+  const A = { N0: { o: 47.89, oc: 46.18, s: 9.41 }, N2: { o: 29.48, oc: 20.32, s: 6.71 } };
   const W = 640, H = 330, sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Shell and ocean error' }, document.getElementById('fGany'));
-  const rows = [['ice shell', 's', '#d7e1e7'], ['ocean, with noise', 'o', '#46b9cc'], ['ocean, noise-free', 'oc', '#7fa8c0']];
-  const x = v => 150 + 420 * v / 50, bars = [];
+  const rows = [['ice shell, with noise', 's', '#d7e1e7'], ['ocean, with noise', 'o', '#46b9cc'], ['ocean, noise-free', 'oc', '#7fa8c0']];
+  const x = v => 170 + 400 * v / 50, bars = [];
   [0, 10, 20, 30, 40, 50].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: 50, y2: H - 40, stroke: '#2b2722' }, sv); T(sv, x(v), H - 20, v + ' km', { 'text-anchor': 'middle', style: 'font:500 11px var(--f-mono);fill:#8796a2' }); });
-  T(sv, 0, 26, 'thickness error (mean absolute), 20,000 test interiors', { style: 'font:500 11.5px var(--f-mono);fill:#8796a2' });
+  T(sv, 0, 26, 'thickness error (mean absolute), 20,000 synthetic test moons', { style: 'font:500 11.5px var(--f-mono);fill:#8796a2' });
   rows.forEach(([n, k, c], i) => { const yy = 70 + i * 70; T(sv, 0, yy + 22, n, { style: 'font:500 13px var(--f-body);fill:#dfe7ec' }); const r = S('rect', { x: x(0), y: yy, height: 34, width: 0, rx: 4, fill: c }, sv); r.style.transition = 'width .8s cubic-bezier(.2,.7,.2,1)'; const t = T(sv, 0, yy + 23, '', { style: 'font:500 13px var(--f-mono);fill:#dfe7ec' }); bars.push([r, t, k]); });
   function draw(a) { bars.forEach(([r, t, k]) => { const v = A[a][k]; r.setAttribute('width', x(v) - x(0)); t.setAttribute('x', x(v) + 8); t.textContent = v.toFixed(1) + ' km'; }); }
   document.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-ga]').forEach(z => z.setAttribute('aria-pressed', z === b)); draw(b.dataset.ga); });
-  setTimeout(() => draw('E0'), 200);
+  setTimeout(() => draw('N0'), 200);
 })();
 
 /* ---------- Finding 4: real pelvis, fine vs coarse ---------- */
