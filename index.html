@@ -213,9 +213,9 @@ const astCv = Cloud(document.getElementById('fAst'), { zoom: .4, size: 2.6 });
 function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
 function astDraw(anim) {
   const b = AST.bodies.find(x => x.f === af), vals = av === 't' ? b.t : b.m1;
-  const dev = Math.max(...b.t.map(x => Math.abs(x - 1))) * (av === 't' ? 1 : .6);
+  const dev = Math.max(...b.t.map(x => Math.abs(x - 1)));
   astCv.set(didySet(vals, { dev, scale: .9 }), anim);
-  document.getElementById('fAstRead').innerHTML = `${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${af.replace('_', ' ')} · centre of mass known to 1 m<br>map vs truth correlation <b>${corr(b.t, b.m1).toFixed(2)}</b> · flagged non-uniform: <b>${b.s1[2] ? 'yes' : 'no'}</b>`;
+  document.getElementById('fAstRead').innerHTML = `colour scale ±${Math.round(dev*100)}% of mean density, same for truth and map<br>${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${af.replace('_', ' ')} · centre of mass known to 1 m<br>map vs truth correlation <b>${corr(b.t, b.m1).toFixed(2)}</b> · flagged non-uniform: <b>${b.s1[2] ? 'yes' : 'no'}</b>`;
 }
 document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { av = b.dataset.av; document.querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(true); });
 document.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { af = b.dataset.af; document.querySelectorAll('[data-af]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(false); });

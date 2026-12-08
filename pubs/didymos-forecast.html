@@ -211,10 +211,10 @@ tocSpy();
   function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
   function draw(anim) {
     const b = AST.bodies.find(x => x.f === ty), m = b['m' + cm], vals = av === 't' ? b.t : m;
-    const dev = ty === 'uniform' ? .05 : Math.max(...b.t.map(x => Math.abs(x - 1))) * (av === 't' ? 1 : .6);
+    const dev = ty === 'uniform' ? .05 : Math.max(...b.t.map(x => Math.abs(x - 1)));
     cv.set(didySet(vals, { dev, scale: .9 }), anim);
     const sc = b['s' + cm];
-    document.getElementById('vpRead').innerHTML = `${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${ty.replace('_', ' ')} · centre of mass ${cm === '03' ? '0.3' : cm} m<br>` + (ty === 'uniform' ? `flagged non-uniform: <b>${sc[2] ? 'yes (false alarm)' : 'no'}</b>` : `map vs truth correlation <b>${corr(b.t, m).toFixed(2)}</b> · flagged non-uniform: <b>${sc[2] ? 'yes' : 'no'}</b>`);
+    document.getElementById('vpRead').innerHTML = `colour scale ±${Math.round(dev*100)}% of mean density, same for truth and map<br>${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${ty.replace('_', ' ')} · centre of mass ${cm === '03' ? '0.3' : cm} m<br>` + (ty === 'uniform' ? `flagged non-uniform: <b>${sc[2] ? 'yes (false alarm)' : 'no'}</b>` : `map vs truth correlation <b>${corr(b.t, m).toFixed(2)}</b> · flagged non-uniform: <b>${sc[2] ? 'yes' : 'no'}</b>`);
   }
   document.querySelectorAll('[data-av]').forEach(x => x.onclick = () => { av = x.dataset.av; document.querySelectorAll('[data-av]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(true); });
   document.querySelectorAll('[data-ty]').forEach(x => x.onclick = () => { ty = x.dataset.ty; document.querySelectorAll('[data-ty]').forEach(y => y.setAttribute('aria-pressed', y === x)); draw(false); });
