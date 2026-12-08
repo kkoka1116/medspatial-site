@@ -101,3 +101,66 @@ document.addEventListener('click', e => {
 const NS = 'http://www.w3.org/2000/svg';
 window.S = function (tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
 window.T = function (parent, x, y, txt, attrs = {}) { const n = S('text', Object.assign({ x, y }, attrs), parent); n.textContent = txt; return n; };
+
+/* ---------- Point-cloud viewer (canvas 2D, depth-sorted, drag to turn, optional morph) ---------- */
+window.ramp = {
+  stress: [[0, [24, 18, 40]], [.25, [86, 30, 110]], [.5, [196, 58, 74]], [.75, [250, 140, 40]], [1, [252, 238, 160]]],
+  div: [[0, [47, 92, 210]], [.5, [226, 230, 236]], [1, [255, 90, 44]]],
+  bone: [[0, [70, 60, 52]], [1, [245, 236, 220]]],
+  hot: [[0, [60, 70, 82]], [1, [255, 90, 44]]]
+};
+window.cmap = function (name, t) {
+  const R = ramp[name]; t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < R.length; i++) if (t <= R[i][0]) { const [a, ca] = R[i - 1], [b, cb] = R[i], u = (t - a) / (b - a); return ca.map((x, k) => Math.round(x + (cb[k] - x) * u)); }
+  return R[R.length - 1][1];
+};
+window.Cloud = function (canvas, o = {}) {
+  const ctx = canvas.getContext('2d');
+  let yaw = o.yaw ?? .6, pitch = o.pitch ?? .25, drag = null, auto = o.auto !== false, zoom = o.zoom || .42;
+  let cur = null, from = null, to = null, t0 = 0, dur = 900;
+  const self = {};
+  function lerpSet(a, b, u) { const n = a.n, P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n); for (let i = 0; i < n * 3; i++) { P[i] = a.P[i] + (b.P[i] - a.P[i]) * u; C[i] = a.C[i] + (b.C[i] - a.C[i]) * u; } for (let i = 0; i < n; i++) S[i] = a.S[i] + (b.S[i] - a.S[i]) * u; return { n, P, C, S }; }
+  self.set = function (d, animate) { if (animate && cur && cur.n === d.n && !RM) { from = cur; to = d; t0 = performance.now(); } else { cur = d; from = to = null; } };
+  self.stop = () => auto = false;
+  const idx = [];
+  function draw(now) {
+    if (to) { const u = Math.min(1, (now - t0) / dur), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; cur = lerpSet(from, to, e); if (u >= 1) { cur = to; to = from = null; } }
+    const W = canvas.clientWidth, H = canvas.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(W * d) || canvas.height !== Math.round(H * d)) { canvas.width = W * d; canvas.height = H * d; }
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (cur) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), s = Math.min(W, H) * zoom, n = cur.n;
+      const X = new Float32Array(n), Y = new Float32Array(n), Z = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const x = cur.P[3 * i], y = cur.P[3 * i + 1], z = cur.P[3 * i + 2]; const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; X[i] = W / 2 + x1 * s; Y[i] = H / 2 - y2 * s; Z[i] = z2; }
+      if (idx.length !== n) { idx.length = 0; for (let i = 0; i < n; i++) idx.push(i); }
+      idx.sort((a, b) => Z[a] - Z[b]);
+      const base = o.size || 2.2;
+      for (const i of idx) { const sh = .55 + .45 * (Z[i] + 1.2) / 2.4, r = base * cur.S[i] * (.8 + .35 * (Z[i] + 1.2) / 2.4); ctx.fillStyle = `rgb(${cur.C[3 * i] * sh | 0},${cur.C[3 * i + 1] * sh | 0},${cur.C[3 * i + 2] * sh | 0})`; ctx.fillRect(X[i] - r / 2, Y[i] - r / 2, r, r); }
+    }
+    if (auto && !drag && !RM) yaw += o.spin || .0035;
+    requestAnimationFrame(draw);
+  }
+  canvas.style.touchAction = 'pan-y'; canvas.style.cursor = 'grab';
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; canvas.setPointerCapture(e.pointerId); auto = false; canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .01; pitch = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * .01)); });
+  canvas.addEventListener('pointerup', () => { drag = null; canvas.style.cursor = 'grab'; });
+  canvas.addEventListener('wheel', e => { if (!e.ctrlKey && !o.wheel) return; e.preventDefault(); zoom = Math.max(.2, Math.min(1, zoom * (e.deltaY > 0 ? .92 : 1.08))); }, { passive: false });
+  requestAnimationFrame(draw);
+  return self;
+};
+/* Data builders for the two real datasets */
+window.pelvisSet = function (field, opts = {}) {
+  const n = PEL.p.length / 3, P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n).fill(opts.size || 1);
+  for (let i = 0; i < n; i++) { P[3 * i] = PEL.p[3 * i] / 100; P[3 * i + 1] = PEL.p[3 * i + 2] / 100; P[3 * i + 2] = -PEL.p[3 * i + 1] / 100; const c = field(i); C[3 * i] = c[0]; C[3 * i + 1] = c[1]; C[3 * i + 2] = c[2]; }
+  return { n, P, C, S };
+};
+window.didySet = function (vals, opts = {}) {
+  // interior query points coloured by density deviation, plus faint surface shell
+  const B = AST.bodies, q = B[0].q, nq = q.length / 3, ns = AST.surf.length / 3, n = nq + ns;
+  const P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n), sc = opts.scale || .85, dev = opts.dev || .4;
+  for (let i = 0; i < nq; i++) { for (let k = 0; k < 3; k++) P[3 * i + k] = q[3 * i + [0, 2, 1][k]] * sc; const v = vals ? (vals[i] - 1) / dev : 0, c = cmap('div', .5 + .5 * v); C.set(c, 3 * i); S[i] = vals ? 1.1 + 1.4 * Math.min(1, Math.abs(v)) : 1.1; }
+  for (let j = 0; j < ns; j++) { const i = nq + j; for (let k = 0; k < 3; k++) P[3 * i + k] = AST.surf[3 * j + [0, 2, 1][k]] * sc; C.set(opts.surf || [70, 78, 92], 3 * i); S[i] = .7; }
+  return { n, P, C, S };
+};
+/* resample any set to a fixed count (for morphing between datasets) */
+window.resample = function (d, n) { const P = new Float32Array(n * 3), C = new Float32Array(n * 3), S = new Float32Array(n); for (let i = 0; i < n; i++) { const j = Math.floor(i * d.n / n); P.set(d.P.subarray(3 * j, 3 * j + 3), 3 * i); C.set(d.C.subarray(3 * j, 3 * j + 3), 3 * i); S[i] = d.S[j]; } return { n, P, C, S }; };

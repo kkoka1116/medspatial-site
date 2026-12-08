@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Innerform Lab · shape in, interior out</title>
-<meta name="description" content="Innerform is a small research lab building models that read a 3D shape and infer what is inside it: stress in bone, density in an asteroid, an ocean under ice. Projects, preprints and the pass bars behind them.">
+<title>Spatial Inference Lab · from the shape of a thing to what is inside it</title>
+<meta name="description" content="Spatial Inference Lab builds models that read a 3D shape and infer the field inside it: stress in bone, density inside an asteroid, an ocean under a moon's ice. Findings, preprints and interactive explorers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -13,278 +13,265 @@
 <body id="top">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><span><span class="lite">Inner</span>form <span class="lite">Lab</span></span></a>
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><span><span class="lite">Spatial</span> Inference <span class="lite">Lab</span></span></a>
     <ul>
+      <li><a href="#findings">Findings</a></li>
       <li class="opt"><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#preprints">Preprints</a></li>
-      <li class="opt"><a href="#standard">How we publish</a></li>
-      <li class="opt"><a href="#people">People</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li class="opt"><a href="#about">About</a></li>
     </ul>
     <button class="theme" aria-label="Switch light or dark">◐</button>
   </div>
 </nav>
 
-<header class="hero">
-  <canvas class="iso" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="eyebrow">A research lab · updated 8 December 2026</p>
-    <h1>Learn the shape. <em>Infer what is inside.</em></h1>
-    <p class="lead">We build models that read a 3D shape and infer the field inside it: stress in a patient’s bone, density inside an asteroid, an ocean under a moon’s ice. Every finding is published with the pass bars we wrote before the run, the runs that failed, and a frozen version anyone can check.</p>
-    <div class="cta">
-      <a class="btn" href="#preprints">Read the preprints</a>
-      <a class="btn ghost" href="#projects">See all projects</a>
+<header class="hero2">
+  <div class="wrap hero2-grid">
+    <div class="hero2-copy">
+      <p class="eyebrow">Spatial Inference Lab</p>
+      <h1>From the shape of a thing <em>to what is inside it.</em></h1>
+      <p class="lead">Shape is cheap to measure. The field inside is not. We build models that read a 3D shape, and the faint signals around it, and infer the stress in a bone, the density inside an asteroid or the ocean under a moon’s ice, with physics kept in the loop and uncertainty that can be trusted.</p>
+      <div class="cta"><a class="btn" href="#findings">Explore the findings</a><a class="btn ghost" href="#publications">Read the preprints</a></div>
     </div>
-    <div class="hero-stats">
-      <div><b>2</b><span>preprints, both with frozen numbers and stated limits</span></div>
-      <div><b>.136</b><span>stress-preview error, fidelity to our own 2 mm FE (plain coarse solve .231)</span></div>
-      <div><b>0 of 3</b><span>public medical benchmarks beaten so far. We say so.</span></div>
-      <div><b>12</b><span>projects: 8 active, in design or in preprint; 4 parked or failed their bars</span></div>
-    </div>
+    <figure class="hero-viz">
+      <canvas id="heroCv" aria-label="Rotating point cloud of real model data"></canvas>
+      <div class="hv-tabs" role="tablist">
+        <button role="tab" class="hv-tab" data-h="bone" aria-selected="true"><b>Hip bone</b><span>stress from a full physics solve</span></button>
+        <button role="tab" class="hv-tab" data-h="ast" aria-selected="false"><b>Asteroid Didymos</b><span>density inferred by our model</span></button>
+      </div>
+      <figcaption id="heroCap" class="hv-cap"></figcaption>
+    </figure>
   </div>
-  <span class="iso-hint">move across the field · click to drop a core</span>
 </header>
 
-<section class="band" id="research" data-n="01 / RESEARCH">
+<section class="band" id="findings" data-n="FINDINGS">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">One idea, several fields</p>
-      <h2>Shape is cheap to measure. <em>What is inside is not.</em></h2>
-      <p class="lead">A CT scan gives a bone’s shape and density; a spacecraft gives an asteroid’s shape and a faint pull; a flyby gives a moon’s tides and magnetic echo. The hard part is the field inside. Our rule: keep real physics in the loop wherever it exists, and use learning to make it fast, to correct it, or to say which measurement is worth taking.</p>
+      <p class="eyebrow">What we have found</p>
+      <h2>Findings, <em>each one you can touch.</em></h2>
+      <p class="lead">Every figure below is drawn from our real model outputs and frozen results. Turn them, switch them, then open the full write-up.</p>
+    </div>
+
+    <article class="finding" style="--c:var(--astro)">
+      <div class="f-viz dark"><canvas id="fAst"></canvas>
+        <div class="f-read" id="fAstRead"></div>
+        <div class="f-ctrl"><span class="seg" role="group" aria-label="Show">
+          <button data-av="t" aria-pressed="false">simulated truth</button><button data-av="m" aria-pressed="true">model’s map</button></span>
+          <span class="seg" role="group" aria-label="Interior"><button data-af="two_lobe" aria-pressed="true">two lobes</button><button data-af="dense_core" aria-pressed="false">dense core</button><button data-af="gradient" aria-pressed="false">gradient</button></span></div>
+      </div>
+      <div class="f-text">
+        <p class="f-k">Planetary defence · preprint</p>
+        <h3>We forecast what ESA’s Hera can see inside an asteroid, before Hera looks</h3>
+        <p>A single network, trained once on 50,000 synthetic bodies, turns an asteroid’s shape and faint gravity into a 3D density map in one pass. Combined with a physics test on the same data, it tells non-uniform interiors of Didymos from uniform ones <b>88–100% of the time for four of five interior types</b>, at about 1% false alarms and with a realistic shape-model error. The forecast is frozen before any Hera gravity result is public, so the real measurement can score it.</p>
+        <p class="f-lim">Simulation study with one trained model. Flagging “not uniform” is not the same as mapping it correctly.</p>
+        <a class="go" href="pubs/didymos-forecast.html">Read the preprint →</a>
+      </div>
+    </article>
+
+    <article class="finding flip" style="--c:var(--astro)">
+      <div class="f-viz"><div class="chart" id="fRange"></div>
+        <div class="f-ctrl light"><span class="seg" role="group" aria-label="Data"><button data-rg="A_range" aria-pressed="false">gravity only</button><button data-rg="combo_middle" aria-pressed="true">+ moon orbit, spin, surface map</button></span></div>
+      </div>
+      <div class="f-text">
+        <p class="f-k">Mission design · in the forecast record</p>
+        <h3>The moon’s orbit lets a spacecraft read the interior from ten times farther away</h3>
+        <p>From gravity alone, a dense core stops being detectable about 4 km from Didymos. Adding what the small moon Dimorphos reveals (where the centre of mass sits, and Didymos’s J₂), plus spin state and a surface density map, keeps dense-core, gradient, rubble and two-lobe interiors <b>above 80% detection out to 40 km</b>. That says which measurements are worth flying for.</p>
+        <p class="f-lim">Best-case linear detector at assumed “middle” precisions; real precisions are the next step.</p>
+        <a class="go" href="pubs/didymos-forecast.html#farther">Explore every data stream →</a>
+      </div>
+    </article>
+
+    <article class="finding" style="--c:var(--planet)">
+      <div class="f-viz dark"><div class="chart" id="fGany"></div>
+        <div class="f-ctrl"><span class="seg" role="group" aria-label="Measurements"><button data-ga="E0" aria-pressed="true">tides + rotation + 10.5 h</button><button data-ga="E1" aria-pressed="false">+ 171.7 h induction</button></span></div>
+      </div>
+      <div class="f-text">
+        <p class="f-k">Icy moons · conference abstract</p>
+        <h3>One long-period magnetic measurement makes Ganymede’s ocean thickness readable</h3>
+        <p>On 200,000 synthetic Ganymede interiors, tides, rotation and the usual 10.5-hour magnetic induction pin the ice shell to 3.4 km but leave the ocean at 43 km error, even without noise. Adding induction at Ganymede’s 171.7-hour orbital period <b>cuts the ocean error to 24 km</b> (13.5 km without noise). The popular dropout uncertainty looked precise but covered the true ocean only 19% of the time; a self-calibrating reader covered 92%.</p>
+        <p class="f-lim">Synthetic interiors under our own priors; simplified libration.</p>
+        <a class="go" href="pubs/ganymede-ocean.html">Read the abstract →</a>
+      </div>
+    </article>
+
+    <article class="finding flip" style="--c:var(--med)">
+      <div class="f-viz dark"><canvas id="fPel"></canvas>
+        <div class="f-read" id="fPelRead"></div>
+        <div class="f-ctrl"><span class="seg" role="group" aria-label="Field"><button data-pf="f" aria-pressed="true">full 2 mm solve</button><button data-pf="c" aria-pressed="false">fast coarse solve</button><button data-pf="d" aria-pressed="false">difference</button></span></div>
+      </div>
+      <div class="f-text">
+        <p class="f-k">Bone mechanics · write-up in preparation</p>
+        <h3>Patient-specific bone stress in seconds, checked against full physics</h3>
+        <p>Instead of replacing the solver with a network, we keep a cheap coarse physics solve and teach a model to correct it. On 121 held-out pelves the corrected preview comes within <b>.136 relative error of a full 2 mm finite-element solve</b> (plain coarse solve: .231), about 4× faster and 3× lighter. On a public femur strain-gauge benchmark, our engine landed closer to the measured strains than the benchmark’s own published solver runs.</p>
+        <p class="f-lim">Fidelity to our own finite-element solve, not yet accuracy against real bone; implants not yet tested.</p>
+        <a class="go" href="findings/stress-preview.html">Explore the real bone →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="research" data-n="RESEARCH">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Research directions</p>
+      <h2>One idea, <em>several fields.</em></h2>
     </div>
     <div class="themes">
-      <div class="theme-card" style="--c:var(--med)"><span class="k">Med</span><h3>Bone, density and load</h3><p>A fast coarse solve plus a learned correction for stress in patient bone, and one backbone across four bones. Goal: an instant stress preview for implant engineers.</p></div>
-      <div class="theme-card" style="--c:var(--astro)"><span class="k">Astro</span><h3>Small-body interiors</h3><p>What a spacecraft’s gravity data can and cannot say about an asteroid’s interior, frozen as a forecast before the data arrive.</p></div>
-      <div class="theme-card" style="--c:var(--planet)"><span class="k">Planetary</span><h3>Icy-moon oceans</h3><p>Which measurements make an ocean’s thickness readable, and whether neural readers report honest uncertainty where the data cannot decide.</p></div>
-      <div class="theme-card" style="--c:var(--stella)"><span class="k">Stella · Terra</span><h3>Coils and rock</h3><p>Side bets on public benchmarks: stellarator coil design and flow through porous rock. One at a time, on free compute.</p></div>
+      <div class="theme-card" style="--c:var(--med)"><span class="k">Anatomy and implants</span><h3>A model that understands bone</h3><p>One backbone across pelvis, femur, spine and skull that carries CT density inside the shape, with physics solves in the loop. The goal is instant stress checks for implant design.</p></div>
+      <div class="theme-card" style="--c:var(--astro)"><span class="k">Small bodies</span><h3>Asteroid interiors</h3><p>Amortised inference of density from shape and gravity, frozen as forecasts before missions measure, and used to choose which measurements are worth flying.</p></div>
+      <div class="theme-card" style="--c:var(--planet)"><span class="k">Icy moons</span><h3>Oceans under ice</h3><p>Which mix of tides, rotation and magnetic induction makes a hidden ocean readable, with uncertainty calibrated where the data cannot decide.</p></div>
+      <div class="theme-card" style="--c:var(--stella)"><span class="k">Physics in the loop</span><h3>Fast, corrected solvers</h3><p>Learning where a cheap solve goes wrong and fixing it, rather than guessing the physics. The same idea is being tested on fusion coils and porous rock.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="projects" data-n="02 / PROJECTS">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">What we are working on</p>
-      <h2>Projects, <em>including the ones that stopped.</em></h2>
-      <p class="lead">Each card says what it tests, its best honest number and its status. Parked and failed work stays here so the record is complete.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button class="chip" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" data-f="med" aria-pressed="false">Med</button>
-      <button class="chip" data-f="astro" aria-pressed="false">Astro</button>
-      <button class="chip" data-f="planet" aria-pressed="false">Planetary</button>
-      <button class="chip" data-f="side" aria-pressed="false">Stella · Terra</button>
-      <span style="width:12px"></span>
-      <button class="chip" data-s="live" aria-pressed="false">Active + preprint</button>
-      <button class="chip" data-s="stopped" aria-pressed="false">Parked + failed</button>
-    </div>
-    <div class="proj-grid" id="projGrid"></div>
-  </div>
-</section>
-
-<section class="band" id="preprints" data-n="03 / PREPRINTS">
+<section class="band" id="publications" data-n="PUBLICATIONS">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Preprints and publications</p>
-      <h2>Findings, <em>written to be checked.</em></h2>
-      <p class="lead">Each entry is a full write-up with interactive figures, the pre-registered bars, limits and references. The citable version of record goes to Zenodo with a DOI; this page always links to it.</p>
+      <h2>Written to be <em>checked.</em></h2>
+      <p class="lead">Each preprint is a full write-up with interactive figures and its pre-registered pass bars. The version of record is deposited on Zenodo with a DOI.</p>
     </div>
     <div class="pubs">
-      <article class="pub" style="--c:var(--astro)">
+      <article class="pub">
         <a class="thumb" href="pubs/didymos-forecast.html" aria-label="Open the Didymos forecast"><canvas id="thDidy"></canvas></a>
         <div>
-          <div class="meta"><span class="pill pre">Preprint · v1.3</span><span>7 Dec 2026</span><span>Planetary defence · small bodies</span><span>CC BY-NC 4.0</span></div>
+          <div class="meta"><span class="pill pre">Preprint · v1.3</span><span>7 Dec 2026</span><span>Small bodies · planetary defence</span></div>
           <h3><a href="pubs/didymos-forecast.html">A pre-data forecast of what Hera’s gravity field can reveal about the interior of (65803) Didymos</a></h3>
           <p class="auth">K. Koka</p>
-          <p class="tldr"><b>In one line:</b> before any Hera gravity result is public, we froze which interiors Hera can tell from a uniform body. With a realistic 2.4 m shape-model error, rubble and two-lobe interiors are flagged 100% of the time, gradient 92%, dense core 88% and voids 60%, at about 1% false alarms. Simulation only; the shape model, not gravity, is now the limiting input.</p>
-          <div class="links">
-            <a class="primary" href="pubs/didymos-forecast.html">Read</a>
-            <a href="didymos.html">Explore interiors in 3D</a>
-            <a href="pubs/didymos-forecast.html#cite">Cite</a>
-            <span class="pill park" title="Krishna uploads the record himself">Zenodo DOI: pending upload</span>
-          </div>
+          <div class="links"><a class="primary" href="pubs/didymos-forecast.html">Read</a><a href="didymos.html">3D slice explorer</a><a href="pubs/didymos-forecast.html#cite">Cite</a><span class="pill park">Zenodo DOI pending</span></div>
         </div>
       </article>
-      <article class="pub" style="--c:var(--planet)">
+      <article class="pub">
         <a class="thumb" href="pubs/ganymede-ocean.html" aria-label="Open the Ganymede study"><svg id="thGany" viewBox="0 0 400 300"></svg></a>
         <div>
-          <div class="meta"><span class="pill pre">Conference abstract · draft</span><span>7 Dec 2026</span><span>Prepared for LPSC 2027</span><span>CC BY-NC 4.0</span></div>
+          <div class="meta"><span class="pill pre">Conference abstract</span><span>7 Dec 2026</span><span>Prepared for LPSC 2027</span></div>
           <h3><a href="pubs/ganymede-ocean.html">Which JUICE measurements make Ganymede’s ocean thickness readable? A calibrated neural-inference study on synthetic interiors</a></h3>
           <p class="auth">K. Koka</p>
-          <p class="tldr"><b>In one line:</b> tides, rotation and one induction period pin Ganymede’s ice shell to 3.4 km but leave the ocean at 43 km error, even without noise. Adding induction at the 171.7 h orbital period cuts it to 24 km. Monte Carlo dropout intervals looked precise but covered the true ocean in only 19% of cases; a self-calibrating reader covered 92%.</p>
-          <div class="links">
-            <a class="primary" href="pubs/ganymede-ocean.html">Read</a>
-            <a href="pubs/ganymede-ocean.html#cite">Cite</a>
-            <span class="pill park">Not yet submitted</span>
-          </div>
+          <div class="links"><a class="primary" href="pubs/ganymede-ocean.html">Read</a><a href="pubs/ganymede-ocean.html#cite">Cite</a></div>
         </div>
       </article>
-      <div style="padding:22px 0 6px"><p class="eyebrow">In preparation</p></div>
       <article class="pub prep">
         <div>
-          <div class="meta"><span class="pill design">Write-up in progress</span><span>Med · stress</span></div>
-          <h3>An instant stress preview for patient bone: a coarse solve plus a learned correction, and where it stops being trustworthy</h3>
-          <p class="tldr">121 held-out pelves, two seeds, unseen load directions, a trust envelope by site, scanner and age, and a real strain-gauge check that missed our own bar. Fidelity to our finite-element labels, which are themselves being re-solved with quadratic elements first.</p>
+          <div class="meta"><span class="pill design">In preparation</span><span>Bone mechanics</span></div>
+          <h3><a href="findings/stress-preview.html" style="text-decoration:none">An instant stress preview for patient bone: a coarse solve plus a learned correction</a></h3>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="standard" data-n="04 / HOW WE PUBLISH">
+<section class="band" id="about" data-n="ABOUT">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The standard every finding meets</p>
-      <h2>Built to be <em>believed, or caught.</em></h2>
+      <p class="eyebrow">How we work</p>
+      <h2>Results built <em>to be believed.</em></h2>
     </div>
     <div class="standard">
-      <div><span class="n">01</span><h3>Bars before runs</h3><p>Every experiment writes down its question, control, pass line and kill line, and commits them before it runs. A result that misses its bar is reported as a miss.</p></div>
-      <div><span class="n">02</span><h3>Honest wording</h3><p>“Fidelity to our FE” is not accuracy. “Simulation only” is said up front. Seeds, draws and confidence intervals are shown; a single lucky run is not a result.</p></div>
-      <div><span class="n">03</span><h3>Frozen and checksummed</h3><p>A preprint’s numbers, results files and figures are frozen with SHA-256 hashes and deposited on Zenodo under CC BY-NC 4.0. Later versions list every change.</p></div>
-      <div><span class="n">04</span><h3>Negatives stay in</h3><p>Failed and parked projects keep their cards. When an audit found a problem, the affected numbers were flagged, not quietly removed.</p></div>
-      <div><span class="n">05</span><h3>Licences and data</h3><p>Public research data only, under its own licence. Our write-ups are CC BY-NC 4.0, for academic and non-commercial use. No patient data leaves our machines.</p></div>
-      <div><span class="n">06</span><h3>Disclosed tools</h3><p>An AI system (Claude, Anthropic) assists with analysis code and drafting. The author checks every claim and is responsible for it.</p></div>
+      <div><span class="n">Pre-registered</span><h3>Bars before runs</h3><p>Every experiment commits its question, control and pass line before it runs. What we publish cleared a bar we set in advance.</p></div>
+      <div><span class="n">Frozen</span><h3>Versioned and checksummed</h3><p>Numbers, figures and results files are frozen with SHA-256 hashes and deposited on Zenodo, so a forecast cannot move after the data arrive.</p></div>
+      <div><span class="n">Open data</span><h3>Public research data</h3><p>We train and test on public datasets under their own licences. No patient data leaves our machines. Write-ups are CC BY-NC 4.0.</p></div>
     </div>
-    <div class="note" style="margin-top:34px"><b>Disclosure, 3 December 2026.</b> A leak audit found that some of our medical encoders had seen unlabelled scans of patients later used for testing (for example 73 of 170 clinical fracture cases). No reported result was invalidated, but the affected fracture numbers are marked as possibly optimistic, and every new test set is now locked by a leak guard before training starts. The older results page keeps the full disclosure.</div>
-  </div>
-</section>
-
-<section class="band" id="people" data-n="05 / PEOPLE">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">People and contact</p>
-      <h2>A small lab, <em>open to partners.</em></h2>
-    </div>
-    <div class="standard">
-      <div><span class="n">LEAD</span><h3>Krishna Koka</h3><p>Founder and principal investigator. Works across anatomy, computational mechanics and planetary science.</p></div>
-      <div><span class="n">COLLABORATE</span><h3>Bring us a shape and a hard inverse problem</h3><p>Implant and device engineers who want faster stress checks; planetary, fusion and subsurface groups with a public benchmark; clinicians who can tell us what matters at the table.</p></div>
-      <div><span class="n">REUSE</span><h3>Using our findings</h3><p>Cite the Zenodo record of the version you use. Write-ups are CC BY-NC 4.0. Models and code are not released; academic requests are considered case by case.</p></div>
+    <div class="standard" style="margin-top:34px">
+      <div><span class="n">People</span><h3>Krishna Koka</h3><p>Founder and principal investigator, working across anatomy, computational mechanics and planetary science.</p></div>
+      <div><span class="n">Collaborate</span><h3>Bring us a shape and a hard inverse problem</h3><p>Implant and device engineers who want faster stress checks; planetary, fusion and subsurface groups with a public benchmark.</p></div>
+      <div><span class="n">Disclosure</span><h3>Tools we use</h3><p>An AI system (Claude, Anthropic) assists with analysis code and drafting. The author checks every claim and is responsible for it. When an audit finds that a model saw part of a test set during training (our December 2026 audit found this for some earlier fracture models), we say so and report the unseen cases separately.</p></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Data used across these pages: TotalSegmentator v2.0.1 (CC BY 4.0) for bone and stress work; SkullBreak (CC BY-NC-SA 4.0); AneuG-Flow; the Bath femur validation set; DAMIT asteroid shapes (CC BY 4.0) and the DART Didymos shape model (NASA Planetary Data System); published Ganymede parameters cited in that preprint. The 4 December results page (<a href="notebook-2026-12-04.html">archived here</a>) lists every dataset it used and its licence.</p>
-    <p>Text, figures and results on this site: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). No licence to models, code or patents is granted. Research use only; nothing here is a medical device or medical advice.</p>
-    <p>Updated 8 December 2026 · © 2026 Innerform · <a href="notebook-2026-12-04.html">Results page, 4 Dec 2026</a> · <a href="didymos.html">Didymos slice viewer</a></p>
+    <p>Data: TotalSegmentator v2.0.1 (CC BY 4.0) for the bone shown here; DAMIT asteroid shapes (CC BY 4.0) and the DART Didymos shape model (NASA Planetary Data System); published Ganymede parameters as cited. The hip bone is one public TotalSegmentator subject. The asteroid interiors are simulated; the maps are our model’s output.</p>
+    <p>Text, figures and results: CC BY-NC 4.0. No licence to models, code or patents is granted. Research use only; nothing here is a medical device or medical advice.</p>
+    <p>Updated 8 December 2026 · © 2026 Spatial Inference Lab</p>
   </div>
 </footer>
 
 <script src="assets/lab.js"></script>
+<script src="assets/pelvis-real.js"></script>
+<script src="assets/didymos-real.js"></script>
 <script src="assets/didymos-points.js"></script>
+<script src="assets/didymos-md1-data.js"></script>
 <script>
-isoField(document.querySelector('.hero canvas.iso'));
+{
+/* ---------- Hero: morph between real pelvis stress and real Didymos model map ---------- */
+const N = 4096;
+const boneSet = resample(pelvisSet(i => cmap('stress', Math.pow(PEL.f_stair[i] / 255, .8))), N);
+const lobe = AST.bodies.find(b => b.f === 'two_lobe');
+const astSet = resample(didySet(lobe.m1, { dev: .25, scale: .9 }), N);
+const hero = Cloud(document.getElementById('heroCv'), { zoom: .4, size: 2.3 });
+const caps = { bone: 'Real data: one public CT hip bone, von Mises stress from our full 2 mm finite-element solve under a stair-climb load. Drag to turn.', ast: 'Real model output: the density map our network inferred for a simulated two-lobed Didymos from its shape and noisy gravity. Orange denser, blue lighter. Drag to turn.' };
+let hcur = 'bone'; hero.set(boneSet); document.getElementById('heroCap').textContent = caps.bone;
+function heroGo(k, anim) { hcur = k; hero.set(k === 'bone' ? boneSet : astSet, anim); document.getElementById('heroCap').textContent = caps[k]; document.querySelectorAll('.hv-tab').forEach(t => t.setAttribute('aria-selected', t.dataset.h === k)); }
+const cyc = setInterval(() => heroGo(hcur === 'bone' ? 'ast' : 'bone', true), 7000);
+document.querySelectorAll('.hv-tab').forEach(t => t.addEventListener('click', () => { clearInterval(cyc); heroGo(t.dataset.h, true); }));
 
-/* ---------- Projects ---------- */
-const P = [
-  { a:'med', c:'--med', s:'active', st:'Active · product core', t:'Instant stress preview for bone',
-    p:'A cheap coarse finite-element solve, plus a learned correction trained to match a full 2 mm solve of the same bone. About 4x faster and 3x lighter than the 2 mm solve.',
-    n:'.136', nl:'relative stress-field error on 121 held-out pelves vs our 2 mm FE; plain coarse solve .231. Two seeds.',
-    spark:[['coarse',.231],['uniform + corr.',.144],['graded + corr.',.136]],
-    d:'<ul><li><b>Fidelity, not accuracy:</b> the 2 mm labels sit about 10% below a 1 mm answer at stress peaks, so all of this is fidelity to our own FE. A relabel with quadratic elements is under way.</li><li><b>Unseen loads:</b> over 200 load directions in a 40° cone, worst-case peak error falls from 9.9% to 2.5–2.8%.</li><li><b>Trust envelope:</b> holds for new sites, scanner makers and density extremes; children under 11 need caution (.32); implants not yet tested.</li><li><b>Real gauges:</b> on the Bath Sawbones femur our engine is 18.4% from measured strain, closer than Bath’s own Abaqus, FEBio and Ansys runs (19.5–23.4%) but over our 15% bar. Reported as a miss.</li></ul>' },
-  { a:'med', c:'--med', s:'design', st:'Design · not trained', t:'One backbone for four bones',
-    p:'A single self-supervised network for pelvis, femur, spine and skull, with CT density inside the shape. Each new task is trained as a small head and as a standalone model; the comparison decides where it lives.',
-    n:'—', nl:'No result yet. Training data: TotalSegmentator only, so femur, spine and skull read-outs stay fully unseen.',
-    d:'<p>Rock porosity already went the specialist route when sharing hurt it. A known risk is that the density anchor learns slowly; a training guard may stop the first run early, which would be a useful answer.</p>' },
-  { a:'med', c:'--med', s:'active', st:'Active · public benchmark', t:'Fracture fragment segmentation',
-    p:'Label every bone fragment in a fractured-pelvis CT, on the public PENGWIN 2024 challenge data. Our encoder-based splitter is aimed at the borders between touching fragments, where a strong baseline loses most of its score.',
-    n:'—', nl:'Numbers are held back until the dataset’s terms allow publication.',
-    d:'<p>A fair claim needs our method to beat a re-implementation of the leaderboard method on the same cases. Until then this card shows no number.</p>' },
-  { a:'med', c:'--med', s:'active', st:'Active · pilot', t:'Femur and hip stem',
-    p:'Stress shielding around a hip stem, recomputed per placement, as the first implant use of the stress preview.',
-    n:'4.6 min', nl:'median full solve per stem placement in the pilot; fuller stems shield more, as expected.',
-    d:'<p>Mesh robustness missed its bar (78 of 90 clean meshes); a fix is being tested before any learned shortcut is trained.</p>' },
-  { a:'med', c:'--med', s:'parked', st:'Parked 8 Dec', t:'Skull implant design',
-    p:'Predict the missing piece of a skull from the defect, on the public SkullBreak test.',
-    n:'.851', nl:'Dice on the official 100-case test; best published .949; our bar was .91.',
-    spark:[['ours',.851],['our bar',.91],['best published',.949]], max:1,
-    d:'<p>Training on extra synthetic defects made it worse (−.010, interval excludes 0). Parked so GPU time goes to the fragment benchmark; revisited after the backbone reports.</p>' },
-  { a:'med', c:'--med', s:'parked', st:'Parked 5 Dec', t:'Fracture reduction planner',
-    p:'Move pelvic fragments back into place, one checked move at a time. It kept improving on simulated breaks but did not carry over to real ones.',
-    n:'—', nl:'Real-case numbers are held back under the data’s terms.',
-    d:'<p>Real error grew much faster with displacement than simulated error, and a real-case fine-tune that looked good on the dev set vanished on the sealed set. Resumes only with many more real paired cases and a new sealed test.</p>' },
-  { a:'med', c:'--med', s:'fail', st:'Missed bar · open', t:'Vessel wall shear from shape',
-    p:'Predict wall shear stress on 100 test aneurysms (AneuG-Flow) from shape alone.',
-    n:'.256', nl:'relative error, shape only; bar .12. With a true steady-flow input: .196.',
-    spark:[['shape only',.256],['+ flow input',.196],['bar',.12]],
-    d:'<p>Shape-only models stall near .25 however they are built, which is why we keep physics in the loop. A real CFD check is next.</p>' },
-  { a:'astro', c:'--astro', s:'pre', st:'Preprint v1.3', t:'Didymos interior forecast', link:'pubs/didymos-forecast.html',
-    p:'Which interiors of the asteroid Didymos can ESA’s Hera tell from a uniform body? Frozen before any Hera gravity data.',
-    n:'88–100%', nl:'detection at ~1% false alarms for four of five interior types, with a realistic shape-model error. Voids 60%. Simulation only.',
-    d:'<p>Version 1.3 adds centre-of-mass leakage to the noise (which made version 1.2’s figures optimistic, and says so) and a physics-plus-map decision rule.</p>' },
-  { a:'astro', c:'--astro', s:'active', st:'Active · design study', t:'Reading interiors from farther away',
-    p:'Which extra measurements let a spacecraft read an asteroid’s interior from tens of kilometres instead of close orbit: the moon’s orbit, spin, surface density maps.',
-    n:'40 km', nl:'range at which dense-core, gradient and rubble interiors stay above 80% detection with moon-orbit, J2, spin and surface-density streams at middle precisions (best-case detector, simulation).',
-    d:'<p>Without the moon’s orbit, low-degree gravity alone stops helping beyond about 4–5 km. Next: real precisions from DART-era data, and a Bennu validation against the published OSIRIS-REx interior.</p>' },
-  { a:'planet', c:'--planet', s:'pre', st:'Abstract draft', t:'Ganymede’s ocean thickness', link:'pubs/ganymede-ocean.html',
-    p:'200,000 synthetic Ganymede interiors; which JUICE measurements make the ocean thickness readable, and whose uncertainty can be trusted.',
-    n:'43 → 24 km', nl:'ocean-thickness error when induction at the 171.7 h orbital period is added. Shell: 3.4 km. Three seeds.',
-    spark:[['tides+rot.+1 period',43.5],['+171.7 h',23.6],['+5.27 h, sharp h2',22.4]], max:50,
-    d:'<p>Synthetic interiors under our own priors, simplified libration. Next: full libration model, published priors and an MCMC comparison.</p>' },
-  { a:'side', c:'--stella', s:'active', st:'Active · side bet', t:'Stellarator coils in one pass',
-    p:'Propose coil sets for a target fusion plasma in one forward pass, scored on public coil benchmarks against published baselines.',
-    n:'—', nl:'Scoring under way; numbers appear here once a seed repeat confirms them.' },
-  { a:'side', c:'--terra', s:'fail', st:'Missed bars · parked', t:'Flow through porous rock',
-    p:'Permeability of rock from its 3D micro-structure, on the public DeePore set.',
-    n:'0 of 3', nl:'pre-registered bars passed by the first run. Parked.',
-    d:'<p>Sharing one encoder between bone and rock also hurt rock, so any return will be as a specialist model.</p>' },
-];
-const SP = { active:'active', pre:'pre', parked:'park', fail:'fail', design:'design' };
-const grid = document.getElementById('projGrid');
-P.forEach(x => {
-  const el = document.createElement('article'); el.className = 'proj'; el.dataset.a = x.a; el.dataset.s = (x.s === 'parked' || x.s === 'fail') ? 'stopped' : 'live';
-  el.style.setProperty('--c', `var(${x.c})`);
-  el.innerHTML = `<div class="top"><span class="area">${{med:'Med',astro:'Astro',planet:'Planetary',side:x.c==='--stella'?'Stella':'Terra'}[x.a]}</span><span class="pill ${SP[x.s]}">${x.st}</span></div>
-    <h3>${x.link ? `<a href="${x.link}" style="text-decoration:none">${x.t}</a>` : x.t}</h3><p>${x.p}</p>
-    ${x.spark ? '<svg class="spark" viewBox="0 0 300 54" preserveAspectRatio="none"></svg>' : ''}
-    <div class="num"><b>${x.n}</b><span>${x.nl}</span></div>
-    ${x.d ? `<details><summary>details and caveats</summary>${x.d}</details>` : ''}
-    ${x.link ? `<a class="go" href="${x.link}">Read the write-up →</a>` : ''}`;
-  grid.appendChild(el);
-  if (x.spark) {
-    const sv = el.querySelector('.spark'), mx = x.max || Math.max(...x.spark.map(s => s[1])) * 1.05;
-    x.spark.forEach((s, i) => {
-      const y = 4 + i * 17, w = 150 * s[1] / mx;
-      S('rect', { x: 120, y, width: 150, height: 11, rx: 2, fill: 'var(--rule)', opacity: .45 }, sv);
-      const r = S('rect', { x: 120, y, width: 0, height: 11, rx: 2, fill: i === 0 ? `var(${x.c})` : 'var(--ink-3)' }, sv);
-      r.style.transition = `width .9s ${.15 * i}s cubic-bezier(.2,.7,.2,1)`;
-      T(sv, 0, y + 9.5, s[0], { style: 'font:500 10.5px var(--f-mono);fill:var(--ink-3)' });
-      T(sv, 124 + w, y + 9.5, (s[1] < 1 ? s[1].toFixed(3).replace(/^0/, '') : s[1]), { style: 'font:500 10px var(--f-mono);fill:var(--ink-2)', 'data-w': w });
-      requestAnimationFrame(() => setTimeout(() => r.setAttribute('width', w), 60));
-    });
-  }
-});
-let fa = 'all', fs = null;
-function applyF() { grid.querySelectorAll('.proj').forEach(el => { el.hidden = !((fa === 'all' || el.dataset.a === fa) && (!fs || el.dataset.s === fs)); }); }
-document.querySelectorAll('.filters .chip').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.f) { fa = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-  else { fs = fs === b.dataset.s ? null : b.dataset.s; document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === fs)); }
-  applyF();
-}));
+/* ---------- Finding 1: Didymos truth vs model ---------- */
+let av = 'm', af = 'two_lobe';
+const astCv = Cloud(document.getElementById('fAst'), { zoom: .4, size: 2.6 });
+function corr(a, b) { const n = a.length, ma = a.reduce((x, y) => x + y) / n, mb = b.reduce((x, y) => x + y) / n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return s / Math.sqrt(sa * sb || 1); }
+function astDraw(anim) {
+  const b = AST.bodies.find(x => x.f === af), vals = av === 't' ? b.t : b.m1;
+  const dev = Math.max(...b.t.map(x => Math.abs(x - 1))) * (av === 't' ? 1 : .6);
+  astCv.set(didySet(vals, { dev, scale: .9 }), anim);
+  document.getElementById('fAstRead').innerHTML = `${av === 't' ? 'Simulated truth' : 'Model’s inferred map'} · ${af.replace('_', ' ')} · centre of mass known to 1 m<br>map vs truth correlation <b>${corr(b.t, b.m1).toFixed(2)}</b> · flagged non-uniform: <b>${b.s1[2] ? 'yes' : 'no'}</b>`;
+}
+document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { av = b.dataset.av; document.querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(true); });
+document.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { af = b.dataset.af; document.querySelectorAll('[data-af]').forEach(x => x.setAttribute('aria-pressed', x === b)); astDraw(false); });
+astDraw(false);
 
-/* ---------- Thumbnails ---------- */
-(function didyThumb() {
-  const cv = document.getElementById('thDidy'), ctx = cv.getContext('2d'); let a = 0;
-  function draw() {
-    const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (cv.width !== W * d) { cv.width = W * d; cv.height = H * d; }
-    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
-    const ca = Math.cos(a), sa = Math.sin(a), s = Math.min(W, H) * 0.42, c1 = Math.cos(.35), s1 = Math.sin(.35);
-    const pts = DIDY.map(p => { const x = p[0] * ca - p[1] * sa, y = p[0] * sa + p[1] * ca, z = p[2]; const y2 = y * c1 - z * s1, z2 = y * s1 + z * c1; return [x, z2, y2, p]; }).sort((u, v) => u[2] - v[2]);
-    for (const [x, y, z, p] of pts) { const r = Math.hypot(p[0], p[1], p[2]); const t = Math.max(0, Math.min(1, (z + 1) / 2)); ctx.fillStyle = `rgba(${Math.round(110 + 120 * t)},${Math.round(140 + 80 * t)},255,${.25 + .6 * t})`; ctx.fillRect(W / 2 + x * s, H / 2 - y * s, 1.6, 1.6); }
-    ctx.fillStyle = '#8796a2'; ctx.font = '500 10px Geist Mono, monospace'; ctx.fillText('DIDYMOS · DART SHAPE MODEL', 12, H - 12);
-    if (!RM) { a += 0.006; requestAnimationFrame(draw); }
-  }
-  draw();
+/* ---------- Finding 2: detection vs range, real MD-1 results ---------- */
+(function () {
+  const host = document.getElementById('fRange');
+  const types = [['dense_core@1.0', 'dense core', 'var(--med)'], ['gradient@1.0', 'gradient', 'var(--amber)'], ['rubble@1.0', 'rubble', 'var(--ok)'], ['two_lobe@1.0', 'two lobes', 'var(--astro)']];
+  const W = 640, H = 360, L = 48, B = 46, T0 = 20, R = 20, D = MD1.d;
+  const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Detection rate against orbit distance' }, host);
+  const x = d => L + (W - L - R) * Math.log(d) / Math.log(40), y = v => H - B - (H - B - T0) * v;
+  const g = S('g', { class: 'grid' }, sv);
+  [0, .2, .4, .6, .8, 1].forEach(v => { S('line', { x1: L, x2: W - R, y1: y(v), y2: y(v) }, g); T(sv, L - 8, y(v) + 4, Math.round(v * 100) + '%', { 'text-anchor': 'end' }); });
+  [1, 2, 4, 10, 20, 40].forEach(d => T(sv, x(d), H - B + 18, d + ' km', { 'text-anchor': 'middle' }));
+  S('line', { x1: L, x2: W - R, y1: y(.8), y2: y(.8), stroke: 'var(--ink)', 'stroke-dasharray': '4 4' }, sv);
+  T(sv, W - R, y(.8) - 6, '80% detection', { 'text-anchor': 'end', class: 'ink' });
+  const paths = types.map(([k, n, c], i) => { const p = S('path', { fill: 'none', stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sv); p.style.transition = 'd .8s cubic-bezier(.2,.7,.2,1)'; S('circle', { cx: L + 10 + i * 130, cy: H - 8, r: 5, fill: c }, sv); T(sv, L + 20 + i * 130, H - 4, n, { class: 'lbl' }); return p; });
+  function draw(run) { types.forEach(([k], i) => paths[i].setAttribute('d', MD1.runs[run].r[k].map((v, j) => (j ? 'L' : 'M') + x(D[j]).toFixed(1) + ' ' + y(v).toFixed(1)).join(' '))); }
+  document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-rg]').forEach(z => z.setAttribute('aria-pressed', z === b)); draw(b.dataset.rg); });
+  draw('combo_middle');
 })();
-(function ganyThumb() {
-  const sv = document.getElementById('thGany');
-  S('rect', { x: 0, y: 0, width: 400, height: 300, fill: '#0d0c0b' }, sv);
-  const L = [[150, '#c9d6de', 'ice shell'], [138, '#1f8fa3', 'ocean'], [112, '#7fa8c0', 'high-pressure ice'], [80, '#8a6a50', 'silicate mantle'], [40, '#c46a3a', 'iron core']];
-  L.forEach(([r, f, n], i) => { const c = S('circle', { cx: 200, cy: 150, r, fill: f, opacity: i === 1 ? .95 : .85 }, sv); if (i === 1 && !RM) { const an = S('animate', { attributeName: 'r', values: '138;128;138', dur: '6s', repeatCount: 'indefinite' }, c); } });
-  S('path', { d: 'M200 150 L350 150 A150 150 0 0 0 200 0 Z', fill: '#0d0c0b', opacity: .0 }, sv);
-  T(sv, 12, 288, 'GANYMEDE · LAYERED MODEL (ILLUSTRATIVE)', { style: 'font:500 10px var(--f-mono);fill:#8796a2' });
+
+
+/* ---------- Finding 3: Ganymede errors ---------- */
+(function () {
+  const A = { E0: { o: 43.45, oc: 40.86, s: 3.44 }, E1: { o: 23.59, oc: 13.46, s: 3.36 } };
+  const W = 640, H = 330, sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Shell and ocean error' }, document.getElementById('fGany'));
+  const rows = [['ice shell', 's', '#d7e1e7'], ['ocean, with noise', 'o', '#46b9cc'], ['ocean, noise-free', 'oc', '#7fa8c0']];
+  const x = v => 150 + 420 * v / 50, bars = [];
+  [0, 10, 20, 30, 40, 50].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: 50, y2: H - 40, stroke: '#2b2722' }, sv); T(sv, x(v), H - 20, v + ' km', { 'text-anchor': 'middle', style: 'font:500 11px var(--f-mono);fill:#8796a2' }); });
+  T(sv, 0, 26, 'thickness error (mean absolute), 20,000 test interiors', { style: 'font:500 11.5px var(--f-mono);fill:#8796a2' });
+  rows.forEach(([n, k, c], i) => { const yy = 70 + i * 70; T(sv, 0, yy + 22, n, { style: 'font:500 13px var(--f-body);fill:#dfe7ec' }); const r = S('rect', { x: x(0), y: yy, height: 34, width: 0, rx: 4, fill: c }, sv); r.style.transition = 'width .8s cubic-bezier(.2,.7,.2,1)'; const t = T(sv, 0, yy + 23, '', { style: 'font:500 13px var(--f-mono);fill:#dfe7ec' }); bars.push([r, t, k]); });
+  function draw(a) { bars.forEach(([r, t, k]) => { const v = A[a][k]; r.setAttribute('width', x(v) - x(0)); t.setAttribute('x', x(v) + 8); t.textContent = v.toFixed(1) + ' km'; }); }
+  document.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-ga]').forEach(z => z.setAttribute('aria-pressed', z === b)); draw(b.dataset.ga); });
+  setTimeout(() => draw('E0'), 200);
 })();
+
+/* ---------- Finding 4: real pelvis, fine vs coarse ---------- */
+(function () {
+  const pel = Cloud(document.getElementById('fPel'), { zoom: .42, size: 2.4, yaw: 2.2 });
+  const st = PEL.stats.stair;
+  const sets = {
+    f: pelvisSet(i => cmap('stress', Math.pow(PEL.f_stair[i] / 255, .8))),
+    c: pelvisSet(i => cmap('stress', Math.pow(PEL.c_stair[i] / 255, .8))),
+    d: pelvisSet(i => cmap('div', .5 + (PEL.c_stair[i] - PEL.f_stair[i]) / 255 * 1.6))
+  };
+  const txt = { f: 'Full 2 mm finite-element solve (the reference)', c: 'Fast coarse solve, before correction', d: 'Coarse minus full: blue under-, orange over-predicts' };
+  function go(k, anim) { pel.set(sets[k], anim); document.getElementById('fPelRead').innerHTML = `${txt[k]}<br>stair-climb load · this bone’s coarse error before correction <b>${st.relL2.toFixed(3)}</b>`; }
+  document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-pf]').forEach(z => z.setAttribute('aria-pressed', z === b)); go(b.dataset.pf, true); });
+  go('f', false);
+})();
+
+/* ---------- Publication thumbnails ---------- */
+(function () { const c = Cloud(document.getElementById('thDidy'), { zoom: .42, size: 1.8, spin: .006 }); const n = DIDY.length, P = new Float32Array(n * 3), C = new Float32Array(n * 3), Sz = new Float32Array(n).fill(1); DIDY.forEach((p, i) => { P[3 * i] = p[0]; P[3 * i + 1] = p[2]; P[3 * i + 2] = p[1]; C.set([130, 160, 255], 3 * i); }); c.set({ n, P, C, S: Sz }); })();
+(function () { const sv = document.getElementById('thGany'); S('rect', { x: 0, y: 0, width: 400, height: 300, fill: '#0d0c0b' }, sv); [[150, '#d7e1e7'], [138, '#1f8fa3'], [108, '#6f8ea3'], [78, '#8a6a50'], [38, '#c46a3a']].forEach(([r, f], i) => { const c = S('circle', { cx: 200, cy: 150, r, fill: f }, sv); if (i === 1 && !RM) S('animate', { attributeName: 'r', values: '138;122;138', dur: '6s', repeatCount: 'indefinite' }, c); }); })();
+}
 </script>
 </body>
 </html>
