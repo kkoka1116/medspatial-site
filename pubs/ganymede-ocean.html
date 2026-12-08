@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which JUICE measurements make Ganymede’s ocean thickness readable? · Inner Research</title>
+<meta name="description" content="A calibrated neural-inference study on 200,000 synthetic Ganymede interiors: the ice shell is readable, the ocean is not without long-period induction, and dropout intervals are overconfident.">
+<meta name="citation_title" content="Which JUICE measurements make Ganymede's ocean thickness readable? A calibrated neural-inference study on synthetic interiors">
+<meta name="citation_author" content="Koka, Krishna">
+<meta name="citation_publication_date" content="2026/12/07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="stylesheet" href="../assets/house.css">
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M30.18 16.00C30.19 16.61 30.15 17.24 30.06 17.85C29.96 18.46 29.81 19.07 29.60 19.64C29.39 20.22 29.12 20.78 28.82 21.31C28.51 21.83 28.14 22.33 27.75 22.78C27.36 23.24 26.92 23.66 26.47 24.03C26.02 24.41 25.53 24.74 25.04 25.04C24.56 25.34 24.05 25.60 23.55 25.83C23.04 26.07 22.53 26.26 22.03 26.45C21.53 26.63 21.03 26.78 20.53 26.93C20.03 27.07 19.53 27.20 19.03 27.33C18.54 27.45 18.04 27.56 17.54 27.67C17.03 27.78 16.52 27.88 16.00 27.96C15.48 28.05 14.94 28.13 14.40 28.18C13.85 28.23 13.29 28.27 12.71 28.27C12.14 28.27 11.55 28.24 10.96 28.17C10.37 28.09 9.77 27.98 9.18 27.81C8.60 27.63 8.01 27.42 7.45 27.14C6.89 26.87 6.34 26.53 5.85 26.15C5.35 25.77 4.87 25.33 4.46 24.86C4.04 24.38 3.67 23.85 3.36 23.30C3.05 22.75 2.79 22.15 2.60 21.55C2.40 20.95 2.27 20.32 2.19 19.70C2.12 19.08 2.10 18.44 2.13 17.83C2.16 17.21 2.24 16.59 2.36 16.00C2.48 15.41 2.65 14.83 2.84 14.27C3.02 13.71 3.25 13.17 3.49 12.65C3.73 12.13 4.00 11.63 4.28 11.15C4.56 10.66 4.86 10.20 5.17 9.75C5.48 9.29 5.80 8.86 6.14 8.44C6.49 8.02 6.84 7.61 7.22 7.22C7.59 6.83 7.98 6.45 8.40 6.09C8.81 5.74 9.24 5.40 9.70 5.09C10.15 4.78 10.63 4.49 11.13 4.24C11.62 3.99 12.14 3.76 12.67 3.58C13.20 3.40 13.75 3.26 14.31 3.16C14.86 3.05 15.43 2.99 16.00 2.98C16.57 2.96 17.14 2.99 17.70 3.05C18.27 3.12 18.83 3.23 19.38 3.38C19.93 3.52 20.48 3.71 21.00 3.92C21.53 4.13 22.05 4.39 22.55 4.66C23.05 4.94 23.53 5.24 24.00 5.57C24.47 5.91 24.92 6.26 25.36 6.64C25.79 7.03 26.21 7.43 26.60 7.86C27.00 8.29 27.38 8.75 27.73 9.23C28.07 9.71 28.40 10.22 28.69 10.74C28.98 11.27 29.24 11.83 29.45 12.40C29.66 12.97 29.84 13.56 29.96 14.16C30.08 14.76 30.16 15.39 30.18 16.00Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path pathLength="1" d="M25.93 14.94C25.94 15.32 25.92 15.71 25.86 16.08C25.80 16.46 25.70 16.84 25.57 17.20C25.44 17.55 25.28 17.90 25.09 18.23C24.89 18.55 24.67 18.86 24.42 19.14C24.18 19.42 23.91 19.68 23.63 19.92C23.35 20.15 23.05 20.36 22.75 20.54C22.44 20.73 22.13 20.89 21.82 21.03C21.51 21.18 21.19 21.30 20.88 21.41C20.57 21.53 20.26 21.62 19.95 21.71C19.64 21.80 19.33 21.88 19.02 21.96C18.71 22.03 18.41 22.11 18.09 22.17C17.78 22.24 17.46 22.30 17.14 22.35C16.82 22.41 16.49 22.46 16.15 22.49C15.81 22.52 15.46 22.54 15.10 22.54C14.75 22.54 14.38 22.53 14.02 22.48C13.65 22.43 13.28 22.36 12.91 22.26C12.55 22.15 12.18 22.01 11.84 21.84C11.49 21.67 11.15 21.47 10.84 21.23C10.54 21.00 10.24 20.72 9.98 20.43C9.73 20.13 9.49 19.80 9.30 19.46C9.11 19.12 8.95 18.75 8.83 18.38C8.71 18.01 8.63 17.61 8.58 17.23C8.53 16.84 8.52 16.45 8.54 16.07C8.56 15.69 8.61 15.30 8.68 14.94C8.76 14.57 8.86 14.21 8.98 13.86C9.10 13.52 9.24 13.18 9.38 12.86C9.53 12.54 9.70 12.23 9.87 11.93C10.05 11.63 10.23 11.34 10.42 11.06C10.62 10.78 10.82 10.51 11.03 10.25C11.24 9.99 11.46 9.73 11.69 9.49C11.93 9.25 12.17 9.01 12.43 8.79C12.68 8.57 12.95 8.36 13.23 8.17C13.52 7.98 13.81 7.80 14.12 7.64C14.43 7.49 14.75 7.35 15.08 7.24C15.41 7.13 15.75 7.03 16.09 6.97C16.44 6.91 16.79 6.87 17.14 6.86C17.49 6.85 17.85 6.87 18.20 6.91C18.55 6.95 18.90 7.02 19.24 7.11C19.58 7.20 19.92 7.31 20.24 7.45C20.57 7.58 20.89 7.74 21.20 7.91C21.51 8.08 21.81 8.27 22.10 8.47C22.39 8.68 22.67 8.90 22.94 9.14C23.21 9.37 23.47 9.62 23.71 9.89C23.96 10.16 24.19 10.44 24.41 10.74C24.63 11.04 24.83 11.35 25.01 11.68C25.19 12.00 25.35 12.35 25.48 12.70C25.61 13.05 25.72 13.42 25.80 13.80C25.87 14.17 25.92 14.55 25.93 14.94Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path pathLength="1" d="M22.35 14.04C22.36 14.22 22.35 14.41 22.32 14.60C22.29 14.78 22.24 14.96 22.18 15.13C22.12 15.31 22.04 15.48 21.94 15.63C21.85 15.79 21.74 15.94 21.62 16.08C21.51 16.21 21.38 16.34 21.24 16.45C21.10 16.56 20.96 16.66 20.81 16.75C20.67 16.84 20.51 16.92 20.36 16.99C20.21 17.06 20.06 17.12 19.91 17.17C19.76 17.23 19.61 17.27 19.46 17.32C19.31 17.36 19.16 17.40 19.01 17.44C18.86 17.47 18.71 17.51 18.56 17.54C18.41 17.57 18.26 17.60 18.10 17.63C17.94 17.65 17.78 17.68 17.62 17.69C17.45 17.71 17.29 17.72 17.11 17.72C16.94 17.72 16.76 17.71 16.59 17.69C16.41 17.67 16.23 17.63 16.06 17.58C15.88 17.53 15.70 17.47 15.54 17.38C15.37 17.30 15.20 17.20 15.05 17.09C14.90 16.97 14.76 16.84 14.64 16.70C14.51 16.55 14.40 16.40 14.31 16.23C14.21 16.06 14.14 15.89 14.08 15.71C14.02 15.53 13.98 15.34 13.96 15.15C13.93 14.96 13.93 14.77 13.94 14.59C13.95 14.40 13.97 14.22 14.01 14.04C14.04 13.86 14.09 13.69 14.15 13.52C14.21 13.35 14.28 13.19 14.35 13.03C14.42 12.88 14.50 12.73 14.58 12.58C14.67 12.44 14.76 12.30 14.85 12.16C14.94 12.03 15.04 11.90 15.14 11.77C15.25 11.64 15.35 11.52 15.47 11.41C15.58 11.29 15.70 11.17 15.82 11.07C15.94 10.96 16.07 10.86 16.21 10.77C16.35 10.67 16.49 10.59 16.64 10.51C16.79 10.44 16.94 10.37 17.10 10.31C17.26 10.26 17.43 10.22 17.59 10.19C17.76 10.16 17.93 10.14 18.10 10.13C18.27 10.13 18.44 10.14 18.61 10.16C18.78 10.18 18.95 10.21 19.11 10.25C19.28 10.30 19.44 10.35 19.60 10.42C19.76 10.48 19.91 10.56 20.06 10.64C20.21 10.72 20.36 10.81 20.50 10.91C20.64 11.01 20.78 11.12 20.91 11.23C21.04 11.35 21.16 11.47 21.28 11.60C21.40 11.73 21.51 11.87 21.62 12.01C21.72 12.15 21.82 12.30 21.91 12.46C21.99 12.62 22.07 12.79 22.14 12.96C22.20 13.13 22.25 13.31 22.29 13.49C22.33 13.67 22.35 13.86 22.35 14.04Z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="19.0" cy="13.2" r="2.1" fill="currentColor"/></svg><span data-b="house">Innerform</span></a>
+    <ul><li><a href="../research.html" aria-current="page">Research</a></li><li><a href="../labs.html">Labs</a></li><li><a href="../studio.html">Studio</a></li></ul>
+    <button class="theme" aria-label="Switch light or dark">◐</button>
+  </div>
+</nav>
+
+<header class="paper-head">
+  <canvas class="iso" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55"></canvas>
+  <div class="wrap">
+    <div class="kind"><span class="pill pre">Conference abstract · draft</span><span class="pill park">Synthetic interiors</span><span class="pill park">CC BY-NC 4.0</span></div>
+    <h1>Which JUICE measurements make Ganymede’s ocean thickness readable? A calibrated neural-inference study on synthetic interiors</h1>
+    <p class="auth">Krishna Koka<sup>1</sup></p>
+    <p class="aff"><sup>1</sup> <span data-b="research">Inner Research</span></p>
+    <div class="dates"><span>7 Dec 2026</span><span>Prepared for the 58th Lunar and Planetary Science Conference (LPSC 2027)</span><span>Not yet submitted</span><span>Zenodo DOI: pending</span></div>
+    <div class="links"><a class="btn" href="#cite">Cite</a><a class="btn ghost" href="#fig-design">Jump to the measurement-design figure</a></div>
+  </div>
+</header>
+
+<div class="wrap paper-grid">
+  <aside class="toc" aria-label="Contents">
+    <span class="eyebrow">Contents</span>
+    <ol>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#intro">1 · Introduction</a></li>
+      <li><a href="#method">2 · Methods</a></li>
+      <li><a href="#results">3 · Results</a></li>
+      <li><a href="#discussion">4 · Discussion</a></li>
+      <li><a href="#limits">5 · Limits</a></li>
+      <li><a href="#refs">References</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ol>
+  </aside>
+
+  <article class="paper">
+    <section id="abstract" class="abstract">
+      <span class="eyebrow">Abstract</span>
+      <p>ESA’s JUICE mission will measure Ganymede’s tidal Love numbers, rotation and magnetic induction response, all of which carry information on its ice shell and subsurface ocean. We trained neural readers on 200,000 synthetic five-layer Ganymede interiors with assumed JUICE-like noise and asked two questions: are their uncertainties trustworthy where the data cannot decide, and which measurements make the ocean thickness identifiable? The ice shell is well constrained (mean absolute error 3.4 km). The ocean is not: 43 km with noise and still 41 km without, so the limit is information content, not model capacity. Monte Carlo dropout intervals contained the true ocean thickness in only 19% of cases at a nominal 90%; a self-calibrating network achieved 92%. Adding induction at Ganymede’s 171.7 h orbital period cut the ocean error from 43 to 24 km (13.5 km without noise). Three seeds; seed-to-seed spread at most 0.2 km.</p>
+    </section>
+
+    <div class="keypoints">
+      <div style="--c:var(--planet)"><b>3.4 km</b><span>ice-shell thickness error: readable from tides, rotation and induction</span></div>
+      <div style="--c:var(--miss)"><b>19%</b><span>coverage of “90%” dropout intervals for the ocean: precise-looking and wrong</span></div>
+      <div style="--c:var(--ok)"><b>43 → 24 km</b><span>ocean error once induction at the 171.7 h orbital period is added</span></div>
+    </div>
+
+    <figure class="fig" id="fig-design">
+      <div class="box dark">
+        <div class="ctrl" role="group" aria-label="Measurement set" style="color:var(--vp-ink)">
+          <label style="color:var(--vp-mute)">Measurements</label>
+          <button class="chip" data-arm="E0" aria-pressed="true">tides + rotation + 10.53 h induction</button>
+          <button class="chip" data-arm="E1" aria-pressed="false">+ 171.7 h induction</button>
+          <button class="chip" data-arm="E4" aria-pressed="false">+ 5.27 h and sharper h₂</button>
+        </div>
+        <div class="ctrl" style="color:var(--vp-ink)">
+          <label style="color:var(--vp-mute)" for="shS">true shell</label><input type="range" id="shS" min="10" max="150" value="60"><span class="mono" style="font-size:12px;width:56px" id="shV">60 km</span>
+          <label style="color:var(--vp-mute)" for="ocS">true ocean</label><input type="range" id="ocS" min="10" max="300" value="150"><span class="mono" style="font-size:12px;width:56px" id="ocV">150 km</span>
+        </div>
+        <div class="chart" id="xsec"></div>
+      </div>
+      <figcaption><b>Figure 1.</b> A wedge of Ganymede’s outer layers, radial scale exaggerated. Set the true shell and ocean with the sliders; the hatched bands show the reader’s typical error (± mean absolute error, three-seed mean, with noise) for the chosen measurement set. The shell boundary is tight whichever set is used; the ocean floor only tightens when long-period induction is added. The bands are average errors over the test set, not a prediction for one interior.</figcaption>
+    </figure>
+
+    <h2 id="intro"><span class="sn">1</span>Introduction</h2>
+    <p>Neural networks trained on synthetic interiors can turn planetary observables into interior estimates in milliseconds, without per-case fitting, and a recent study reported errors of about 10 km on shell and ocean thickness for Ganymede [1]. Two questions matter before such tools are used on real data: (1) are the reported uncertainties trustworthy where the data cannot decide, and (2) which measurements actually make the ocean thickness identifiable? We address both with a controlled, fully synthetic experiment scored against pass and fail bars written before training.</p>
+
+    <h2 id="method"><span class="sn">2</span>Methods</h2>
+    <h3>Interiors</h3>
+    <p>We sampled 200,000 five-layer Ganymede models (fluid iron core, silicate mantle, high-pressure ice, ocean, ice shell) with fixed mass and radius. Priors: shell 10–150 km, ocean 10–300 km, high-pressure ice 100–700 km, core radius 300–900 km, shell viscosity 10<sup>13</sup>–10<sup>16</sup> Pa s, ocean conductivity 0.1–5 S/m; mantle density set by the mass constraint (2,800–4,000 kg/m³ accepted).</p>
+    <h3>Forward models</h3>
+    <p>Complex k₂ and h₂ at the 7.155-day orbital period were computed with PyALMA3 [2] using Andrade rheology and the rigidities of [1]. The degree-1 induction response of a conducting ocean shell was computed analytically at the 10.53 h synodic period. The normalised moment of inertia follows from the layer structure. Shell libration used a simplified rigid two-layer model with gravitational coupling only; libration results are provisional. Forward models were checked against the analytic homogeneous-sphere k₂ (exact), published Ganymede Love numbers (k₂ = 0.43, h₂ = 1.32 with an ocean; k₂ = 0.036 without) and the perfect-conductor induction limit (0.02% error).</p>
+    <h3>Noise and readers</h3>
+    <p>Assumed JUICE-like noise: k₂ ±0.001, h₂ ±0.02, induction amplitude ±0.01 and phase ±1°, moment of inertia ±0.001, libration ±5%. On an 80/10/10 split we trained (a) a multilayer perceptron with Monte Carlo dropout uncertainties, re-creating the approach of [1] under our priors; (b) a network that predicts its own Gaussian uncertainty, with split-conformal calibration; and (c) a stream-fusion variant of (b). Each reader was trained with three seeds; we report the mean.</p>
+
+    <h2 id="results"><span class="sn">3</span>Results</h2>
+    <h3>Shell versus ocean, and which measurement helps</h3>
+    <figure class="fig">
+      <div class="box">
+        <div class="ctrl" role="group" aria-label="Noise"><label>Test data</label>
+          <button class="chip" data-nz="noisy" aria-pressed="true">with JUICE-like noise</button>
+          <button class="chip" data-nz="clean" aria-pressed="false">noise-free</button>
+        </div>
+        <div class="chart" id="fig2"></div>
+      </div>
+      <figcaption><b>Figure 2.</b> Ocean-thickness mean absolute error on 20,000 test interiors for each measurement set (three-seed mean). Noise-free error stays at 41 km for the baseline set, so the baseline’s limit is identifiability, not noise. The last bar is an oracle that is told the ocean conductivity exactly; it does not help. Hover for shell error and 90% interval width.</figcaption>
+    </figure>
+    <p>The ice shell is well constrained: 3.4 km with noise, 1.4 km without. The ocean is not: 43 km with noise and still 41 km without. Adding induction at the 171.7 h orbital period cut the ocean error to 24 km (13.5 km noise-free), and adding the 5.27 h harmonic and a four-times sharper h₂ gave 22.4 km. Sharper h₂ alone did nothing, and knowing the conductivity exactly did nothing (43.1 km): at 10.53 h the field mainly senses the top of a thick ocean, and only the long-period signal reaches its floor.</p>
+
+    <h3>Uncertainty that can be trusted</h3>
+    <figure class="fig">
+      <div class="box"><div class="chart" id="fig3"></div></div>
+      <figcaption><b>Figure 3.</b> Share of test cases whose true value lies inside the nominal 90% interval, before calibration. Dropout intervals were overconfident exactly where the data are uninformative (ocean, 19%). The self-calibrating reader was on target for both layers; split-conformal calibration brings all readers to about 90%.</figcaption>
+    </figure>
+
+    <h3>Which streams carry the shell</h3>
+    <figure class="fig">
+      <div class="box"><div class="chart" id="fig4"></div></div>
+      <figcaption><b>Figure 4.</b> Shell-thickness error when one group of measurements is removed (fusion reader, three seeds). Removing rotation data tripled the error, a result that depends on our simplified libration model.</figcaption>
+    </figure>
+
+    <h2 id="discussion"><span class="sn">4</span>Discussion</h2>
+    <p>For Ganymede, single-period induction plus tides and rotation pins the ice shell but not the ocean thickness; a long-period induction measurement is the key addition, consistent with multi-frequency induction studies for Europa [3]. Neural readers for planetary interiors should report calibrated uncertainties: dropout-based intervals can look precise while being wrong most of the time for parameters the data cannot identify.</p>
+    <p class="callout">A reader that is confidently wrong about an ocean is worse than one that says “the data cannot tell”.</p>
+
+    <h2 id="limits"><span class="sn">5</span>Limits</h2>
+    <ul class="limits">
+      <li>Synthetic interiors under our own priors, one fixed data split.</li>
+      <li>Simplified libration (no ocean pressure torque or shell elasticity); results that rely on libration are provisional.</li>
+      <li>Noise levels are assumed, not taken from a JUICE error budget.</li>
+      <li>The comparison with [1] uses our re-creation of their approach under our priors, not their dataset.</li>
+      <li>Next steps: a full libration model, the priors of [1], comparison with MCMC posteriors, and Europa with Galileo data.</li>
+    </ul>
+    <p><b>Acknowledgements.</b> An AI system (Claude, Anthropic) assisted with analysis code and drafting. The author checked all content and is responsible for it. Forward Love numbers used PyALMA3, run locally.</p>
+
+    <h2 id="refs"><span class="sn">·</span>References</h2>
+    <ol class="refs">
+      <li>Macrì, G., Casotto, S. 2025, A&amp;A 699, A261.</li>
+      <li>Melini, D., et al. 2022, GJI 231, 1502; PyALMA3 (Tharimena et al. 2024).</li>
+      <li>Biersteker, J. B., et al. 2022, arXiv:2210.12019.</li>
+    </ol>
+
+    <h2 id="cite"><span class="sn">·</span>Cite</h2>
+    <pre class="bib" id="bib">@misc{koka2026ganymede,
+  author = {Koka, Krishna},
+  title  = {Which {JUICE} measurements make {Ganymede}'s ocean thickness readable?
+            A calibrated neural-inference study on synthetic interiors},
+  year   = {2026},
+  note   = {Conference abstract draft prepared for LPSC 2027. Inner Research},
+  url    = {https://kkoka1116.github.io/medspatial-site/pubs/ganymede-ocean.html}
+}</pre>
+    <button class="btn ghost" data-copy="bib">Copy BibTeX</button>
+  </article>
+</div>
+
+<footer><div class="wrap"><p>© 2026 Inner Research · Text, figures and results CC BY-NC 4.0 · No licence to models, code or patents · <a href="../index.html">Inner Research home</a></p></div></footer>
+
+<script src="../assets/lab.js"></script>
+<script>
+isoField(document.querySelector('.paper-head canvas.iso'), { cores: 4 });
+tocSpy();
+/* Three-seed means from results_3seeds.json */
+const ARMS = {
+  E0: { n: 'Tides + rotation + 10.53 h induction', noisy: 43.45, clean: 40.86, shell: 3.44, w90: 160.2 },
+  E1: { n: '+ induction at 171.7 h', noisy: 23.59, clean: 13.46, shell: 3.36, w90: 93.1 },
+  E2: { n: '+ 171.7 h and 5.27 h', noisy: 22.76, clean: 12.73, shell: 3.12, w90: 89.7 },
+  E3: { n: 'baseline + 4x sharper h₂', noisy: 42.83, clean: 40.19, shell: 3.24, w90: 158.8 },
+  E4: { n: '+ both periods + sharper h₂', noisy: 22.42, clean: 12.69, shell: 2.96, w90: 88.7 },
+  E5: { n: 'oracle: conductivity known', noisy: 43.14, clean: 40.86, shell: 3.37, w90: 159.9, oracle: 1 }
+};
+
+/* Figure 1: cross-section wedge */
+(function () {
+  const host = document.getElementById('xsec');
+  const W = 720, H = 380, cx = W / 2, cy = 1150, R0 = 1080;           // big circle so the wedge looks like a slab
+  const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Ganymede outer layers with error bands' }, host);
+  const defs = S('defs', {}, sv);
+  const pat = S('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  S('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#ffb36b', 'stroke-width': 2.2 }, pat);
+  const k = 0.6;                                                      // px per km (exaggerated radial scale)
+  const g = S('g', {}, sv);
+  let arm = 'E0';
+  function ring(r1, r2, fill, op) { const a0 = -Math.PI / 2 - 0.36, a1 = -Math.PI / 2 + 0.36; const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x1, y1] = p(r2, a0), [x2, y2] = p(r2, a1), [x3, y3] = p(r1, a1), [x4, y4] = p(r1, a0); return S('path', { d: `M${x1} ${y1} A${r2} ${r2} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 0 0 ${x4} ${y4} Z`, fill, opacity: op || 1 }, g); }
+  function draw() {
+    g.innerHTML = '';
+    const sh = +document.getElementById('shS').value, oc = +document.getElementById('ocS').value;
+    document.getElementById('shV').textContent = sh + ' km'; document.getElementById('ocV').textContent = oc + ' km';
+    const rs = R0, rsb = rs - sh * k, rob = rsb - oc * k;
+    ring(rob - 400, rob, '#6f8ea3', .9);      // high-pressure ice
+    ring(rob, rsb, '#1f8fa3', .95);           // ocean
+    ring(rsb, rs, '#d7e1e7', 1);              // ice shell
+    const A = ARMS[arm], es = A.shell * k, eo = A.noisy * k;
+    ring(rsb - es, rsb + es, 'url(#hatch)', .95);
+    ring(rob - eo, rob + eo, 'url(#hatch)', .95);
+    const lab = (y, t, col) => T(g, cx + 262, y, t, { style: `font:500 11.5px var(--f-mono);fill:${col || '#dfe7ec'}` });
+    const yTop = cy - rs, yS = cy - rsb, yO = cy - rob;
+    lab(yTop + (yS - yTop) / 2 + 4, 'ice shell', '#15120f');
+    lab(yS + (yO - yS) / 2 + 4, 'ocean');
+    lab(Math.min(H - 8, yO + 24), 'high-pressure ice');
+    T(g, 20, 22, `shell boundary ± ${A.shell.toFixed(1)} km`, { style: 'font:500 12px var(--f-mono);fill:#ffb36b' });
+    T(g, 20, 40, `ocean floor ± ${A.noisy.toFixed(1)} km`, { style: 'font:500 12px var(--f-mono);fill:#ffb36b' });
+    T(g, 20, 58, A.n, { style: 'font:500 11.5px var(--f-mono);fill:#8796a2' });
+  }
+  document.getElementById('shS').oninput = draw; document.getElementById('ocS').oninput = draw;
+  document.querySelectorAll('[data-arm]').forEach(b => b.addEventListener('click', () => { arm = b.dataset.arm; document.querySelectorAll('[data-arm]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  draw();
+})();
+
+/* Figure 2: ocean MAE by arm */
+(function () {
+  const keys = ['E0', 'E3', 'E1', 'E2', 'E4', 'E5'], W = 720, H = 300, L = 60, B = 76, top = 20;
+  const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Ocean error by measurement set' }, document.getElementById('fig2'));
+  const y = v => H - B - (H - B - top) * v / 50, bw = (W - L - 20) / keys.length;
+  const g = S('g', { class: 'grid' }, sv);
+  [0, 10, 20, 30, 40, 50].forEach(v => { S('line', { x1: L, x2: W - 10, y1: y(v), y2: y(v) }, g); T(sv, L - 8, y(v) + 4, v + ' km', { 'text-anchor': 'end' }); });
+  S('line', { x1: L, x2: W - 10, y1: y(15), y2: y(15), stroke: 'var(--ok)', 'stroke-dasharray': '5 4', 'stroke-width': 1.3 }, sv);
+  T(sv, W - 12, y(15) - 6, 'pass bar 15 km', { 'text-anchor': 'end', style: 'font:500 11px var(--f-mono);fill:var(--ok)' });
+  const bars = keys.map((k, i) => {
+    const A = ARMS[k], x = L + i * bw + 10;
+    const r = S('rect', { x, width: bw - 20, rx: 4, fill: A.oracle ? 'var(--ink-3)' : (k === 'E0' || k === 'E3') ? 'var(--miss)' : 'var(--planet)', opacity: A.oracle ? .5 : .9, class: 'hit' }, sv);
+    r.style.transition = 'all .6s cubic-bezier(.2,.7,.2,1)';
+    const v = T(sv, x + (bw - 20) / 2, 0, '', { 'text-anchor': 'middle', class: 'ink' });
+    const words = A.n.split(' '); let line = '', ly = H - B + 16; const lines = [];
+    words.forEach(w => { if ((line + ' ' + w).length > 17) { lines.push(line); line = w; } else line = (line ? line + ' ' : '') + w; }); lines.push(line);
+    lines.forEach((ln, j) => T(sv, x + (bw - 20) / 2, ly + j * 13, ln, { 'text-anchor': 'middle', style: 'font:500 10.5px var(--f-body);fill:var(--ink-2)' }));
+    return { k, r, v, A };
+  });
+  function draw(nz) {
+    bars.forEach(b => { const val = b.A[nz]; b.r.setAttribute('y', y(val)); b.r.setAttribute('height', y(0) - y(val)); b.v.setAttribute('y', y(val) - 6); b.v.textContent = val.toFixed(1); bindTip(b.r, `<b>${b.A.n}</b><br>ocean MAE ${b.A.noisy.toFixed(1)} km (noisy), ${b.A.clean.toFixed(1)} km (noise-free)<br>shell MAE ${b.A.shell.toFixed(2)} km · 90% interval width ${b.A.w90.toFixed(0)} km`); });
+  }
+  document.querySelectorAll('[data-nz]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-nz]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.nz); }));
+  draw('noisy');
+})();
+
+/* Figure 3: coverage */
+(function () {
+  const rows = [['MC dropout (re-creation of [1])', 82.5, 19.0], ['Self-calibrating reader', 90.1, 91.9], ['Fusion reader', 90.0, 92.0]];
+  const W = 720, rh = 50, top = 34, L = 230, R = 30, H = top + rows.length * rh + 30;
+  const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Interval coverage by reader' }, document.getElementById('fig3'));
+  const x = v => L + (W - L - R) * v / 100, g = S('g', { class: 'grid' }, sv);
+  [0, 25, 50, 75, 100].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: top - 8, y2: H - 26 }, g); T(sv, x(v), H - 10, v + '%', { 'text-anchor': 'middle' }); });
+  S('line', { x1: x(90), x2: x(90), y1: top - 16, y2: H - 26, stroke: 'var(--ink)', 'stroke-dasharray': '4 4' }, sv);
+  T(sv, x(90), top - 20, 'target 90%', { 'text-anchor': 'middle', class: 'ink' });
+  [['var(--planet)', 'ice shell'], ['var(--astro)', 'ocean']].forEach(([c, n], i) => { S('rect', { x: i * 100, y: 2, width: 10, height: 10, rx: 2, fill: c }, sv); T(sv, i * 100 + 15, 11, n, { class: 'lbl' }); });
+  rows.forEach(([n, s, o], i) => {
+    const y = top + i * rh + 6;
+    T(sv, 0, y + 18, n, { class: 'lbl' });
+    [[s, 'var(--planet)', 'ice shell', 0], [o, 'var(--astro)', 'ocean', 18]].forEach(([v, c, l, dy]) => {
+      const r = S('rect', { x: x(0), y: y + dy, height: 14, width: 0, rx: 3, fill: v < 80 ? 'var(--miss)' : c, class: 'hit' }, sv);
+      r.style.transition = 'width .9s cubic-bezier(.2,.7,.2,1)'; setTimeout(() => r.setAttribute('width', x(v) - x(0)), 120 + i * 80);
+      T(sv, x(v) + 6, y + dy + 11, v.toFixed(0) + '%', { class: 'ink', style: 'font:500 11px var(--f-mono)' });
+      bindTip(r, `<b>${n}</b><br>${l}: ${v.toFixed(1)}% of true values inside the nominal 90% interval`);
+    });
+  });
+})();
+
+/* Figure 4: ablation */
+(function () {
+  const rows = [['All streams', 3.42], ['Drop induction', 3.72], ['Drop tides (k₂, h₂)', 4.08], ['Drop rotation (MoI, libration)', 9.70]];
+  const W = 720, rh = 34, top = 10, L = 230, R = 60, H = top + rows.length * rh + 30;
+  const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Shell error with streams removed' }, document.getElementById('fig4'));
+  const x = v => L + (W - L - R) * v / 10, g = S('g', { class: 'grid' }, sv);
+  [0, 2, 4, 6, 8, 10].forEach(v => { S('line', { x1: x(v), x2: x(v), y1: top, y2: H - 26 }, g); T(sv, x(v), H - 10, v + ' km', { 'text-anchor': 'middle' }); });
+  rows.forEach(([n, v], i) => {
+    const y = top + i * rh + 8;
+    T(sv, 0, y + 12, n, { class: 'lbl' });
+    const r = S('rect', { x: x(0), y, height: 16, width: 0, rx: 3, fill: i === 3 ? 'var(--miss)' : 'var(--planet)' }, sv);
+    r.style.transition = 'width .9s cubic-bezier(.2,.7,.2,1)'; setTimeout(() => r.setAttribute('width', x(v) - x(0)), 150 + i * 90);
+    T(sv, x(v) + 6, y + 12, v.toFixed(1) + ' km', { class: 'ink', style: 'font:500 11px var(--f-mono)' });
+  });
+})();
+</script>
+</body>
+</html>

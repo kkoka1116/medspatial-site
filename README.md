@@ -1,13 +1,25 @@
-# MedSpatial overview site
+# Innerform Lab site
 
-The public project page for MedSpatial: https://kkoka1116.github.io/medspatial-site/
+Public lab website: https://kkoka1116.github.io/medspatial-site/
 
-MedSpatial is building a shared 3D model of human anatomy that learns from unlabelled CT scans, so tasks such as rib
-labelling and pelvic fracture reduction need far fewer expert-labelled cases.
+Innerform builds models that read a 3D shape and infer what is inside it (stress in bone, density in an asteroid,
+an ocean under ice). This repository holds only the website; research code and data live elsewhere and are not
+released.
 
-This repository holds only the website: one self-contained `index.html` with its charts and images embedded. It loads
-nothing but Google Fonts. The research code, plans and data live in a separate private repository.
+## Layout
+- `index.html`: lab home (research themes, projects, preprints, publishing standard, people).
+- `pubs/<slug>.html`: one page per preprint, with interactive figures drawn in plain JS/SVG from frozen numbers.
+- `pubs/fig/`: static figures copied from the frozen public record.
+- `assets/lab.css`, `assets/lab.js`: shared style and helpers. `assets/*-data.js`: frozen numbers used by figures.
+- `didymos.html`: Didymos slice viewer (simulated interiors). `notebook-2026-12-04.html`: archived results page.
 
-- Results are research results on public data, current to 24 November 2026. Not a medical device; no clinical claims.
-- Point-cloud renders show one TotalSegmentator v2.0.1 training subject (CC BY 4.0). No sealed test case is shown.
-- Dataset credits and licence notes are in the page footer.
+## Publishing a finding (the standard)
+1. Pass/fail bars are written and committed before the run. Misses are reported as misses.
+2. The write-up is frozen with its results files and SHA-256 hashes and deposited on Zenodo (CC BY-NC 4.0) by the
+   author; models and code are not distributed.
+3. Add `pubs/<slug>.html` (copy an existing page), use only numbers from the frozen record, list limits up front,
+   and add an entry to the Preprints list and the matching project card on `index.html`. Add the DOI once minted.
+4. No patient data, no case IDs, nothing derived from embargoed datasets. Say "fidelity to our FE", not accuracy,
+   and "simulation only" where it applies.
+
+Research use only; not a medical device. Site text and figures: CC BY-NC 4.0.
