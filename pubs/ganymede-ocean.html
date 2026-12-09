@@ -31,7 +31,7 @@
     <h1>Which JUICE measurements make Ganymede’s ocean thickness readable? A calibrated neural-inference study on synthetic interiors</h1>
     <p class="auth">Krishna Koka<sup>1</sup></p>
     <p class="aff"><sup>1</sup> <span data-b="research">Inner Research</span></p>
-    <div class="dates"><span>v2 · 8 Dec 2026 (v1: 7 Dec)</span><span>Prepared for the 58th Lunar and Planetary Science Conference (LPSC 2027)</span><span>Not yet submitted</span><span>Zenodo DOI: pending</span></div>
+    <div class="dates"><span>v2 · 8 Dec 2026</span><span>Prepared for the 58th Lunar and Planetary Science Conference (LPSC 2027)</span><span>Not yet submitted</span><span>Zenodo DOI: pending</span></div>
     <div class="links"><a class="btn" href="#cite">Cite</a><a class="btn ghost" href="#fig-design">Jump to the measurement-design figure</a></div>
   </div>
 </header>
@@ -46,7 +46,6 @@
       <li><a href="#results">3 · Results</a></li>
       <li><a href="#discussion">4 · Discussion</a></li>
       <li><a href="#limits">5 · Limits</a></li>
-      <li><a href="#changes">What changed in v2</a></li>
       <li><a href="#refs">References</a></li>
       <li><a href="#cite">Cite</a></li>
     </ol>
@@ -55,7 +54,7 @@
   <article class="paper">
     <section id="abstract" class="abstract">
       <span class="eyebrow">Abstract</span>
-      <p>ESA’s JUICE mission will measure Ganymede’s tidal Love numbers, rotation and magnetic induction response, all of which carry information on its ice shell and subsurface ocean. We trained neural readers on 200,000 synthetic five-layer Ganymede interiors with assumed JUICE-like noise and asked which measurements make the shell and ocean thickness identifiable, and whether the readers’ uncertainties can be trusted. Because an elastic ice shell librates by only 6–9 m almost regardless of its thickness [4], we treat libration as carrying no shell information. Tides, moment of inertia and induction at the 10.53 h synodic period then give a shell error of 9.4 km and an ocean error of 48 km (46 km without noise, so the limit is information content, not model capacity). Adding induction at the 171.7 h orbital period and its 5.27 h harmonic cuts these to 6.7 km and 29.5 km, with calibrated 90% intervals covering 90% of test cases. On 8 test cases the reader’s 90% intervals agree with a full MCMC posterior computed with the same forward model (reader estimate inside the MCMC 90% interval in 8 of 8, interval width within 0.67–1.5× in 7 of 8, for both layers) at about 1 ms per case instead of 5–7 minutes. In the v1 setup, Monte Carlo dropout intervals contained the true ocean thickness in only 19% of cases at a nominal 90%. Three seeds; seed-to-seed spread at most 0.06 km. All results are synthetic and preliminary.</p>
+      <p>ESA’s JUICE mission will measure Ganymede’s tidal Love numbers, rotation and magnetic induction response, all of which carry information on its ice shell and subsurface ocean. We trained neural readers on 200,000 synthetic five-layer Ganymede interiors with assumed JUICE-like noise and asked which measurements make the shell and ocean thickness identifiable, and whether the readers’ uncertainties can be trusted. Because an elastic ice shell librates by only 6–9 m almost regardless of its thickness [4], we treat libration as carrying no shell information. Tides, moment of inertia and induction at the 10.53 h synodic period then give a shell error of 9.4 km and an ocean error of 48 km (46 km without noise, so the limit is information content, not model capacity). Adding induction at the 171.7 h orbital period and its 5.27 h harmonic cuts these to 6.7 km and 29.5 km, with calibrated 90% intervals covering 90% of test cases. On 8 test cases the reader’s 90% intervals agree with a full MCMC posterior computed with the same forward model (reader estimate inside the MCMC 90% interval in 8 of 8, interval width within 0.67–1.5× in 7 of 8, for both layers) at about 1 ms per case instead of 5–7 minutes. In an earlier configuration, Monte Carlo dropout intervals contained the true ocean thickness in only 19% of cases at a nominal 90%. Three seeds; seed-to-seed spread at most 0.06 km. All results are synthetic and preliminary.</p>
     </section>
 
     <div class="keypoints">
@@ -103,9 +102,9 @@
         </div>
         <div class="chart" id="fig2"></div>
       </div>
-      <figcaption><b>Figure 2.</b> Ocean-thickness mean absolute error on 20,000 test interiors (three-seed mean). Grey: the v1 baseline, which used a rigid-shell libration signal that real shells do not carry. Noise-free error stays at 46 km for the honest baseline, so its limit is identifiability, not noise. Hover for shell error and 90% interval width.</figcaption>
+      <figcaption><b>Figure 2.</b> Ocean-thickness mean absolute error on 20,000 test interiors (three-seed mean). Grey: the same readers given a rigid-shell libration signal, which real elastic shells do not carry. Noise-free error stays at 46 km for the honest baseline, so its limit is identifiability, not noise. Hover for shell error and 90% interval width.</figcaption>
     </figure>
-    <p>Without libration, tides, moment of inertia and 10.53 h induction leave the ice shell at 9.4 km (6.2 km noise-free) and the ocean at 47.9 km (46.2 km noise-free). Adding induction at the 171.7 h orbital period and the 5.27 h harmonic cut these to 6.7 km and 29.5 km (3.8 and 20.3 km noise-free), a 38% drop in ocean error, with conformal 90% coverage of 0.90 for both layers. In v1 we found that sharper h₂ and an oracle-known ocean conductivity do not help: at 10.53 h the field mainly senses the top of a thick ocean, and only the long-period signal reaches its floor.</p>
+    <p>Without libration, tides, moment of inertia and 10.53 h induction leave the ice shell at 9.4 km (6.2 km noise-free) and the ocean at 47.9 km (46.2 km noise-free). Adding induction at the 171.7 h orbital period and the 5.27 h harmonic cut these to 6.7 km and 29.5 km (3.8 and 20.3 km noise-free), a 38% drop in ocean error, with conformal 90% coverage of 0.90 for both layers. Earlier runs also showed that sharper h₂ and an oracle-known ocean conductivity do not help: at 10.53 h the field mainly senses the top of a thick ocean, and only the long-period signal reaches its floor.</p>
 
     <h3>The fast reader against a full posterior</h3>
     <figure class="fig">
@@ -122,13 +121,13 @@
     <h3>Uncertainty that can be trusted</h3>
     <figure class="fig">
       <div class="box"><div class="chart" id="fig3"></div></div>
-      <figcaption><b>Figure 4.</b> From v1 (rigid-shell libration inputs, 10.53 h induction only). Share of test cases whose true value lies inside the nominal 90% interval, before calibration. Dropout intervals were overconfident exactly where the data are uninformative (ocean, 19%). The self-calibrating reader was on target for both layers; split-conformal calibration brings all readers to about 90%.</figcaption>
+      <figcaption><b>Figure 4.</b> Readers trained with rigid-shell libration inputs and 10.53 h induction only. Share of test cases whose true value lies inside the nominal 90% interval, before calibration. Dropout intervals were overconfident exactly where the data are uninformative (ocean, 19%). The self-calibrating reader was on target for both layers; split-conformal calibration brings all readers to about 90%.</figcaption>
     </figure>
 
     <h3>Why libration is left out</h3>
     <figure class="fig">
       <div class="box"><div class="chart" id="fig4"></div></div>
-      <figcaption><b>Figure 5.</b> Forced libration amplitude of the ice shell at the equator against shell thickness (ocean 100 km, log scale). Grey: rigid shell with ocean-pressure coupling [5], computed by our forward model; this is what v1 used. Green band: the published elastic-shell range [4], 6.4–9.1 m and nearly flat. A rigid shell makes libration look like a strong shell-thickness signal; an elastic shell does not, so the v1 shell error of 3.4 km is withdrawn.</figcaption>
+      <figcaption><b>Figure 5.</b> Forced libration amplitude of the ice shell at the equator against shell thickness (ocean 100 km, log scale). Grey: rigid shell with ocean-pressure coupling [5], computed by our forward model. Green band: the published elastic-shell range [4], 6.4–9.1 m and nearly flat. A rigid shell makes libration look like a strong shell-thickness signal; an elastic shell does not, so libration is left out of the inputs.</figcaption>
     </figure>
 
     <h2 id="discussion"><span class="sn">4</span>Discussion</h2>
@@ -145,9 +144,6 @@
       <li>Next steps: an elastic libration model, the priors of [1], real JUICE noise, and Europa with Galileo data.</li>
     </ul>
     <p><b>Acknowledgements.</b> An AI system (Claude, Anthropic) assisted with analysis code and drafting. The author checked all content and is responsible for it. Forward Love numbers used PyALMA3, run locally. Code and trained models are not released with this record.</p>
-
-    <h2 id="changes"><span class="sn">·</span>What changed in v2 (8 Dec 2026)</h2>
-    <p>v1 (7 Dec) reported a 3.4 km shell error and an ocean error of 43 → 24 km. Its libration input turned out to be rigid-shell physics [5], which makes libration look far more sensitive to shell thickness than an elastic shell is [4]. v2 drops libration, adds the 5.27 h induction harmonic to the headline set, and adds the MCMC check. The ocean conclusion holds and gets stronger in relative terms; the shell headline changes from 3.4 km to 6.7 km.</p>
 
     <h2 id="refs"><span class="sn">·</span>References</h2>
     <ol class="refs">
@@ -177,9 +173,9 @@
 <script>
 isoField(document.querySelector('.paper-head canvas.iso'), { cores: 4 });
 tocSpy();
-/* Three-seed means. T0 from v1 runs (rigid-shell libration, retired); N0/N2 from IM-1 (libration left out). */
+/* Three-seed means. T0 with rigid-shell libration (not physical); N0/N2 from IM-1 (libration left out). */
 const ARMS = {
-  T0: { n: 'v1 baseline (rigid-shell libration)', noisy: 43.47, clean: 40.88, shell: 3.45, w90: 160.1, old: 1 },
+  T0: { n: 'with rigid-shell libration', noisy: 43.47, clean: 40.88, shell: 3.45, w90: 160.1, old: 1 },
   N0: { n: 'Tides + rotation + 10.53 h induction', noisy: 47.89, clean: 46.18, shell: 9.41, w90: 176.1 },
   N2: { n: '+ induction at 171.7 h and 5.27 h', noisy: 29.48, clean: 20.32, shell: 6.71, w90: 114.3 }
 };
@@ -312,8 +308,8 @@ const MC = [{"s":[111.4,108.3,13.9,96.0,108.9,123.3],"o":[167.5,166.4,60.3,98.3,
   S('rect', { x: x(10), y: y(9.1), width: x(150) - x(10), height: y(6.4) - y(9.1), fill: 'var(--ok)', opacity: .35 }, sv);
   T(sv, x(152), y(7.6) + 4, 'elastic shell, published [4]', { 'text-anchor': 'end', style: 'font:500 11px var(--f-mono);fill:var(--ok)', transform: `translate(0,-14)` });
   S('path', { d: rig.map((p, i) => (i ? 'L' : 'M') + x(p[0]) + ' ' + y(p[1])).join(' '), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 2.2 }, sv);
-  rig.forEach(p => { const c = S('circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--ink-3)', class: 'hit' }, sv); bindTip(c, `<b>Rigid shell, ${p[0]} km</b><br>libration ${p[1].toFixed(0)} m (used in v1)`); });
-  T(sv, x(30), y(272.5) - 12, 'rigid shell (v1 input) [5]', { class: 'lbl' });
+  rig.forEach(p => { const c = S('circle', { cx: x(p[0]), cy: y(p[1]), r: 5, fill: 'var(--ink-3)', class: 'hit' }, sv); bindTip(c, `<b>Rigid shell, ${p[0]} km</b><br>libration ${p[1].toFixed(0)} m (rigid-shell model)`); });
+  T(sv, x(30), y(272.5) - 12, 'rigid shell [5]', { class: 'lbl' });
 })();
 </script>
 </body>

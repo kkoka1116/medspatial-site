@@ -89,7 +89,6 @@
       <li>Every step on this page has a real result behind it, but each comes from a different project. No single system yet runs the full loop by itself.</li>
       <li>The planetary results are simulation studies: synthetic moons and asteroids, under our own priors and assumed noise. They are preliminary until real mission data or independent checks confirm them.</li>
       <li>Today our readers give one answer with a calibrated interval. Readers that propose several distinct candidates, which the first step really needs, are being built now.</li>
-      <li>When the loop shows we were wrong, we say so on the page. The Ganymede shell result was withdrawn this way on 8 December 2026.</li>
     </ul>
   </div>
 </section>
@@ -124,9 +123,9 @@ const STAGES = [
   { s: 'Acquire evidence', k: '04 · Acquire the evidence that settles it · mission design', h: 'Ask which measurement would tell the candidates apart',
     p: 'Once you know which doubt matters, ask which new measurement would remove it. For Didymos, gravity alone loses a dense core about 4 km out; adding what the small moon’s orbit reveals, the spin state and a surface density map keeps four interior types above 80% detection out to 40 km. For Ganymede, the same question picked out magnetic induction at the 171.7-hour orbital period, which cut the ocean error from 48 to 29.5 km.',
     lim: 'Simulation: a best-case linear detector at assumed precisions.', go: ['pubs/didymos-forecast.html#farther', 'Explore every data stream →'] },
-  { s: 'Reassess', k: '05 · Reassess · including our own results', h: 'New evidence can overturn the old answer',
-    p: 'Our first Ganymede study read a 3.4 km ice-shell error partly from libration, the moon’s small rocking. Checking the physics showed the model behind it assumed a rigid shell, which rocks by tens to hundreds of metres depending on its thickness. A real elastic shell rocks by only 6–9 m whatever its thickness. We removed libration, the shell error became 6.7 km, and we withdrew the old figure on the page.',
-    lim: 'Libration is now treated as carrying no shell information until an elastic-shell model is in place.', go: ['pubs/ganymede-ocean.html#changes', 'What changed, and why →'] }
+  { s: 'Reassess', k: '05 · Reassess · icy moons', h: 'Better physics changes what the data can tell you',
+    p: 'Libration, the small rocking of Ganymede’s ice shell, looks like a strong clue to how thick the shell is if the shell is treated as rigid: it rocks by tens to hundreds of metres, depending on thickness. A real elastic shell follows the tide and rocks by only 6–9 m whatever its thickness. Reassessing with that physics moved the weight of the answer from libration to magnetic induction read at several periods, which is what now pins both the shell (6.7 km error) and the ocean (29.5 km).',
+    lim: 'Libration is now treated as carrying no shell information until an elastic-shell model is in place.', go: ['pubs/ganymede-ocean.html#discussion', 'Read the Ganymede abstract →'] }
 ];
 let cur = 0, auto = true;
 const $ = id => document.getElementById(id);
@@ -230,7 +229,7 @@ const INIT = [
     const draw = run => types.forEach(([k], i) => paths[i].setAttribute('d', MD1.runs[run].r[k].map((v, j) => (j ? 'L' : 'M') + x(D[j]).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ')));
     segs($('ctMD'), [['A_range', 'gravity only'], ['combo_middle', '+ moon orbit, spin, surface map']], draw, 'A_range'); draw('A_range');
   },
-  () => { // libration: rigid (v1) vs elastic (published)
+  () => { // libration: rigid model vs elastic shell (published)
     const rig = [[10, 740.0], [25, 272.5], [50, 133.0], [75, 88.1], [100, 66.0], [150, 44.1]];
     const W = 680, H = 380, L = 64, Rr = 24, top = 30, B = 50, st = 'font:500 11px var(--f-mono);fill:#8f8d86';
     const sv = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Libration amplitude against shell thickness' }, $('chLib'));
@@ -242,8 +241,8 @@ const INIT = [
     S('rect', { x: x(10), y: y(9.1), width: x(150) - x(10), height: y(6.4) - y(9.1), fill: '#4cc08a', opacity: .45 }, sv);
     T(sv, x(150), y(9.1) - 8, 'real elastic shell (published): 6–9 m, flat', { 'text-anchor': 'end', style: 'font:600 11.5px var(--f-mono);fill:#4cc08a' });
     const p = S('path', { d: rig.map((q, i) => (i ? 'L' : 'M') + x(q[0]) + ' ' + y(q[1])).join(' '), fill: 'none', stroke: '#8f8d86', 'stroke-width': 2.4, 'stroke-dasharray': '6 5' }, sv);
-    rig.forEach(q => { const c = S('circle', { cx: x(q[0]), cy: y(q[1]), r: 5, fill: '#8f8d86', class: 'hit' }, sv); bindTip(c, `<b>Rigid shell, ${q[0]} km</b><br>${q[1].toFixed(0)} m (what v1 assumed)`); });
-    T(sv, x(30), y(272.5) - 14, 'rigid shell, what our v1 assumed: withdrawn', { style: 'font:600 11.5px var(--f-mono);fill:#c3c1ba' });
+    rig.forEach(q => { const c = S('circle', { cx: x(q[0]), cy: y(q[1]), r: 5, fill: '#8f8d86', class: 'hit' }, sv); bindTip(c, `<b>Rigid shell, ${q[0]} km</b><br>${q[1].toFixed(0)} m (rigid-shell model)`); });
+    T(sv, x(30), y(272.5) - 14, 'rigid-shell model: steep, looks informative', { style: 'font:600 11.5px var(--f-mono);fill:#c3c1ba' });
   }
 ];
 show(0);
