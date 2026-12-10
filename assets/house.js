@@ -7,7 +7,7 @@
   window.sonar = function (c, opts = {}) {
     const R = opts.labels || ['.136 relL2', '40 km', '29.5 km ocean', '6.7 km shell', '88–100%', '18.4% gauges', '9.9→2.5%', '8/8 vs MCMC', '1% false alarm', '121 pelves', '200 loads'];
     let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const pts = Array.from({ length: opts.n || 26 }, (_, i) => [rnd(), .22 + rnd() * .62, R[i % R.length]]);
+    const pts = R.map((lab, i) => [(i + .3 + rnd() * .4) / R.length, .2 + ((i * 3) % 5) * .14 + rnd() * .03, lab]); // spread so lit labels never overlap
     let t = 0;
     (function f() {
       const [x, W, H] = fit(c); x.fillStyle = v('--vp') || '#070708'; x.fillRect(0, 0, W, H);
